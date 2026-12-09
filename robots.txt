@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kradexo.com/sitemap.xml
