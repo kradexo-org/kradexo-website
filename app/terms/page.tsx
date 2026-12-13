@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
-export const metadata: Metadata = { title: 'Terms of Use', description: 'Terms of use for kradexo.com and Kradexo tools.', alternates: { canonical: '/terms' } };
+export const metadata: Metadata = pageMeta('Terms of Use', 'Terms of use for kradexo.com and Kradexo tools.', '/terms');
 export default function Page() {
   return (<div className="container prose"><Breadcrumbs trail={[{ name: 'Terms of Use', href: '/terms' }]} />
     <h1>Terms of Use</h1>

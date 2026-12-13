@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { ITEMS } from '@/lib/site';
 import { ItemCard, Breadcrumbs } from '@/components/Layout';
 
-export const metadata: Metadata = { title: 'Games', description: 'Free browser games from Kradexo. No downloads, no sign-up.', alternates: { canonical: '/games' } };
+const hasGames = ITEMS.some(i => i.category === 'games');
+// Jab tak koi game nahi hai, page Google mein index nahi hoga.
+export const metadata: Metadata = { ...pageMeta('Games', 'Free browser games from Kradexo. No downloads, no sign-up.', '/games'), ...(hasGames ? {} : { robots: { index: false, follow: true } }) };
 
 export default function Page() {
   const items = ITEMS.filter(i => i.category === 'games');

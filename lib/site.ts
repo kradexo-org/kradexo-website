@@ -4,7 +4,7 @@ export const SITE = {
   email: 'kradexa@gmail.com',
   tagline: 'Simple, private tools that run in your browser',
   description:
-    'Kradexo builds fast, privacy-friendly free tools and games for developers and everyone else. No sign-up, your data stays on your device.',
+    'Free, private browser tools from Kradexo: a JSON Formatter and home project calculators. No sign-up, your data stays on your device.',
   // Rajan: yahan social profile URLs daalo, footer mein apne aap dikhenge.
   social: { youtube: '', linkedin: '', instagram: '' } as Record<string, string>,
 };

@@ -1,6 +1,9 @@
+import { HOME_META } from '@/lib/meta';
 import Link from 'next/link';
 import { ITEMS } from '@/lib/site';
 import { ItemCard } from '@/components/Layout';
+
+export const metadata = HOME_META;
 
 export default function Home() {
   const live = ITEMS.filter(i => i.status === 'live');

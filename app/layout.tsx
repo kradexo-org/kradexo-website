@@ -7,10 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `Kradexo - ${SITE.tagline}`, template: '%s - Kradexo' },
   description: SITE.description,
-  alternates: { canonical: './' },
   icons: { icon: '/favicon.svg' },
-  openGraph: { siteName: 'Kradexo', type: 'website', title: `Kradexo - ${SITE.tagline}`, description: SITE.description, url: SITE.url },
-  twitter: { card: 'summary' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

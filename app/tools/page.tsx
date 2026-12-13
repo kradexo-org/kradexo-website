@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { ITEMS } from '@/lib/site';
 import { ItemCard, Breadcrumbs } from '@/components/Layout';
 
-export const metadata: Metadata = { title: 'Tools', description: 'Free online tools from Kradexo: fast, private and no sign-up.', alternates: { canonical: '/tools' } };
+export const metadata: Metadata = pageMeta('Tools', 'Free online tools from Kradexo: fast, private and no sign-up.', '/tools');
 
 export default function Page() {
   const items = ITEMS.filter(i => i.category === 'tools');

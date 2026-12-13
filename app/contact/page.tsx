@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
-export const metadata: Metadata = { title: 'Contact', description: 'Contact Kradexo for feedback, bug reports, tool ideas or work enquiries.', alternates: { canonical: '/contact' } };
+export const metadata: Metadata = pageMeta('Contact', 'Contact Kradexo for feedback, bug reports, tool ideas or work enquiries.', '/contact');
 export default function Page() {
   return (<div className="container prose"><Breadcrumbs trail={[{ name: 'Contact', href: '/contact' }]} />
     <h1>Contact</h1>
