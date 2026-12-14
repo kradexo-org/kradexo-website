@@ -28,10 +28,10 @@ export const ITEMS: Item[] = [
     status: 'live', href: 'https://jsonformatter.kradexo.com/', tag: 'Developer',
   },
   {
-    slug: 'calculators', category: 'tools', sub: 'calculators', name: 'Calculators',
-    description: 'Simple calculators with clear results. Now: home and construction materials such as concrete, gravel, paint and flooring.',
-    status: 'live', href: '/tools/calculators', tag: 'Calculators',
+    slug: 'home-calculators', category: 'tools', sub: 'home', name: 'Home Project Calculators',
+    description: 'Concrete, gravel, pavers, mulch, fence, paint and flooring: shopping list, diagram and cost estimate.',
+    status: 'live', href: '/tools/home', tag: 'Home',
   },
 ];
 
-export const SUBCATEGORIES: Record<string, string> = { developer: 'Developer tools', calculators: 'Calculators' };
+export const SUBCATEGORIES: Record<string, string> = { developer: 'Developer tools', home: 'Home projects' };
