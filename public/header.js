@@ -73,6 +73,13 @@
   addEventListener('storage', () => paint(pref()));
   paint(pref());
 
+  // Menu khulte hi: bade screen par poora tree, phone par band accordion
+  document.addEventListener('toggle', (e) => {
+    if (!e.target.matches?.('.tools-menu') || !e.target.open) return;
+    const wide = matchMedia('(min-width: 641px)').matches;
+    e.target.querySelectorAll('.mega-topic').forEach((d) => { d.open = wide; });
+  }, true);
+
   const onScroll = () => root.toggleAttribute('data-scrolled', scrollY > 12);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -94,7 +101,7 @@
     const set = e.target.closest('[data-theme-set]');
     if (set) { const menu = set.closest('details'); menu.open = false; choose(set.dataset.themeSet, menu); }
     if (e.target.closest('[data-search]')) open();
-    document.querySelectorAll('.site-header details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+    document.querySelectorAll('.site-bar > details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }

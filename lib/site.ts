@@ -10,6 +10,13 @@ export const SITE = {
 };
 
 // Topic = URL ka folder (/tools/<topic>/...). Group = sirf page par heading aur filter, URL mein nahi.
+// Home page ke bade hisse. href khali = abhi page nahi hai ("Coming soon").
+export const CATEGORIES = [
+  { name: 'Tools', href: '/tools', icon: 'braces', blurb: 'Calculators and developer tools that run in your browser.' },
+  { name: 'Games', href: '/games', icon: 'game', blurb: 'Free browser games. No downloads.' },
+  { name: 'Apps & extensions', href: '', icon: 'puzzle', blurb: 'Android apps, Chrome and VS Code extensions.' },
+];
+
 export const TOPICS = {
   home: { name: 'Home projects', href: '/tools/home', groups: ['Outdoor', 'Indoor'], icon: 'house', blurb: 'Materials, bags, boards and cost for jobs around the house.' },
   developer: { name: 'Developer tools', href: '/tools/developer', groups: [] as string[], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },

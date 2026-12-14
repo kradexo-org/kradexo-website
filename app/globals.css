@@ -131,3 +131,22 @@ a.card:hover::before{opacity:1}a.card:active{transform:scale(.98)}
 @media(max-width:600px){.top{padding:24px 0 20px}.hero{padding:48px 0}.block{margin-top:36px}.stats{grid-template-columns:repeat(2,1fr);gap:18px}.hero-search kbd{display:none}}
 .label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
 .group-label{margin:18px 0 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+/* bade hisse, phir topic -> group */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:12px}
+.card.cat{flex-direction:column;gap:8px;padding:22px}
+.cat .icon{width:50px;height:50px}.cat .count{font-size:.85rem;font-weight:700;color:var(--accent)}
+.cat.soon{border-style:dashed}.cat.soon .icon{background:var(--bg2);color:var(--muted)}.cat.soon .count{color:var(--muted)}
+.panel-topic{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel-head{display:flex;gap:14px;align-items:flex-start;padding:20px;color:var(--ink);border-bottom:1px solid var(--line);background:linear-gradient(150deg,var(--accent-soft),transparent 75%)}
+.panel-topic.developer .panel-head{background:linear-gradient(150deg,var(--amber-soft),transparent 75%)}
+.panel-head:hover{text-decoration:none}.panel-head:hover .count{text-decoration:underline}
+.panel-head .count{margin-left:auto;white-space:nowrap;font-size:.85rem;font-weight:700;color:var(--accent)}
+.subgroup{padding:14px 20px}.subgroup+.subgroup{border-top:1px solid var(--line)}
+.subgroup h4{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}.subgroup h4 a{color:var(--muted)}
+.subgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.subgroup li a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--ink);font-weight:600;font-size:.9rem;transition:border-color .2s,background-color .2s}
+.subgroup li a:hover{text-decoration:none;border-color:var(--cyan);background:var(--accent-soft)}
+.subgroup li a svg{width:17px;height:17px;color:var(--accent)}
+@media(max-width:520px){.panel-head{flex-wrap:wrap}.panel-head .count{margin-left:56px}}
+.chips.group-chips{margin-top:10px;padding-left:14px;border-left:3px solid var(--cyan)}
+.chips.group-chips .chip{font-size:.82rem;padding:4px 12px}

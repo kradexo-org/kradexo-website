@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LogoMark } from './Logo';
-import { SITE, TOPICS } from '@/lib/site';
+import { ITEMS, SITE, TOPICS, type Topic } from '@/lib/site';
 
 // Tool pages (calculator repo, src/build.mjs) mein yahi header/footer markup hai: badlo to dono jagah.
 const topics = Object.values(TOPICS).map(t => ({ name: t.name, href: t.href }));
@@ -11,8 +11,26 @@ export function Header() {
       <a className="site-logo" href="/" aria-label="Kradexo home"><LogoMark size={30} /><span>Kradexo</span></a>
       <details className="tools-menu">
         <summary>Tools</summary>
-        <div className="site-menu">{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
+        <div className="site-menu mega">
+          {(Object.keys(TOPICS) as Topic[]).map(t => {
+            const topic = TOPICS[t];
+            return (
+              <details key={t} className="mega-topic" open>
+                <summary>{topic.name}</summary>
+                {(topic.groups.length ? topic.groups : ['']).map(g => (
+                  <div key={g} className="mega-group">
+                    {g && <p>{g}</p>}
+                    {ITEMS.filter(i => i.topic === t && i.group === g).map(i => <a key={i.slug} href={i.href}>{i.name}{i.href.startsWith('http') ? ' ↗' : ''}</a>)}
+                  </div>
+                ))}
+                <a className="mega-all" href={topic.href}>All {topic.name.toLowerCase()} →</a>
+              </details>
+            );
+          })}
+          <a className="mega-every" href="/tools">All tools →</a>
+        </div>
       </details>
+      <a className="navlink" href="/games">Games</a>
       <a className="navlink wide" href="/about">About</a>
       <button type="button" className="site-search" data-search aria-label="Search tools">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -36,6 +54,7 @@ export function Footer() {
       <div><a className="site-logo" href="/"><LogoMark size={30} /><span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
       <div className="site-cols">
         <div><h4>Tools</h4>{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
+        <div><h4>More</h4><a href="/games">Games</a></div>
         <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
         <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
         {social.length > 0 && (

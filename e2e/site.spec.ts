@@ -48,19 +48,27 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       }
     });
 
-    test('topic cards open their own hub page on this site', async ({ page }) => {
+    test('home shows the big sections, then topic and group', async ({ page }) => {
       await page.goto('/');
-      const hrefs = await page.locator('.topics a').evaluateAll(a => a.map(x => x.getAttribute('href')));
-      expect(hrefs).toEqual(['/tools/home', '/tools/developer']);
-      await page.locator('.topics a', { hasText: 'Developer tools' }).click();
+      await expect(page.locator('.cats h3')).toHaveText(['Tools', 'Games', 'Apps & extensions']);
+      await expect(page.locator('.cats a')).toHaveCount(2);
+      await expect(page.locator('.panel-topic h3')).toHaveText(['Home projects', 'Developer tools']);
+      await expect(page.locator('.panel-topic.home h4')).toHaveText(['Outdoor', 'Indoor']);
+      await page.locator('.panel-topic.developer .panel-head').click();
       await expect(page).toHaveURL('/tools/developer');
-      await expect(page.locator('h1')).toHaveText('Developer tools');
+      await page.goto('/');
+      await page.locator('.cats a', { hasText: 'Games' }).click();
+      await expect(page).toHaveURL('/games');
+      await expect(page.locator('a.back')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
 
     test('Tools menu opens and Developer tools stays on this site', async ({ page }) => {
       await page.goto('/about');
-      await page.locator('.tools-menu summary').click();
-      await page.locator('.site-menu a', { hasText: 'Developer tools' }).click();
+      await page.locator('.tools-menu > summary').click();
+      const developer = page.locator('.mega-topic', { hasText: 'Developer tools' });
+      if (viewport.width <= 640) await developer.locator('summary').click(); // phone: accordion
+      await developer.locator('a.mega-all').click();
       await expect(page).toHaveURL('/tools/developer');
     });
 
@@ -148,12 +156,38 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page).toHaveURL('/tools/home/paint-calculator');
     });
 
-    test('all tools page shows groups and filters by them', async ({ page }) => {
+    test('all tools page filters by topic first, then by that topic\'s group', async ({ page }) => {
       await page.goto('/tools');
+      await expect(page.locator('.directory .group h2')).toHaveText(['Home projects', 'Developer tools']);
       await expect(page.locator('.group-label')).toHaveText(['Outdoor', 'Indoor']);
-      await expect(page.locator('a.card .label')).toHaveCount(11);
-      await page.locator('.chip', { hasText: 'Indoor' }).click();
-      await expect(page.locator('a.card')).toHaveCount(4);
+      await expect(page.locator('a.card')).toHaveCount(11);
+      await expect(page.locator('.topic-chips .chip')).toHaveText(['All', 'Home projects', 'Developer tools']);
+      await expect(page.locator('.group-chips')).toHaveCount(0);
+      await page.locator('.topic-chips .chip', { hasText: 'Home projects' }).click();
+      await expect(page.locator('.group-chips .chip')).toHaveText(['All home projects', 'Outdoor', 'Indoor']);
+      await page.locator('.group-chips .chip', { hasText: 'Outdoor' }).click();
+      await expect(page.locator('a.card')).toHaveCount(6);
+      await page.locator('.topic-chips .chip', { hasText: 'Developer tools' }).click();
+      await expect(page.locator('.group-chips')).toHaveCount(0);
+      await expect(page.locator('a.card h3')).toHaveText(['JSON Formatter']);
+      await page.locator('.topic-chips .chip', { hasText: 'All' }).first().click();
+      await page.locator('.directory input').fill('paint');
+      await expect(page.locator('a.card h3')).toHaveText(['Paint Calculator']);
+    });
+
+    test('Tools menu shows topic, group and tool', async ({ page }) => {
+      await page.goto('/about');
+      await page.locator('.tools-menu > summary').click();
+      const home = page.locator('.mega-topic', { hasText: 'Home projects' });
+      if (viewport.width <= 640) {
+        await expect(home.locator('a', { hasText: 'Paint Calculator' })).toBeHidden();
+        await home.locator('summary').click();
+      }
+      await expect(home.locator('.mega-group p')).toHaveText(['Outdoor', 'Indoor']);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await home.locator('a', { hasText: 'Paint Calculator' }).click();
+      await expect(page).toHaveURL('/tools/home/paint-calculator');
+      await expect(page.locator('.crumbs')).toContainText('Home projects / Indoor / Paint');
     });
 
     test('concrete calculator result changes with the input', async ({ page }) => {

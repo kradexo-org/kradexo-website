@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { HOME_META } from '@/lib/meta';
-import { FEATURED, ITEMS, TOPICS, type Topic } from '@/lib/site';
-import { ToolCard } from '@/components/ToolCard';
+import { CATEGORIES, ITEMS, TOPICS } from '@/lib/site';
+import { TopicPanels } from '@/components/TopicPanels';
 import { Icon } from '@/components/Icons';
 
 export const metadata = HOME_META;
@@ -9,11 +9,10 @@ export const metadata = HOME_META;
 const n = (i: number) => ({ '--i': i }) as CSSProperties;
 const QUICK = [['Concrete', 'concrete'], ['Paint', 'paint'], ['Fence', 'fence'], ['JSON', 'json-formatter']];
 const FLOATING = ['slab', 'braces', 'roller', 'fence', 'leaf', 'ruler'];
-const CODE = ['{', '  "tool": "JSON Formatter",', '  "upload": false,', '  "views": ["tree", "table"],', '  "free": true', '}'];
 const item = (slug: string) => ITEMS.find(i => i.slug === slug)!;
 
 export default function Home() {
-  const topics = Object.keys(TOPICS) as Topic[];
+  const topics = Object.keys(TOPICS);
   return (
     <>
       <section className="hero">
@@ -34,14 +33,6 @@ export default function Home() {
         </div>
       </section>
 
-      <nav className="marquee" aria-label="All tools">
-        <div className="track">
-          <div>{ITEMS.map(i => <a key={i.slug} href={i.href}><Icon name={i.icon} />{i.name}</a>)}</div>
-          {/* doosri copy sirf loop ke liye */}
-          <div aria-hidden="true">{ITEMS.map(i => <a key={i.slug} href={i.href} tabIndex={-1}><Icon name={i.icon} />{i.name}</a>)}</div>
-        </div>
-      </nav>
-
       <section className="container block stats" data-reveal="">
         <div><b data-count={ITEMS.length}>{ITEMS.length}</b><span>free tools</span></div>
         <div><b data-count={topics.length}>{topics.length}</b><span>topics</span></div>
@@ -50,30 +41,26 @@ export default function Home() {
       </section>
 
       <section className="container block">
-        <h2 data-reveal="">Browse by topic</h2>
-        <div className="topics">
-          {topics.map(t => {
-            const count = ITEMS.filter(i => i.topic === t).length;
-            return (
-              <a key={t} className={`card topic ${t}`} href={TOPICS[t].href} data-reveal="">
-                <span className="art" aria-hidden="true">
-                  {t === 'developer'
-                    ? <span className="code">{CODE.map((line, i) => <span key={i} style={n(i)}>{line}</span>)}</span>
-                    : <svg viewBox="0 0 240 150" fill="none"><path pathLength="1" d="M20 70L120 25l100 45-100 45z" /><path pathLength="1" d="M20 70v16l100 45 100-45V70M120 115v16" /><path pathLength="1" d="M53 55l100 45M87 40l100 45M53 85l100-45M87 100l100-45" /></svg>}
-                </span>
-                <span className="topic-text">
-                  <span className={`icon ${t}`}><Icon name={TOPICS[t].icon} /></span>
-                  <span><h3>{TOPICS[t].name}</h3><p>{TOPICS[t].blurb}</p><span className="count">{`${count} ${count === 1 ? 'tool' : 'tools'} →`}</span></span>
-                </span>
-              </a>
+        <h2 data-reveal="">Explore Kradexo</h2>
+        <div className="cats">
+          {CATEGORIES.map(c => {
+            const inner = (
+              <>
+                <span className="icon"><Icon name={c.icon} /></span>
+                <h3>{c.name}</h3><p>{c.blurb}</p>
+                <span className="count">{c.name === 'Tools' ? `${ITEMS.length} tools →` : 'Coming soon'}</span>
+              </>
             );
+            return c.href
+              ? <a key={c.name} className="card cat" href={c.href} data-reveal="">{inner}</a>
+              : <div key={c.name} className="card cat soon" data-reveal="">{inner}</div>;
           })}
         </div>
       </section>
 
       <section className="container block">
-        <div className="group-head" data-reveal=""><h2>Featured tools</h2><a href="/tools">{`All ${ITEMS.length} tools →`}</a></div>
-        <div className="grid">{FEATURED.map(s => <ToolCard key={s} item={item(s)} />)}</div>
+        <div className="group-head" data-reveal=""><h2>Browse tools by topic</h2><a href="/tools">All tools →</a></div>
+        <TopicPanels />
       </section>
 
       <section className="container block">
