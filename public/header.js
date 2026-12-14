@@ -73,13 +73,6 @@
   addEventListener('storage', () => paint(pref()));
   paint(pref());
 
-  // Menu khulte hi: bade screen par poora tree, phone par band accordion
-  document.addEventListener('toggle', (e) => {
-    if (!e.target.matches?.('.tools-menu') || !e.target.open) return;
-    const wide = matchMedia('(min-width: 641px)').matches;
-    e.target.querySelectorAll('.mega-topic').forEach((d) => { d.open = wide; });
-  }, true);
-
   const onScroll = () => root.toggleAttribute('data-scrolled', scrollY > 12);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();

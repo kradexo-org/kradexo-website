@@ -1,0 +1,40 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
+import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf, indexableTopic, type Topic } from '@/lib/site';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
+import { ToolCard } from '@/components/ToolCard';
+
+// /tools/home ka apna page hai.
+export const dynamicParams = false;
+export const generateStaticParams = () => LIVE_TOPICS.filter(t => t !== 'home').map(topic => ({ topic }));
+
+export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
+  const t = (await params).topic as Topic;
+  return {
+    ...pageMeta(TOPICS[t].name, `Free ${TOPICS[t].name.toLowerCase()} from Kradexo. ${TOPICS[t].blurb} No sign-up.`, TOPICS[t].href),
+    ...(indexableTopic(t) ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ topic: string }> }) {
+  const t = (await params).topic as Topic;
+  const topic = TOPICS[t];
+  return (
+    <>
+      <section className="top"><div className="container">
+        <BackLink href="/tools" label="All tools" />
+        <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: topic.name, href: topic.href }]} />
+        <h1>{topic.name}</h1>
+        <p className="lead">{topic.blurb}</p>
+      </div></section>
+      <div className="container">
+        {groupsOf(t).map(g => (
+          <section key={g} className="group">
+            <h2>{g}</h2>
+            <div className="grid">{ITEMS.filter(i => i.topic === t && i.group === g).map(i => <ToolCard key={i.slug} item={i} />)}</div>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

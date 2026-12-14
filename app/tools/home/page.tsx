@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { ITEMS, TOPICS } from '@/lib/site';
+import { ITEMS, groupsOf } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const groups = TOPICS.home.groups;
+  const groups = groupsOf('home');
   return (
     <>
       <section className="top"><div className="container">

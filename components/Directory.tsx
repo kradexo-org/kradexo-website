@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ITEMS, TOPICS, type Topic } from '@/lib/site';
+import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf, type Topic } from '@/lib/site';
 import { ToolCard } from './ToolCard';
 
 // /tools: pehli line topic, topic chunne par hi uske group. List: topic -> group -> cards.
@@ -8,7 +8,7 @@ export function Directory() {
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState<Topic | ''>('');
   const [group, setGroup] = useState('');
-  const topics = Object.keys(TOPICS) as Topic[];
+  const topics = LIVE_TOPICS;
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = ITEMS.filter(i => {
     const text = `${i.name} ${i.description} ${i.group} ${TOPICS[i.topic].name} ${i.words ?? ''}`.toLowerCase();
@@ -27,16 +27,16 @@ export function Directory() {
         {chip('All', !topic, () => { setTopic(''); setGroup(''); })}
         {topics.map(t => chip(TOPICS[t].name, topic === t, () => { setTopic(t); setGroup(''); }))}
       </div>
-      {topic && TOPICS[topic].groups.length > 0 && (
+      {topic && groupsOf(topic).length > 1 && (
         <div className="chips group-chips" role="group" aria-label={`${TOPICS[topic].name} groups`}>
           {chip(`All ${TOPICS[topic].name.toLowerCase()}`, !group, () => setGroup(''))}
-          {TOPICS[topic].groups.map(g => chip(g, group === g, () => setGroup(g)))}
+          {groupsOf(topic).map(g => chip(g, group === g, () => setGroup(g)))}
         </div>
       )}
       {topics.map(t => {
         const items = shown.filter(i => i.topic === t);
         if (!items.length) return null;
-        const groups = TOPICS[t].groups.length ? TOPICS[t].groups : [''];
+        const groups = groupsOf(t);
         return (
           <section key={t} className="group">
             <div className="group-head"><h2>{TOPICS[t].name}</h2><a href={TOPICS[t].href}>See all →</a></div>

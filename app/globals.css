@@ -169,3 +169,30 @@ body:has(.game-page) .tools-menu,body:has(.game-page) .navlink{display:none}
 .nono-grid button[data-mark='#']{background:var(--ink)}
 .nono-grid.solved button[data-mark='#']{background:var(--accent)}
 .nono-status{min-height:44px;font-weight:600;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+/* chhote tools */
+body:has(.tool-page) .tools-menu,body:has(.tool-page) .navlink{display:none}
+.tool-top{max-width:760px;padding-top:20px;text-align:center}
+.tool-top .crumbs{justify-content:center}
+.tool-top .lead{margin:0 auto 16px}
+.tool-box{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem;min-width:0}
+.fields label.wide{grid-column:1/-1}
+.fields label.tick{flex-direction:row;align-items:center;gap:8px}
+.fields label:not(.tick)>span{color:var(--muted)}
+.tool-box input:not([type=checkbox]),.tool-box select,.tool-box textarea{font:inherit;width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tool-box input[type=color]{padding:4px}
+.tool-box input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.tool-box>.chip{margin-top:12px}
+.result{margin-top:14px;min-height:60px}
+.result .hint{color:var(--muted)}
+.result dl{margin:0;display:grid;gap:8px}
+.result dl>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.result dt{color:var(--muted)}
+.result dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.out{margin-bottom:10px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px;padding:12px;border-radius:10px;border:1px dashed var(--line);font:inherit;max-height:340px;overflow:auto}
+.related{margin-top:30px}
+.topics .panel-topic.home{grid-column:1/-1}
+@media(max-width:640px){.topic-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.topic-chips .chip{white-space:nowrap}}
+@media print{.site-header,.site-footer,.faq,.related,.crumbs,.back{display:none!important}}

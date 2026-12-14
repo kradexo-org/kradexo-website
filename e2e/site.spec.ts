@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { PUZZLES, countSolutions } from '../lib/nonogram';
+import { ITEMS, LIVE_TOPICS, TOPICS } from '../lib/site';
+import { ARTICLES } from '../lib/tools/content';
+
+const TOPIC_NAMES = LIVE_TOPICS.map(t => TOPICS[t].name);
+const SOURCES = Object.values(ARTICLES).flatMap(a => (a.sources ?? []).map(s => s[1])); // tool pages ke sarkari/official source
 
 const FORMATTER = 'https://jsonformatter.kradexo.com/';
 const TOOL = '/tools/home/concrete-calculator';
@@ -53,7 +58,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.goto('/');
       await expect(page.locator('.cats h3')).toHaveText(['Tools', 'Games', 'Apps & extensions']);
       await expect(page.locator('.cats a')).toHaveCount(2);
-      await expect(page.locator('.panel-topic h3')).toHaveText(['Home projects', 'Developer tools']);
+      await expect(page.locator('.panel-topic h3')).toHaveText(TOPIC_NAMES);
       await expect(page.locator('.panel-topic.home h4')).toHaveText(['Outdoor', 'Indoor']);
       await page.locator('.panel-topic.developer .panel-head').click();
       await expect(page).toHaveURL('/tools/developer');
@@ -64,12 +69,12 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
 
-    test('Tools menu opens and Developer tools stays on this site', async ({ page }) => {
+    test('Tools menu lists every live topic and opens one', async ({ page }) => {
       await page.goto('/about');
       await page.locator('.tools-menu > summary').click();
-      const developer = page.locator('.mega-topic', { hasText: 'Developer tools' });
-      if (viewport.width <= 640) await developer.locator('summary').click(); // phone: accordion
-      await developer.locator('a.mega-all').click();
+      await expect(page.locator('.mega a.mega-link')).toHaveText(TOPIC_NAMES);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await page.locator('.mega a.mega-link', { hasText: 'Developer tools' }).click();
       await expect(page).toHaveURL('/tools/developer');
     });
 
@@ -78,7 +83,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
         await page.goto(path);
         const outside = await page.locator('a[href^="http"]').evaluateAll(a => a.map(x => x.getAttribute('href')));
         // Apne subdomain wale tools aur Privacy page ka Google ad settings link hi bahar ja sakte hain
-        expect(outside.filter(h => !/^https:\/\/[a-z0-9-]+\.kradexo\.com\//.test(h!) && h !== 'https://adssettings.google.com'), path).toEqual([]);
+        expect(outside.filter(h => !/^https:\/\/[a-z0-9-]+\.kradexo\.com\//.test(h!) && h !== 'https://adssettings.google.com' && !SOURCES.includes(h!)), path).toEqual([]);
       }
       await page.goto('/tools/developer');
       await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('on jsonformatter.kradexo.com');
@@ -159,34 +164,25 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
 
     test('all tools page filters by topic first, then by that topic\'s group', async ({ page }) => {
       await page.goto('/tools');
-      await expect(page.locator('.directory .group h2')).toHaveText(['Home projects', 'Developer tools']);
-      await expect(page.locator('.group-label')).toHaveText(['Outdoor', 'Indoor']);
-      await expect(page.locator('a.card')).toHaveCount(11);
-      await expect(page.locator('.topic-chips .chip')).toHaveText(['All', 'Home projects', 'Developer tools']);
+      await expect(page.locator('.directory .group h2')).toHaveText(TOPIC_NAMES);
+      await expect(page.locator('a.card')).toHaveCount(ITEMS.length);
+      await expect(page.locator('.topic-chips .chip')).toHaveText(['All', ...TOPIC_NAMES]);
       await expect(page.locator('.group-chips')).toHaveCount(0);
       await page.locator('.topic-chips .chip', { hasText: 'Home projects' }).click();
       await expect(page.locator('.group-chips .chip')).toHaveText(['All home projects', 'Outdoor', 'Indoor']);
       await page.locator('.group-chips .chip', { hasText: 'Outdoor' }).click();
       await expect(page.locator('a.card')).toHaveCount(6);
-      await page.locator('.topic-chips .chip', { hasText: 'Developer tools' }).click();
-      await expect(page.locator('.group-chips')).toHaveCount(0);
-      await expect(page.locator('a.card h3')).toHaveText(['JSON Formatter']);
       await page.locator('.topic-chips .chip', { hasText: 'All' }).first().click();
       await page.locator('.directory input').fill('paint');
       await expect(page.locator('a.card h3')).toHaveText(['Paint Calculator']);
     });
 
-    test('Tools menu shows topic, group and tool', async ({ page }) => {
+    test('a tool is reached topic first, then group', async ({ page }) => {
       await page.goto('/about');
       await page.locator('.tools-menu > summary').click();
-      const home = page.locator('.mega-topic', { hasText: 'Home projects' });
-      if (viewport.width <= 640) {
-        await expect(home.locator('a', { hasText: 'Paint Calculator' })).toBeHidden();
-        await home.locator('summary').click();
-      }
-      await expect(home.locator('.mega-group p')).toHaveText(['Outdoor', 'Indoor']);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await home.locator('a', { hasText: 'Paint Calculator' }).click();
+      await page.locator('.mega a.mega-link', { hasText: 'Home projects' }).click();
+      await expect(page.locator('.group h2')).toHaveText(['Outdoor', 'Indoor']);
+      await page.locator('a.card', { hasText: 'Paint Calculator' }).click();
       await expect(page).toHaveURL('/tools/home/paint-calculator');
       await expect(page.locator('.crumbs')).toContainText('Home projects / Indoor / Paint');
     });
@@ -267,7 +263,7 @@ test.describe('SEO, without JavaScript (what a crawler reads)', () => {
       await expect(page.getByRole('link', { name }).first()).toBeVisible();
     }
     await page.goto('/tools');
-    await expect(page.locator('a.card')).toHaveCount(11);
+    await expect(page.locator('a.card')).toHaveCount(ITEMS.length);
   });
 });
 

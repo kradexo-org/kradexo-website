@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { HOME_META } from '@/lib/meta';
-import { CATEGORIES, ITEMS, TOPICS } from '@/lib/site';
+import { CATEGORIES, ITEMS, LIVE_TOPICS } from '@/lib/site';
 import { TopicPanels } from '@/components/TopicPanels';
 import { Icon } from '@/components/Icons';
 
@@ -12,7 +12,7 @@ const FLOATING = ['slab', 'braces', 'roller', 'fence', 'leaf', 'ruler'];
 const item = (slug: string) => ITEMS.find(i => i.slug === slug)!;
 
 export default function Home() {
-  const topics = Object.keys(TOPICS);
+  const topics = LIVE_TOPICS;
   return (
     <>
       <section className="hero">

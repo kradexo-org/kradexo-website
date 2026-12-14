@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { LogoMark } from './Logo';
-import { ITEMS, SITE, TOPICS, type Topic } from '@/lib/site';
+import { LIVE_TOPICS, SITE, TOPICS } from '@/lib/site';
+import { Icon } from './Icons';
 
 // Tool pages (calculator repo, src/build.mjs) mein yahi header/footer markup hai: badlo to dono jagah.
-const topics = Object.values(TOPICS).map(t => ({ name: t.name, href: t.href }));
+const topics = LIVE_TOPICS.slice(0, 6).map(t => ({ name: TOPICS[t].name, href: TOPICS[t].href }));
 
 export function Header() {
   return (
@@ -12,21 +12,7 @@ export function Header() {
       <details className="tools-menu">
         <summary>Tools</summary>
         <div className="site-menu mega">
-          {(Object.keys(TOPICS) as Topic[]).map(t => {
-            const topic = TOPICS[t];
-            return (
-              <details key={t} className="mega-topic" open>
-                <summary>{topic.name}</summary>
-                {(topic.groups.length ? topic.groups : ['']).map(g => (
-                  <div key={g} className="mega-group">
-                    {g && <p>{g}</p>}
-                    {ITEMS.filter(i => i.topic === t && i.group === g).map(i => <a key={i.slug} href={i.href}>{i.name}{i.href.startsWith('http') ? ' ↗' : ''}</a>)}
-                  </div>
-                ))}
-                <a className="mega-all" href={topic.href}>All {topic.name.toLowerCase()} →</a>
-              </details>
-            );
-          })}
+          {LIVE_TOPICS.map(t => <a key={t} className="mega-link" href={TOPICS[t].href}><Icon name={TOPICS[t].icon} />{TOPICS[t].name}</a>)}
           <a className="mega-every" href="/tools">All tools →</a>
         </div>
       </details>
@@ -79,7 +65,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[]
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
         {all.map((c, i) => i < all.length - 1
-          ? <span key={c.href}><Link href={c.href}>{c.name}</Link> / </span>
+          ? <span key={c.href}><a href={c.href}>{c.name}</a> / </span>
           : <span key={c.href} aria-current="page">{c.name}</span>)}
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

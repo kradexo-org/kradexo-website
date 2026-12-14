@@ -1,14 +1,14 @@
-import { ITEMS, TOPICS, type Topic } from '@/lib/site';
+import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf } from '@/lib/site';
 import { Icon } from './Icons';
 
 // Topic -> group -> tool. Home aur /tools dono yahi dikhate hain.
 export function TopicPanels() {
   return (
     <div className="topics">
-      {(Object.keys(TOPICS) as Topic[]).map(t => {
+      {LIVE_TOPICS.map(t => {
         const topic = TOPICS[t];
         const items = ITEMS.filter(i => i.topic === t);
-        const groups = topic.groups.length ? topic.groups : [''];
+        const groups = groupsOf(t);
         return (
           <article key={t} className={`panel-topic ${t}`} data-reveal="">
             <a className="panel-head" href={topic.href}>

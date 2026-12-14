@@ -47,24 +47,14 @@ dialog.finder::backdrop{background:rgba(5,8,18,.6);-webkit-backdrop-filter:blur(
 .site-search,.site-header a.navlink,.site-header summary,.site-footer a,.finder li a{transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,transform .1s}
 .site-search:active{transform:scale(.96)}
 .site-logo svg{transition:transform .3s}.site-logo:hover svg{transform:rotate(-8deg) scale(1.12)}
-/* Tools mega menu: topic -> group -> tool */
+/* Tools menu: topic ke link */
+.site-menu.mega{left:auto;right:16px;width:min(640px,calc(100vw - 32px));max-height:min(70vh,520px);overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:12px}
+.mega a.mega-link{display:flex;align-items:center;gap:8px;padding:8px;font-size:.9rem}
+.mega a.mega-link svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.mega a.mega-every{grid-column:1/-1;justify-content:center;border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding-top:12px;color:var(--accent);font-weight:700}
+@media(max-width:640px){.site-menu.mega{left:12px;right:12px;width:auto;grid-template-columns:1fr 1fr}}
 .site-bar{position:relative}
 .site-header details.tools-menu{position:static}
-.site-menu.mega{left:auto;right:16px;width:min(620px,calc(100vw - 32px));display:grid;grid-template-columns:1.6fr 1fr;gap:4px 16px;padding:14px;max-height:calc(100vh - 90px);overflow:auto;align-items:start}
-.mega .mega-topic summary{display:block;color:var(--ink);font-weight:800;padding:6px 8px;pointer-events:none}
-.site-header .tools-menu .mega-topic summary::after{content:""}
-.mega .mega-topic[open]{display:block}
-.mega-topic:first-child .mega-group{display:inline-block;width:50%;vertical-align:top}
-.mega-group p{margin:4px 0 2px;padding:0 8px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.mega .mega-group a{padding:5px 8px;font-size:.9rem}
-.mega a.mega-all{color:var(--accent);font-weight:700;padding:8px}
-.mega a.mega-every{grid-column:1/-1;justify-content:center;border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding-top:12px;font-weight:700}
-@media(max-width:640px){
-  .site-menu.mega{left:12px;right:12px;width:auto;grid-template-columns:1fr}
-  .mega .mega-topic summary{pointer-events:auto;padding:12px 8px;border-bottom:1px solid var(--line)}
-  .site-header .tools-menu .mega-topic summary::after{content:"▾";float:right}
-  .mega-topic:first-child .mega-group{display:block;width:auto}
-}
 /* tool page: patla header, sirf logo + All tools + search + theme */
 .site-header.focus .site-bar{height:54px}.site-header.focus .site-search span,.site-header.focus .site-search kbd{display:none}
 .site-footer.focus{padding:22px 0;text-align:center}.site-footer.focus a{display:inline;margin:0 8px}.site-footer.focus p{max-width:none;margin:0 16px 8px}
