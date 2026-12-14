@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bagh Chal Online: Play the Tiger and Goat Game Free</title>
+<meta name="description" content="Play Bagh Chal (Tiger and Goat) against the computer in your browser. Choose goats or tigers, three levels, no sign-up and no download.">
+<link rel="canonical" href="https://kradexo.com/games/board/bagh-chal">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kradexo">
+<meta property="og:title" content="Bagh Chal Online: Play the Tiger and Goat Game Free">
+<meta property="og:description" content="Play Bagh Chal (Tiger and Goat) against the computer in your browser. Choose goats or tigers, three levels, no sign-up and no download.">
+<meta property="og:url" content="https://kradexo.com/games/board/bagh-chal">
+<meta property="og:image" content="https://kradexo.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,p;try{p=localStorage.getItem('kx-theme')}catch(e){}p=p==='light'||p==='dark'?p:'system';d.dataset.themePref=p;d.dataset.theme=p!=='system'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
+<link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/games/board/bagh-chal/style.css?v=69b67c47">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Bagh Chal","url":"https://kradexo.com/games/board/bagh-chal","description":"Play Bagh Chal (Tiger and Goat) against the computer in your browser. Choose goats or tigers, three levels, no sign-up and no download.","applicationCategory":"Game","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kradexo","url":"https://kradexo.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kradexo.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://kradexo.com/games"},{"@type":"ListItem","position":3,"name":"Bagh Chal","item":"https://kradexo.com/games/board/bagh-chal"}]}]}</script>
+</head>
+<body>
+<header class="site-header focus"><div class="site-bar">
+<a class="site-logo brand" href="/" aria-label="Kradexo home"><svg width="30" height="30" viewBox="596 484 408 398" aria-hidden="true"><path fill="#F59E0B" d="M603 490 L742 590 L866 683 L735 770 L603 876 L706 748 L750 684 L706 620 Z"/><path fill="#12B5D6" d="M601 537 L641 560 L641 790 L601 828 Z"/><path fill="none" stroke="#12B5D6" stroke-width="36" d="M972 506 L808 506 L672 686 L830 846 L972 846 M900 548 L900 596 L852 636 M852 722 L900 722 L958 790"/></svg><span>Kradexo</span></a>
+<span class="tool-name"><span aria-hidden="true">/</span> Bagh Chal</span>
+<button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<details class="theme"><summary aria-label="Theme"><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></summary><div class="site-menu"><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button><button type="button" data-theme-set="system" aria-pressed="false">System</button></div></details>
+</div></header>
+<main>
+<a class="back" href="/games"><span aria-hidden="true">←</span> Back to Games</a>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games">Games</a> / <span aria-current="page">Bagh Chal</span></nav>
+<h1>Bagh Chal: the Tiger and Goat game</h1>
+<p class="lead">Play against the computer. Trap the tigers with your goats, or take the tigers and hunt.</p>
+<noscript><p>Please turn on JavaScript to play.</p></noscript>
+<div id="game" hidden>
+<div class="controls">
+<button type="button" data-side="G">Play goats</button>
+<button type="button" data-side="T">Play tigers</button>
+<select id="level" aria-label="Difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+<button type="button" id="undo">Undo</button>
+<button type="button" id="new">New game</button>
+</div>
+<p class="stats"><span>Goats to place: <b id="to-place">20</b></span><span>Captured: <b id="captured">0 / 5</b></span><span>Tigers trapped: <b id="trapped">0 / 4</b></span></p>
+<p id="status" role="status"></p>
+<svg id="board" viewBox="0 0 500 500" role="group" aria-label="Bagh Chal board"></svg>
+</div>
+
+<h2>How to play Bagh Chal</h2>
+<p>Bagh Chal means “tiger movement”. It is a traditional two-player board game from Nepal, played on a grid of 25 points joined by lines. One side has 4 tigers, the other 20 goats. The two sides have different pieces and different goals, which is what makes it interesting.</p>
+<ol>
+<li>The four tigers start in the four corners.</li>
+<li>The goat player places one goat per turn on any empty point. Goats cannot move until all 20 are on the board.</li>
+<li>Tigers move one step along a line, or capture by jumping over a neighbouring goat to the empty point straight behind it.</li>
+<li>Once all goats are placed, a goat moves one step along a line per turn.</li>
+<li><b>Tigers win</b> by capturing 5 goats. <b>Goats win</b> when no tiger can move.</li>
+</ol>
+<h2>Strategy tips</h2>
+<h3>For goats</h3>
+<ul>
+<li>Start on the edges. A goat on the edge is harder to jump because there is often no point behind it.</li>
+<li>Keep goats in pairs along a line, so a tiger has nowhere to land.</li>
+<li>Be patient. Surviving the placing phase without losing goats matters more than trapping early.</li>
+</ul>
+<h3>For tigers</h3>
+<ul>
+<li>Leave the corners early and take the points with diagonal lines, which give more ways to move.</li>
+<li>Look for moves that threaten two captures at once.</li>
+<li>Do not let all four tigers crowd the same side.</li>
+</ul>
+<h2>Questions</h2>
+<h3>Who moves first?</h3>
+<p>The goats. They place one goat, then a tiger moves, and so on.</p>
+<h3>Can tigers jump over tigers or two goats?</h3>
+<p>No. A tiger jumps over exactly one goat in a straight line, onto an empty point.</p>
+<h3>Can goats capture tigers?</h3>
+<p>No. Goats win by blocking every tiger so that none can move or jump.</p>
+<h3>When is it a draw?</h3>
+<p>After all goats are placed, if the same position comes up three times or 80 moves pass with no capture.</p>
+<h3>Do I need an account or an app?</h3>
+<p>No. It runs in your browser and you play against the computer.</p>
+</main>
+<footer class="site-footer focus"><a href="/games">All games</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><p>&copy; 2026 Kradexo</p></footer>
+<script src="/header.js" defer></script>
+<script type="module" src="/games/board/bagh-chal/app.js?v=69b67c47"></script>
+</body>
+</html>

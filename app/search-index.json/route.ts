@@ -9,6 +9,6 @@ export function GET() {
       site: i.href.startsWith('http') ? new URL(i.href).host : '',
       text: `${i.name} ${i.description} ${i.group} ${TOPICS[i.topic].name} ${i.words ?? ''}`.toLowerCase(),
     })),
-    ...GAMES.map(g => ({ name: g.name, href: g.href, topic: 'Games', description: g.description, site: '', text: `${g.name} ${g.description} ${g.group} game puzzle picross`.toLowerCase() })),
+    ...GAMES.map(g => ({ name: g.name, href: g.href, topic: 'Games', description: g.description, site: '', text: `${g.name} ${g.description} ${g.group} game ${g.words}`.toLowerCase() })),
   ]);
 }

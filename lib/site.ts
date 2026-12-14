@@ -19,7 +19,9 @@ export const CATEGORIES = [
 
 // Games alag list mein (tools ki ginti aur search groups mein na milein).
 export const GAMES = [
-  { name: 'Nonogram', href: '/games/puzzle/nonogram', group: 'Puzzle', icon: 'game', description: 'Picture logic puzzles: use the numbers to reveal a hidden picture.' },
+  // Page kradexo-bagh-chal repo se: uska build output public/games/ mein copy hota hai.
+  { name: 'Bagh Chal', href: '/games/board/bagh-chal', group: 'Board', icon: 'board', description: 'Tiger and Goat board game against the computer', words: 'tiger goat board strategy nepal' },
+  { name: 'Nonogram', href: '/games/puzzle/nonogram', group: 'Puzzle', icon: 'game', description: 'Picture logic puzzles: use the numbers to reveal a hidden picture.', words: 'puzzle picross logic' },
 ];
 
 export const TOPICS = {

@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icons';
 
 // Jab tak koi game nahi hai, page Google mein index nahi hoga.
 export const metadata: Metadata = {
-  ...pageMeta('Games', 'Free browser puzzle games from Kradexo, starting with Nonogram picture logic puzzles. No downloads, no sign-up.', '/games'),
+  ...pageMeta('Games', 'Free browser puzzle games from Kradexo, including Bagh Chal (Tiger and Goat) and Nonogram. No downloads, no sign-up.', '/games'),
   ...(GAMES.length ? {} : { robots: { index: false, follow: true } }),
 };
 
