@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import * as C from './calc';
+import { MORE_FORMS } from './forms2';
 
 export type Field = {
   id: string;
@@ -97,3 +98,5 @@ export const FORMS: Record<string, Form> = {
     },
   },
 };
+
+Object.assign(FORMS, MORE_FORMS);

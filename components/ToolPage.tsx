@@ -1,0 +1,49 @@
+import { ITEMS, TOPICS, type Item, type Topic } from '@/lib/site';
+import { ARTICLES } from '@/lib/tools/content';
+import { BackLink, Breadcrumbs } from './Layout';
+import { Icon } from './Icons';
+import { ToolBody } from './ToolBody';
+
+export const groupId = (group: string) => group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// Side mein doosre topic ke ye tool
+const OTHERS = ['json-formatter', 'percentage-calculator', 'password-generator', 'sip-calculator', 'jpg-to-png-converter', 'spin-wheel'];
+
+function List({ title, items, current }: { title: string; items: Item[]; current: string }) {
+  return (
+    <div className="more-group"><p>{title}</p><ul>
+      {items.map(i => <li key={i.slug}><a href={i.href} aria-current={i.slug === current ? 'page' : undefined}><Icon name={i.icon} /><span>{i.name}</span></a></li>)}
+    </ul></div>
+  );
+}
+
+export function ToolPage({ item }: { item: Item }) {
+  const topic = TOPICS[item.topic as Topic];
+  const article = ARTICLES[item.slug];
+  const same = ITEMS.filter(i => i.topic === item.topic);
+  const others = OTHERS.filter(s => s !== item.slug).map(s => ITEMS.find(i => i.slug === s)!).filter(i => i.topic !== item.topic).slice(0, 5);
+  return (
+    <div className="tool-page container">
+      <BackLink href={topic.href} label={`Back to ${topic.name}`} />
+      <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: topic.name, href: topic.href }, { name: item.group, href: `${topic.href}#${groupId(item.group)}` }, { name: item.name, href: item.href }]} />
+      <div className="hd"><span className="hd-icon"><Icon name={item.icon} /></span><h1>{item.name}</h1></div>
+      <p className="lead">{article.lead}</p>
+      <ul className="badges"><li>Free</li><li>No sign-up</li><li>Instant results</li></ul>
+      <div className="shell">
+        <div className="tool"><ToolBody slug={item.slug} /></div>
+        <nav className="more" aria-label={`More ${topic.name}`}>
+          <h2>{`More ${topic.name.toLowerCase().replace(/ tools$/, '')} tools`}</h2>
+          <List title={topic.name} items={same} current={item.slug} />
+          <List title="Also useful" items={others} current={item.slug} />
+          <a className="more-all" href="/tools">All tools →</a>
+        </nav>
+        <article className="faq">
+          <h2>How it works</h2>
+          {article.how.map(p => <p key={p}>{p}</p>)}
+          <h2>Questions</h2>
+          {article.faq.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+          {article.sources && <><h2>Sources</h2><ul>{article.sources.map(([label, url]) => <li key={url}><a href={url} rel="noopener" target="_blank">{label}</a></li>)}</ul></>}
+        </article>
+      </div>
+    </div>
+  );
+}

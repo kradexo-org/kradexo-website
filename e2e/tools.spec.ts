@@ -45,6 +45,11 @@ for (const [topic, slug, , name] of TOOL_META) {
     const res = await page.goto(`/tools/${topic}/${slug}`);
     expect(res!.status()).toBe(200);
     await expect(page.locator('h1')).toHaveText(name);
+    await expect(page.locator('.site-header.focus .tool-name')).toContainText(name);
+    await expect(page.locator('.site-header .tools-menu')).toHaveCount(0);
+    await expect(page.locator('.badges li')).toHaveCount(3);
+    await expect(page.locator('nav.more a[aria-current=page]')).toHaveText(name);
+    await expect(page.locator('.hd-icon')).toBeVisible();
     await expect(page.locator('[data-result], .result').first()).not.toBeEmpty();
     await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

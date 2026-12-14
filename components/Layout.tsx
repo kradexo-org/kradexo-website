@@ -1,37 +1,9 @@
 import { LogoMark } from './Logo';
+export { Header } from './Header';
 import { LIVE_TOPICS, SITE, TOPICS } from '@/lib/site';
-import { Icon } from './Icons';
 
 // Tool pages (calculator repo, src/build.mjs) mein yahi header/footer markup hai: badlo to dono jagah.
 const topics = LIVE_TOPICS.slice(0, 6).map(t => ({ name: TOPICS[t].name, href: TOPICS[t].href }));
-
-export function Header() {
-  return (
-    <header className="site-header"><div className="site-bar">
-      <a className="site-logo" href="/" aria-label="Kradexo home"><LogoMark size={30} /><span>Kradexo</span></a>
-      <details className="tools-menu">
-        <summary>Tools</summary>
-        <div className="site-menu mega">
-          {LIVE_TOPICS.map(t => <a key={t} className="mega-link" href={TOPICS[t].href}><Icon name={TOPICS[t].icon} />{TOPICS[t].name}</a>)}
-          <a className="mega-every" href="/tools">All tools →</a>
-        </div>
-      </details>
-      <a className="navlink" href="/games">Games</a>
-      <a className="navlink wide" href="/about">About</a>
-      <button type="button" className="site-search" data-search aria-label="Search tools">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-        <span>Search tools</span><kbd>Ctrl K</kbd>
-      </button>
-      <details className="theme">
-        <summary aria-label="Theme">
-          <svg className="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
-          <svg className="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z" /></svg>
-        </summary>
-        <div className="site-menu">{['light', 'dark', 'system'].map(t => <button key={t} type="button" data-theme-set={t} aria-pressed="false">{t[0].toUpperCase() + t.slice(1)}</button>)}</div>
-      </details>
-    </div></header>
-  );
-}
 
 export function Footer() {
   const social = Object.entries(SITE.social).filter(([, v]) => v);

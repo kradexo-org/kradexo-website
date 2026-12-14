@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/meta';
 import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf, indexableTopic, type Topic } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
+import { groupId } from '@/components/ToolPage';
 
 // /tools/home ka apna page hai.
 export const dynamicParams = false;
@@ -29,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ topic: string
       </div></section>
       <div className="container">
         {groupsOf(t).map(g => (
-          <section key={g} className="group">
+          <section key={g} id={groupId(g)} className="group">
             <h2>{g}</h2>
             <div className="grid">{ITEMS.filter(i => i.topic === t && i.group === g).map(i => <ToolCard key={i.slug} item={i} />)}</div>
           </section>
