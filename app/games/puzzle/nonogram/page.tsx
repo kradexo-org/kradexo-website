@@ -18,7 +18,7 @@ export default function Page() {
       <div className="container game">
         <BackLink href="/games" label="Games" />
         <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Puzzle', href: '/games#puzzle' }, { name: 'Nonogram', href: '/games/puzzle/nonogram' }]} />
-        <Banner section="games" group="Puzzle"><h1>Nonogram</h1><p className="lead">Use the numbers to reveal the hidden picture.</p></Banner>
+        <Banner section="games" group="Puzzle" slug="nonogram"><h1>Nonogram</h1><p className="lead">Use the numbers to reveal the hidden picture.</p></Banner>
         <Nonogram />
       </div>
       <div className="container prose faq">

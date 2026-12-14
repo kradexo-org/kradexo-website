@@ -271,8 +271,8 @@ section.group:has(>.group-title){padding:4px 16px 18px;margin-top:22px;border-ra
 .result dl>div{border-left:4px solid var(--accent)}
 .tool-box{border-top:5px solid var(--accent)}
 @keyframes kx-wiggle{25%{transform:rotate(-12deg) scale(1.15)}65%{transform:rotate(10deg) scale(1.15)}}
-@keyframes kx-pop{from{opacity:.2;transform:scale(.97)}}
+@keyframes kx-pop{from{transform:scale(.97)}}
 /* scroll par ek ke baad ek upar aate hain (jahan browser support kare) */
 @supports (animation-timeline:view()){.tool-card,.tiles>li{animation:kx-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
-@keyframes kx-reveal{from{opacity:.25;translate:0 28px}}
+@keyframes kx-reveal{from{translate:0 24px}}
 @media(prefers-reduced-motion:reduce){.tool-card,.tiles>li,.tile *,.group-icon,.group-title::after,.tool-card:hover .icon,.result dl>div{animation:none!important}}

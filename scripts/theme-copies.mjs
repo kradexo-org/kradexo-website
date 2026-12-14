@@ -10,17 +10,17 @@ const icons = Object.fromEntries([...read('components/Icons.tsx').matchAll(/^\s+
 const meta = read('lib/site.ts');
 const groupOf = slug => new RegExp(`home\\('${slug}', '(\\w+)'`).exec(meta)?.[1];
 
-function block(th, topic) {
+function block(th, topic, slug) {
   const css = themeCss(th);
   const art = Array.from({ length: 10 }, (_, i) => `<span style="--i:${i};--x:${(i * 41 + 4) % 96}%;--y:${(i * 29 + 12) % 88}%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[th.motifs[i % th.motifs.length]]}"/></svg></span>`).join('');
   return { head: `<!--kx-theme--><style>${css}</style><!--/kx-theme-->`, body: `<!--kx-art--><div class="backdrop ${th.pattern} ${th.anim}" data-topic="${topic}" aria-hidden="true">${art}</div><!--/kx-art-->` };
 }
 
-function apply(file, th, topic) {
+function apply(file, th, topic, slug) {
   const { head, body } = block(th, topic);
   // pehle purana banner hatao, phir naya lagao
   const bare = read(file).replace(/<!--kx-banner-->[\s\S]*?<!--\/kx-banner-open-->/g, '').replace(/<!--kx-banner-end-->[\s\S]*?<!--\/kx-banner-->/g, '');
-  const open = `<!--kx-banner--><div class="banner scene-${th.scene}" style="${bannerStyle(th)}">${bannerArt(th)}<div class="banner-text"><!--/kx-banner-open-->`;
+  const open = `<!--kx-banner--><div class="banner scene-${th.scene}" style="${bannerStyle(th)}">${bannerArt(th, slug)}<div class="banner-text"><!--/kx-banner-open-->`;
   const close = '<!--kx-banner-end--></div></div><!--/kx-banner-->';
   // calculator: heading se badges tak; Bagh Chal: heading aur lead
   const block_ = bare.includes('class="hd"') ? /<div class="hd">[\s\S]*?<ul class="badges">[\s\S]*?<\/ul>/ : /<h1>[\s\S]*?<p class="lead">[\s\S]*?<\/p>/;
@@ -37,8 +37,8 @@ let count = 0;
 for (const name of readdirSync(new URL('../public/tools/home/', import.meta.url))) {
   if (!name.endsWith('-calculator.html')) continue;
   const slug = name.replace('-calculator.html', '');
-  apply(`public/tools/home/${name}`, resolveTheme('tools', 'home', groupOf(slug), slug), 'home');
+  apply(`public/tools/home/${name}`, resolveTheme('tools', 'home', groupOf(slug), slug), 'home', slug);
   count++;
 }
-apply('public/games/board/bagh-chal.html', resolveTheme('games', undefined, 'Board'), 'games');
+apply('public/games/board/bagh-chal.html', resolveTheme('games', undefined, 'Board'), 'games', 'bagh-chal');
 console.log(`themed ${count} calculators and Bagh Chal`);

@@ -127,7 +127,7 @@ dialog.install>div{padding:18px}dialog.install h2{margin:0 0 8px;font-size:1.2re
 html{scrollbar-color:var(--accent) transparent}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 @keyframes kx-flow{50%{background-position:100% 100%}}
-@keyframes kx-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes kx-in{from{transform:translateY(10px)}}
 @keyframes kx-bob{50%{transform:translateY(-10px) rotate(10deg)}}
 @keyframes kx-spin{to{transform:rotate(360deg)}}
 @keyframes kx-flicker{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.14,.92) rotate(4deg)}}
@@ -141,3 +141,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 @media(max-width:640px){.banner{border-radius:18px;padding:20px 12px}.art b:nth-of-type(n+6){display:none}}
 @media(prefers-reduced-motion:reduce){.banner,.banner *{animation:none!important}}
 @media print{.banner{background:none;color:#000;box-shadow:none;min-height:0}.art-wrap{display:none}.banner h1,.banner .hd h1,.banner .lead{color:#000;text-shadow:none}}
+/* har tool ka apna chitran */
+.illus{position:absolute;left:3%;top:50%;width:132px;height:132px;margin-top:-66px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9;overflow:visible}
+.illus *{transform-box:fill-box;transform-origin:center}
+.illus text{fill:#fff;stroke:none;font-weight:800;font-family:system-ui,sans-serif}
+.illus .f{fill:rgba(255,255,255,.28)}
+.illus .s{animation:kx-spin 9s linear infinite}
+.illus .b{animation:kx-bob 3s ease-in-out infinite}
+.illus .w{animation:kx-sway 2.6s ease-in-out infinite alternate}
+.illus .k{animation:kx-blink 2.4s ease-in-out infinite}
+.illus .g{transform-origin:bottom;animation:kx-grow 2.4s ease-in-out infinite alternate}
+.illus .d{stroke-dasharray:100;animation:kx-draw 3.6s ease-in-out infinite}
+@keyframes kx-blink{50%{opacity:.3}}
+@keyframes kx-draw{0%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+@media(max-width:900px){.illus{left:auto;right:8px;top:8px;margin:0;width:54px;height:54px;opacity:.55}}

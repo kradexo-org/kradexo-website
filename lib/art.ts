@@ -1,4 +1,5 @@
 import type { Theme } from './themes';
+import { ILLUS } from './illus.ts';
 
 const many = (n: number, f: (i: number) => string) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const spot = (i: number) => `--i:${i};--x:${(i * 37 + 3) % 95}%;--y:${(i * 53 + 9) % 80}%`;
@@ -16,9 +17,10 @@ const SCENES: Record<Theme['scene'], () => string> = {
   orbit: () => '<span class="fx-orbit a"></span><span class="fx-orbit b"></span>',
 };
 
-export function bannerArt(th: Theme) {
+export function bannerArt(th: Theme, slug?: string) {
+  const own = slug && ILLUS[slug] ? `<svg class="illus" data-tool="${slug}" viewBox="0 0 100 100">${ILLUS[slug]}</svg>` : '';
   const glyphs = th.glyphs.split(' ');
-  return `<span class="art" aria-hidden="true">${SCENES[th.scene]()}${many(9, i => `<b style="${spot(i)}">${glyphs[i % glyphs.length].replace(/</g, '&lt;')}</b>`)}</span>`;
+  return `<span class="art" aria-hidden="true">${SCENES[th.scene]()}${many(9, i => `<b style="${spot(i)}">${glyphs[i % glyphs.length].replace(/</g, '&lt;')}</b>`)}${own}</span>`;
 }
 
 export const bannerStyle = (th: Theme) => `--from:${th.from};--to:${th.to}`;

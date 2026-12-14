@@ -7,7 +7,7 @@ export function Banner({ section = 'tools', topic, group, slug, children }: { se
   const th = resolveTheme(section, topic, group, slug);
   return (
     <div className={`banner scene-${th.scene}`} style={{ '--from': th.from, '--to': th.to } as CSSProperties}>
-      <span className="art-wrap" dangerouslySetInnerHTML={{ __html: bannerArt(th) }} />
+      <span className="art-wrap" dangerouslySetInnerHTML={{ __html: bannerArt(th, slug) }} />
       <div className="banner-text">{children}</div>
     </div>
   );

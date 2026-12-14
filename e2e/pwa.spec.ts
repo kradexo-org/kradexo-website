@@ -3,6 +3,8 @@ import { contrast } from '../lib/tools/calc';
 import { GROUP_THEMES, SECTION_THEMES, TOPIC_THEMES, TOOL_THEMES, resolveTheme } from '../lib/themes';
 import { GUIDES, guidePath } from '../lib/guides';
 import { ITEMS } from '../lib/site';
+import { TOOL_META } from '../lib/tools/meta';
+import { ILLUS } from '../lib/illus';
 
 test('every theme colour stays readable in light and dark', () => {
   for (const th of [...Object.values(SECTION_THEMES), ...Object.values(TOPIC_THEMES), ...Object.values(GROUP_THEMES), ...Object.values(TOOL_THEMES)]) {
@@ -122,4 +124,23 @@ test('topics, groups and tools look different from each other, and move', async 
   await expect(page.locator('.banner .art b').first()).not.toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.banner .art b').first()).toHaveCSS('animation-name', 'none');
+});
+
+test('every tool has its own drawing', () => {
+  const calculators = ITEMS.filter(i => i.topic === 'home').map(i => i.slug);
+  const slugs = [...TOOL_META.map(m => m[1]), ...calculators, 'bagh-chal', 'nonogram'];
+  expect(slugs.filter(s => !ILLUS[s])).toEqual([]);
+  expect(new Set(slugs.map(s => ILLUS[s])).size).toBe(slugs.length);
+});
+
+test('heading and banner are fully visible as soon as the page paints', async ({ page }) => {
+  for (const path of ['/tools/money', '/tools/devotional/jaap-counter', '/tools/home/concrete-calculator', '/']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const faded = await page.locator('h1').evaluate(h => {
+      for (let e: Element | null = h; e; e = e.parentElement) if (Number(getComputedStyle(e).opacity) < 1) return e.className || e.tagName;
+      return '';
+    });
+    expect(faded, path).toBe('');
+    if (path !== '/' && path !== '/tools/money') await expect(page.locator('.banner .illus')).toBeVisible();
+  }
 });
