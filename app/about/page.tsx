@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { Breadcrumbs } from '@/components/Layout';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
 export const metadata: Metadata = pageMeta('About', 'Kradexo is a small independent brand building practical, private tools for developers and everyone else.', '/about');
 export default function Page() {
-  return (<div className="container prose"><Breadcrumbs trail={[{ name: 'About', href: '/about' }]} />
+  return (<div className="container prose"><BackLink href="/" label="Home" />
+<Breadcrumbs trail={[{ name: 'About', href: '/about' }]} />
     <h1>About Kradexo</h1>
     <p>Kradexo is a small independent brand that builds practical tools and games. Our aim is simple: make free versions of tools that are usually paid, so anyone can use them without signing up.</p>
     <h2>What we make</h2>

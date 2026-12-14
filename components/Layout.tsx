@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { LogoMark } from './Logo';
-import { ITEMS, SITE, TOPICS } from '@/lib/site';
+import { SITE, TOPICS } from '@/lib/site';
 
 // Tool pages (calculator repo, src/build.mjs) mein yahi header/footer markup hai: badlo to dono jagah.
-const topics = Object.values(TOPICS).map(t => ({ name: t.name, href: t.href || ITEMS.find(i => TOPICS[i.topic] === t)!.href }));
+const topics = Object.values(TOPICS).map(t => ({ name: t.name, href: t.href }));
 
 export function Header() {
   return (
@@ -37,6 +37,10 @@ export function Footer() {
       </div>
     </div><div className="site-copy">&copy; 2026 Kradexo</div></footer>
   );
+}
+
+export function BackLink({ href, label }: { href: string; label: string }) {
+  return <a className="back" href={href}><span aria-hidden="true">←</span> {label}</a>;
 }
 
 export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[] }) {

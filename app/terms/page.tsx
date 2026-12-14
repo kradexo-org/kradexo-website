@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { Breadcrumbs } from '@/components/Layout';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
 export const metadata: Metadata = pageMeta('Terms of Use', 'Terms of use for kradexo.com and Kradexo tools.', '/terms');
 export default function Page() {
-  return (<div className="container prose"><Breadcrumbs trail={[{ name: 'Terms of Use', href: '/terms' }]} />
+  return (<div className="container prose"><BackLink href="/" label="Home" />
+<Breadcrumbs trail={[{ name: 'Terms of Use', href: '/terms' }]} />
     <h1>Terms of Use</h1>
     <p className="muted">Last updated: 13 December 2026</p>
     <p>By using kradexo.com and our tools (&quot;the Sites&quot;), you agree to these terms.</p>

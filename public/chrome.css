@@ -32,3 +32,18 @@ dialog.finder::backdrop{background:rgba(10,15,28,.55)}
 .finder p{margin:0;padding:12px 16px;color:#5a6578}
 @media(max-width:640px){.site-search span,.site-search kbd{display:none}.site-header .wide{display:none}.site-logo{font-size:1.08rem}.site-header a.navlink,.site-header summary{padding:8px}}
 @media print{.site-header,.site-footer{display:none}}
+/* page badalte waqt halka fade (jis browser mein support hai) */
+@view-transition{navigation:auto}
+.site-menu{animation:pop .18s ease-out}
+dialog.finder[open]{animation:pop .2s ease-out}
+.site-search,.site-header a.navlink,.site-header summary,.site-footer a,.finder li a{transition:background-color .2s,border-color .2s,color .2s}
+.site-search:active{transform:scale(.96)}
+.site-logo svg{transition:transform .3s}.site-logo:hover svg{transform:rotate(-8deg) scale(1.1)}
+/* tool page: patla header, sirf logo + All tools + search */
+.site-header.focus .site-bar{height:54px}.site-header.focus .site-search span,.site-header.focus .site-search kbd{display:none}
+.site-footer.focus{padding:20px 0;text-align:center}.site-footer.focus a{display:inline;margin:0 8px}.site-footer.focus p{max-width:none;margin:0 16px 8px}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

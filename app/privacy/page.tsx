@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { Breadcrumbs } from '@/components/Layout';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
 export const metadata: Metadata = pageMeta('Privacy Policy', 'How Kradexo handles your data, cookies and advertising.', '/privacy');
 export default function Page() {
-  return (<div className="container prose"><Breadcrumbs trail={[{ name: 'Privacy Policy', href: '/privacy' }]} />
+  return (<div className="container prose"><BackLink href="/" label="Home" />
+<Breadcrumbs trail={[{ name: 'Privacy Policy', href: '/privacy' }]} />
     <h1>Privacy Policy</h1>
     <p className="muted">Last updated: 13 December 2026</p>
     <p>This policy covers kradexo.com and the tools hosted on its subdomains, such as jsonformatter.kradexo.com (&quot;the Sites&quot;). We keep it short and plain.</p>

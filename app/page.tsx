@@ -2,13 +2,17 @@ import { HOME_META } from '@/lib/meta';
 import { FEATURED, ITEMS, TOPICS, type Topic } from '@/lib/site';
 import { ToolCard } from '@/components/ToolCard';
 import { Icon } from '@/components/Icons';
+import { LogoMark } from '@/components/Logo';
 
 export const metadata = HOME_META;
 
 export default function Home() {
   return (
     <>
-      <section className="hero"><div className="container">
+      <section className="hero">
+        <span className="glow one" aria-hidden="true" /><span className="glow two" aria-hidden="true" />
+        <div className="container">
+        <span className="hero-logo" aria-hidden="true"><LogoMark size={64} /></span>
         <h1>Free online tools that <em>just work</em></h1>
         <p className="lead">No sign-up and no clutter. What you type stays in your browser.</p>
         <button type="button" className="hero-search" data-search>
@@ -22,7 +26,7 @@ export default function Home() {
           {(Object.keys(TOPICS) as Topic[]).map(t => {
             const items = ITEMS.filter(i => i.topic === t);
             return (
-              <a key={t} className="card topic" href={TOPICS[t].href || items[0].href}>
+              <a key={t} className="card topic" href={TOPICS[t].href}>
                 <span className={`icon ${t}`}><Icon name={TOPICS[t].icon} /></span>
                 <span><h3>{TOPICS[t].name}</h3><p>{TOPICS[t].blurb}</p><span className="count">{items.length} {items.length === 1 ? 'tool' : 'tools'}</span></span>
               </a>

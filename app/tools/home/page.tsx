@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
 import { ITEMS, TOPICS } from '@/lib/site';
-import { Breadcrumbs } from '@/components/Layout';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
 
 const title = 'Home Project Calculators: Materials, Bags and Cost';
@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <>
       <section className="top"><div className="container">
+        <BackLink href="/tools" label="All tools" />
         <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: 'Home projects', href: '/tools/home' }]} />
         <h1>Home project calculators</h1>
         <p className="lead">Measure once, buy the right amount: a shopping list, a diagram and a cost estimate from your own prices.</p>

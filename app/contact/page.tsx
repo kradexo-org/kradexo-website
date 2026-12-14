@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { Breadcrumbs } from '@/components/Layout';
+import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
 export const metadata: Metadata = pageMeta('Contact', 'Contact Kradexo for feedback, bug reports, tool ideas or work enquiries.', '/contact');
 export default function Page() {
-  return (<div className="container prose"><Breadcrumbs trail={[{ name: 'Contact', href: '/contact' }]} />
+  return (<div className="container prose"><BackLink href="/" label="Home" />
+<Breadcrumbs trail={[{ name: 'Contact', href: '/contact' }]} />
     <h1>Contact</h1>
     <p>Questions, bug reports, tool ideas or work enquiries: we read everything.</p>
     <h2>Email</h2>
