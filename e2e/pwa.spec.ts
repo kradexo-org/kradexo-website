@@ -117,13 +117,13 @@ test('topics, groups and tools look different from each other, and move', async 
     await page.goto(path);
     const banner = page.locator('.banner');
     await expect(banner, path).toHaveCount(1);
-    seen.add(await banner.evaluate(b => `${getComputedStyle(b).backgroundImage}|${b.querySelector('.art')!.innerHTML.length}`));
+    seen.add(await banner.evaluate(b => `${getComputedStyle(b).backgroundImage}|${b.querySelector('.fx-art')!.innerHTML.length}`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);
   }
   expect(seen.size).toBe(paths.length);
-  await expect(page.locator('.banner .art b').first()).not.toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.banner .fx-art b').first()).not.toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.banner .art b').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.banner .fx-art b').first()).toHaveCSS('animation-name', 'none');
 });
 
 test('every tool has its own drawing', () => {
@@ -141,6 +141,44 @@ test('heading and banner are fully visible as soon as the page paints', async ({
       return '';
     });
     expect(faded, path).toBe('');
-    if (path !== '/' && path !== '/tools/money') await expect(page.locator('.banner .illus')).toBeVisible();
+    if (path !== '/' && path !== '/tools/money') await expect(page.locator('.banner .tool-art')).toBeVisible();
+  }
+});
+
+test('tool sits right under the hero; guides come after it', async ({ page }) => {
+  await page.goto('/tools/devotional/jaap-counter');
+  const top = (s: string) => page.locator(s).first().evaluate(e => e.getBoundingClientRect().top);
+  expect(await top('.guides-list')).toBeGreaterThan(await top('.shell'));
+  expect(await page.locator('.banner').evaluate(b => b.nextElementSibling?.className)).toBe('shell');
+});
+
+test('white text is readable on every topic hero', async ({ page }) => {
+  test.setTimeout(90000);
+  for (const topic of Object.keys(TOPIC_THEMES)) {
+    await page.goto(topic === 'home' ? '/tools/home' : `/tools/${topic}`);
+    const colours = await page.locator('.banner').evaluate(b => [...getComputedStyle(b).backgroundImage.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m => '#' + m.slice(1).map(n => Number(n).toString(16).padStart(2, '0')).join('')));
+    expect(colours.length, topic).toBeGreaterThanOrEqual(2);
+    for (const c of colours) expect(contrast(c, '#ffffff')!, `${topic} ${c}`).toBeGreaterThanOrEqual(4.5);
+    await expect(page.locator('.banner .lead')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  }
+});
+
+test('drawings fit inside their banner at every width', async ({ page }) => {
+  test.setTimeout(150000);
+  const paths = [...TOOL_META.map(m => `/tools/${m[0]}/${m[1]}`), ...ITEMS.filter(i => i.topic === 'home').map(i => i.href), '/games/board/bagh-chal', '/games/puzzle/nonogram'];
+  for (const path of paths) {
+    await page.goto(path);
+    for (const width of [320, 768, 901, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const out = await page.locator('.banner').evaluate(b => {
+        const box = b.getBoundingClientRect(), i = b.querySelector('.tool-art')!.getBoundingClientRect();
+        const words = [...b.querySelectorAll('h1, .lead')].map(e => { const range = document.createRange(); range.selectNodeContents(e); return range.getBoundingClientRect(); });
+        return {
+          outside: i.left < box.left || i.right > box.right || i.top < box.top || i.bottom > box.bottom,
+          onText: innerWidth > 900 && words.some(w => w.left < i.right && w.right > i.left && w.top < i.bottom && w.bottom > i.top),
+        };
+      });
+      expect(out, `${path} at ${width}`).toEqual({ outside: false, onText: false });
+    }
   }
 });

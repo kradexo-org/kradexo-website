@@ -18,9 +18,9 @@ const SCENES: Record<Theme['scene'], () => string> = {
 };
 
 export function bannerArt(th: Theme, slug?: string) {
-  const own = slug && ILLUS[slug] ? `<svg class="illus" data-tool="${slug}" viewBox="0 0 100 100">${ILLUS[slug]}</svg>` : '';
+  const own = slug && ILLUS[slug] ? `<svg class="tool-art" data-tool="${slug}" viewBox="0 0 100 100">${ILLUS[slug]}</svg>` : '';
   const glyphs = th.glyphs.split(' ');
-  return `<span class="art" aria-hidden="true">${SCENES[th.scene]()}${many(9, i => `<b style="${spot(i)}">${glyphs[i % glyphs.length].replace(/</g, '&lt;')}</b>`)}${own}</span>`;
+  return `<span class="fx-art" aria-hidden="true">${SCENES[th.scene]()}${many(9, i => `<b style="${spot(i)}">${glyphs[i % glyphs.length].replace(/</g, '&lt;')}</b>`)}${own}</span>`;
 }
 
 export const bannerStyle = (th: Theme) => `--from:${th.from};--to:${th.to}`;

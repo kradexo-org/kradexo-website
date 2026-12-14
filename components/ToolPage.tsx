@@ -34,7 +34,6 @@ export function ToolPage({ item }: { item: Item }) {
         <p className="lead">{article.lead}</p>
         <ul className="badges"><li>Free</li><li>No sign-up</li><li>Instant results</li><li className="act"><button type="button" data-install>Install app</button></li></ul>
       </Banner>
-      <TopicGuides topic={item.topic} />
       <div className="shell">
         <div className="tool"><ToolBody slug={item.slug} /></div>
         <nav className="more" aria-label={`More ${topic.name}`}>
@@ -51,6 +50,7 @@ export function ToolPage({ item }: { item: Item }) {
           {article.sources && <><h2>Sources</h2><ul>{article.sources.map(([label, url]) => <li key={url}><a href={url} rel="noopener" target="_blank">{label}</a></li>)}</ul></>}
         </article>
       </div>
+      <TopicGuides topic={item.topic} />
     </div>
   );
 }
