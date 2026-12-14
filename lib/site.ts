@@ -13,8 +13,13 @@ export const SITE = {
 // Home page ke bade hisse. href khali = abhi page nahi hai ("Coming soon").
 export const CATEGORIES = [
   { name: 'Tools', href: '/tools', icon: 'braces', blurb: 'Calculators and developer tools that run in your browser.' },
-  { name: 'Games', href: '/games', icon: 'game', blurb: 'Free browser games. No downloads.' },
+  { name: 'Games', href: '/games', icon: 'game', blurb: 'Free browser puzzles. No downloads.' },
   { name: 'Apps & extensions', href: '', icon: 'puzzle', blurb: 'Android apps, Chrome and VS Code extensions.' },
+];
+
+// Games alag list mein (tools ki ginti aur search groups mein na milein).
+export const GAMES = [
+  { name: 'Nonogram', href: '/games/nonogram', group: 'Puzzle', icon: 'game', description: 'Picture logic puzzles: use the numbers to reveal a hidden picture.' },
 ];
 
 export const TOPICS = {
@@ -59,3 +64,6 @@ export const ITEMS: Item[] = [
     words: 'validator viewer csv yaml jwt',
   },
 ];
+
+// Topic page Google mein tabhi, jab usme kam se kam 3 apne (isi site wale) tools hon.
+export const indexableTopic = (topic: Topic) => ITEMS.filter(i => i.topic === topic && i.href.startsWith('/')).length >= 3;

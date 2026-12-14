@@ -14,7 +14,7 @@ export function TopicPanels() {
             <a className="panel-head" href={topic.href}>
               <span className={`icon ${t}`}><Icon name={topic.icon} /></span>
               <span><h3>{topic.name}</h3><p>{topic.blurb}</p></span>
-              <span className="count">{`${items.length} ${items.length === 1 ? 'tool' : 'tools'} →`}</span>
+              <span className="count">See all →</span>
             </a>
             {groups.map(g => (
               <div key={g} className="subgroup">

@@ -1,19 +1,40 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { ITEMS } from '@/lib/site';
+import { GAMES } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
+import { Icon } from '@/components/Icons';
 
-const hasGames = ITEMS.some(i => i.category === 'games');
 // Jab tak koi game nahi hai, page Google mein index nahi hoga.
-export const metadata: Metadata = { ...pageMeta('Games', 'Free browser games from Kradexo. No downloads, no sign-up.', '/games'), ...(hasGames ? {} : { robots: { index: false, follow: true } }) };
+export const metadata: Metadata = {
+  ...pageMeta('Games', 'Free browser puzzle games from Kradexo, starting with Nonogram picture logic puzzles. No downloads, no sign-up.', '/games'),
+  ...(GAMES.length ? {} : { robots: { index: false, follow: true } }),
+};
 
 export default function Page() {
+  const groups = [...new Set(GAMES.map(g => g.group))];
   return (
-    <div className="container prose">
-      <BackLink href="/" label="Home" />
-      <Breadcrumbs trail={[{ name: 'Games', href: '/games' }]} />
-      <h1>Games</h1>
-      <p>Free browser games are coming soon.</p>
-    </div>
+    <>
+      <section className="top"><div className="container">
+        <BackLink href="/" label="Home" />
+        <Breadcrumbs trail={[{ name: 'Games', href: '/games' }]} />
+        <h1>Games</h1>
+        <p className="lead">Free games that run in your browser. More are on the way.</p>
+      </div></section>
+      <div className="container">
+        {groups.map(group => (
+          <section key={group} className="group">
+            <h2>{group}</h2>
+            <div className="grid">
+              {GAMES.filter(g => g.group === group).map(g => (
+                <a key={g.href} className="card" href={g.href}>
+                  <span className="icon"><Icon name={g.icon} /></span>
+                  <span><h3>{g.name}</h3><p>{g.description}</p></span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

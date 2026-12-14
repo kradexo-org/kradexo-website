@@ -20,7 +20,7 @@ export default function Home() {
         <span className="gridlines" aria-hidden="true" />
         <span className="floaters" aria-hidden="true">{FLOATING.map((f, i) => <span key={f} style={n(i)}><Icon name={f} /></span>)}</span>
         <div className="container">
-          <span className="pill"><i aria-hidden="true" />{`${ITEMS.length} free tools · no sign-up`}</span>
+          <span className="pill"><i aria-hidden="true" />Free tools · no sign-up</span>
           <h1>{['Free', 'online', 'tools', 'that'].map((w, i) => <span key={w} className="word" style={n(i)}>{`${w} `}</span>)}<span className="word grad">just work</span></h1>
           <p className="lead">Measure, calculate and format in seconds. What you type stays in your browser.</p>
           <span className="search-ring">
@@ -33,12 +33,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container block stats" data-reveal="">
+      {ITEMS.length >= 50 && <section className="container block stats" data-reveal="">
         <div><b data-count={ITEMS.length}>{ITEMS.length}</b><span>free tools</span></div>
         <div><b data-count={topics.length}>{topics.length}</b><span>topics</span></div>
         <div><b>0</b><span>sign-ups needed</span></div>
         <div><b><em data-count="100">100</em>%</b><span>free to use</span></div>
-      </section>
+      </section>}
 
       <section className="container block">
         <h2 data-reveal="">Explore Kradexo</h2>
@@ -48,7 +48,7 @@ export default function Home() {
               <>
                 <span className="icon"><Icon name={c.icon} /></span>
                 <h3>{c.name}</h3><p>{c.blurb}</p>
-                <span className="count">{c.name === 'Tools' ? `${ITEMS.length} tools →` : 'Coming soon'}</span>
+                <span className="count">{c.name === 'Tools' ? 'Browse tools →' : c.href ? 'Play now →' : 'Coming soon'}</span>
               </>
             );
             return c.href

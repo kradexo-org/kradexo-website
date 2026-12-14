@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { PUZZLES, countSolutions } from '../lib/nonogram';
 
 const FORMATTER = 'https://jsonformatter.kradexo.com/';
 const TOOL = '/tools/home/concrete-calculator';
@@ -190,6 +191,23 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page.locator('.crumbs')).toContainText('Home projects / Indoor / Paint');
     });
 
+    test('nonogram: solving the first puzzle shows the picture', async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.goto('/games');
+      await page.locator('a.card', { hasText: 'Nonogram' }).click();
+      await expect(page).toHaveURL('/games/nonogram');
+      const cells = page.locator('.nono-grid button');
+      await expect(cells).toHaveCount(25);
+      const wanted = PUZZLES[0].rows.join('');
+      for (let i = 0; i < wanted.length; i++) if (wanted[i] === '#') await cells.nth(i).click();
+      await expect(page.locator('.nono-status')).toContainText('Solved! It is a picture of: Heart.');
+      await page.locator('.nono-status button').click();
+      await page.locator('.nono .chips button', { hasText: '10×10' }).first().click();
+      await expect(cells).toHaveCount(100);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      expect(errors).toEqual([]);
+    });
+
     test('concrete calculator result changes with the input', async ({ page }) => {
       const errors = watchErrors(page);
       await page.goto(TOOL);
@@ -245,4 +263,21 @@ test('layout does not shift while the home page and a tool page load', async ({ 
     }));
     expect(shift, path).toBeLessThan(0.1);
   }
+});
+
+test('every nonogram has exactly one solution', () => {
+  for (const p of PUZZLES) expect(countSolutions(p.rows), p.name).toBe(1);
+});
+
+test('thin pages stay out of Google, and the home page shows no small counts', async ({ page }) => {
+  const paths = await sitemapPaths(page);
+  expect(paths).not.toContain('/tools/developer');
+  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/nonogram', '/tools/home']));
+  await page.goto('/tools/developer');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+  await page.goto('/games/nonogram');
+  await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
+  await page.goto('/');
+  await expect(page.locator('.stats')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/\d+ (free )?tools/);
 });

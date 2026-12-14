@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { ITEMS } from '@/lib/site';
+import { ITEMS, indexableTopic } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
 
-export const metadata: Metadata = pageMeta('Developer Tools', 'Free developer tools from Kradexo: format, validate, compare and convert JSON in your browser. Nothing is uploaded.', '/tools/developer');
+export const metadata: Metadata = {
+  ...pageMeta('Developer Tools', 'Free developer tools from Kradexo: format, validate, compare and convert JSON in your browser. Nothing is uploaded.', '/tools/developer'),
+  ...(indexableTopic('developer') ? {} : { robots: { index: false, follow: true } }),
+};
 
 export default function Page() {
   return (

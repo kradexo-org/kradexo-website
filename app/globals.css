@@ -150,3 +150,22 @@ a.card:hover::before{opacity:1}a.card:active{transform:scale(.98)}
 @media(max-width:520px){.panel-head{flex-wrap:wrap}.panel-head .count{margin-left:56px}}
 .chips.group-chips{margin-top:10px;padding-left:14px;border-left:3px solid var(--cyan)}
 .chips.group-chips .chip{font-size:.82rem;padding:4px 12px}
+/* nonogram */
+.game{text-align:center;padding-top:20px}
+.game .lead{margin:0 auto 16px}
+.game-page .prose{margin-top:24px}
+body:has(.game-page) .tools-menu,body:has(.game-page) .navlink{display:none}
+.nono .chips,.nono-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.nono-board{--cell:min(34px,calc((100vw - 110px) / var(--n)));display:grid;grid-template-columns:auto auto;justify-content:center;margin:18px auto 0;font-weight:700;font-size:.85rem}
+.nono-cols{display:grid;grid-template-columns:repeat(var(--n),var(--cell));padding:0 2px}
+.nono-cols span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;line-height:1.25;padding-bottom:4px}
+.nono-cols b{font-weight:700}
+.nono-rows{display:grid;grid-template-rows:repeat(var(--n),var(--cell));padding:2px 0}
+.nono-rows span{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;white-space:nowrap}
+.nono .done{color:var(--accent);opacity:.65}
+.nono-grid{display:grid;grid-template-columns:repeat(var(--n),var(--cell));grid-auto-rows:var(--cell);border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card)}
+.nono-grid button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--muted);font:inherit;cursor:pointer;padding:0;transition:background-color .15s,transform .1s}
+.nono-grid button:hover{background:var(--accent-soft)}.nono-grid button:active{transform:scale(.9)}
+.nono-grid button[data-mark='#']{background:var(--ink)}
+.nono-grid.solved button[data-mark='#']{background:var(--accent)}
+.nono-status{min-height:44px;font-weight:600;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
