@@ -26,6 +26,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     test.use({ viewport });
 
     test('every sitemap page loads with one H1, a canonical, no overflow and no console errors', async ({ page }) => {
+      test.setTimeout(120_000); // sitemap badi hai
       const errors = watchErrors(page);
       const paths = await sitemapPaths(page);
       expect(paths.length).toBeGreaterThanOrEqual(18);
