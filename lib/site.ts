@@ -30,7 +30,7 @@ export const ITEMS: Item[] = [
   {
     slug: 'home-calculators', category: 'tools', sub: 'home', name: 'Home Project Calculators',
     description: 'Concrete, gravel, pavers, mulch, fence, paint and flooring: shopping list, diagram and cost estimate.',
-    status: 'live', href: 'https://calc.kradexo.com/', tag: 'Home',
+    status: 'live', href: '/tools/calculators', tag: 'Home',
   },
 ];
 
