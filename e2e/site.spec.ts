@@ -59,20 +59,20 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
 
     test('Tools menu opens and Developer tools stays on this site', async ({ page }) => {
       await page.goto('/about');
-      await page.locator('.site-header summary').click();
+      await page.locator('.tools-menu summary').click();
       await page.locator('.site-menu a', { hasText: 'Developer tools' }).click();
       await expect(page).toHaveURL('/tools/developer');
     });
 
-    test('only the JSON Formatter links go to another site, and they say so', async ({ page }) => {
+    test('outside links are only our own subdomain tools, and cards say so', async ({ page }) => {
       for (const path of await sitemapPaths(page)) {
         await page.goto(path);
         const outside = await page.locator('a[href^="http"]').evaluateAll(a => a.map(x => x.getAttribute('href')));
-        // Privacy page ka Google ad settings link jaan-boojhkar bahar jaata hai
-        expect(outside.filter(h => h !== FORMATTER && h !== 'https://adssettings.google.com'), path).toEqual([]);
+        // Apne subdomain wale tools aur Privacy page ka Google ad settings link hi bahar ja sakte hain
+        expect(outside.filter(h => !/^https:\/\/[a-z0-9-]+\.kradexo\.com\//.test(h!) && h !== 'https://adssettings.google.com'), path).toEqual([]);
       }
       await page.goto('/tools/developer');
-      await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('Opens on its own site');
+      await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('on jsonformatter.kradexo.com');
     });
 
     test('header search finds a calculator and opens it', async ({ page }) => {
@@ -96,13 +96,40 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     test('tool page has the focused header and the tool above the fold', async ({ page }) => {
       await page.goto(TOOL);
       await expect(page.locator('.site-header.focus')).toBeVisible();
-      await expect(page.locator('.site-header summary')).toHaveCount(0);
+      await expect(page.locator('.site-header .tools-menu')).toHaveCount(0);
       await expect(page.locator('form[data-calc]')).toBeInViewport();
       // styles sach mein lage hain: back link pill, heading beech mein, icon box
       await expect(page.locator('a.back')).toHaveCSS('border-radius', '99px');
       await expect(page.locator('.hd')).toHaveCSS('justify-content', 'center');
       const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(schema.join()).toContain('BreadcrumbList');
+    });
+
+    test('theme choice changes the page, stays after reload and reaches tool pages', async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.emulateMedia({ colorScheme: 'light' });
+      const html = page.locator('html');
+      const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const pick = async (name: string) => {
+        await page.locator('.theme summary').click();
+        await page.locator('.theme button', { hasText: name }).click();
+      };
+      await page.goto('/');
+      await expect(html).toHaveAttribute('data-theme', 'light');
+      const light = await background();
+      await pick('Dark');
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await expect.poll(background).not.toBe(light);
+      await page.reload();
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await page.goto(TOOL);
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await expect.poll(background).not.toBe(light);
+      await pick('System');
+      await expect(html).toHaveAttribute('data-theme', 'light');
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      expect(errors).toEqual([]);
     });
 
     test('concrete calculator result changes with the input', async ({ page }) => {
@@ -115,3 +142,49 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
   });
 }
+
+test.describe('SEO, without JavaScript (what a crawler reads)', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('every page has its text, one H1, unique title and description, canonical and real links', async ({ page }) => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    const paths = await sitemapPaths(page);
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(page.locator('h1'), path).toHaveCount(1);
+      await expect(page.locator('h1'), path).toBeVisible();
+      titles.add(await page.title());
+      descriptions.add((await page.locator('meta[name=description]').getAttribute('content'))!);
+      await expect(page.locator('link[rel=canonical]'), path).toHaveCount(1);
+      if (path.split('/').length > 2) {
+        expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join(), path).toContain('BreadcrumbList');
+      }
+    }
+    expect(titles.size).toBe(paths.length);
+    expect(descriptions.size).toBe(paths.length);
+  });
+
+  test('home page text and tool links are all in the HTML', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toHaveText('Free online tools that just work');
+    for (const name of ['Concrete Calculator', 'Board and Batten Calculator', 'JSON Formatter']) {
+      await expect(page.getByRole('link', { name }).first()).toBeVisible();
+    }
+    await page.goto('/tools');
+    await expect(page.locator('a.card')).toHaveCount(11);
+  });
+});
+
+test('layout does not shift while the home page and a tool page load', async ({ page }) => {
+  for (const path of ['/', TOOL]) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const shift = await page.evaluate(() => new Promise<number>(done => {
+      let total = 0;
+      new PerformanceObserver(list => { for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) total += e.value; })
+        .observe({ type: 'layout-shift', buffered: true });
+      setTimeout(() => done(total), 1500);
+    }));
+    expect(shift, path).toBeLessThan(0.1);
+  }
+});
