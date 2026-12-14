@@ -1,12 +1,12 @@
 import type { CSSProperties } from 'react';
 import { resolveTheme } from '@/lib/themes';
+import { themeCss } from '@/lib/art';
 import { Icon } from './Icons';
 
 // Page ka accent rang aur peeche ka art. Header aur logo wahi rehte hain.
 export function Themed({ section = 'tools', topic, group, slug }: { section?: string; topic?: string; group?: string; slug?: string }) {
   const th = resolveTheme(section, topic, group, slug);
-  const soft = (c: string) => `color-mix(in srgb,${c} 13%,transparent)`;
-  const css = `:root{--accent:${th.light};--accent-ink:#fff;--accent-soft:${soft(th.light)};--glow:${th.glow}}:root[data-theme=dark]{--accent:${th.dark};--accent-ink:#0a0f1c;--accent-soft:${soft(th.dark)}}`;
+  const css = themeCss(th);
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

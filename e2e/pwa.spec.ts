@@ -10,6 +10,7 @@ test('every theme colour stays readable in light and dark', () => {
       expect(contrast(th.light, '#ffffff')!, `${th.light} with white`).toBeGreaterThanOrEqual(4.5);
       expect(contrast(th.light, '#f5f7fc')!, `${th.light} on page`).toBeGreaterThanOrEqual(4.5);
     }
+    for (const c of [th.from, th.to]) if (c) expect(contrast(c, '#ffffff')!, `banner ${c}`).toBeGreaterThanOrEqual(4.5);
     if (th.dark) expect(contrast(th.dark, '#121a2d')!, `${th.dark} dark`).toBeGreaterThanOrEqual(4.5);
   }
 });
@@ -98,11 +99,27 @@ test('home fits every width without sideways scroll, with no console errors', as
 test('calculator and Bagh Chal pages carry their theme too', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
-  for (const [path, colour] of [['/tools/home/concrete-calculator', resolveTheme('tools', 'home', 'Outdoor').light], ['/tools/home/paint-calculator', resolveTheme('tools', 'home', 'Indoor').light], ['/games/board/bagh-chal', resolveTheme('games', undefined, 'Board').light]]) {
+  for (const [path, colour] of [['/tools/home/concrete-calculator', resolveTheme('tools', 'home', 'Outdoor', 'concrete').light], ['/tools/home/paint-calculator', resolveTheme('tools', 'home', 'Indoor', 'paint').light], ['/games/board/bagh-chal', resolveTheme('games', undefined, 'Board').light]]) {
     await page.goto(path);
     expect(await accent(), path).toBe(colour);
     await expect(page.locator('.backdrop')).toHaveCount(1);
     await expect(page.locator('.backdrop span').first()).toHaveCSS('position', 'absolute');
     await expect(page.locator('.backdrop svg path').first()).toHaveAttribute('d', /\S/);
   }
+});
+
+test('topics, groups and tools look different from each other, and move', async ({ page }) => {
+  const paths = ['/tools/money', '/tools/devotional/jaap-counter', '/tools/kitchen/recipe-scaler', '/tools/home/concrete-calculator', '/tools/home/paint-calculator', '/tools/home/fence-calculator', '/games/board/bagh-chal', '/games/puzzle/nonogram'];
+  const seen = new Set<string>();
+  for (const path of paths) {
+    await page.goto(path);
+    const banner = page.locator('.banner');
+    await expect(banner, path).toHaveCount(1);
+    seen.add(await banner.evaluate(b => `${getComputedStyle(b).backgroundImage}|${b.querySelector('.art')!.innerHTML.length}`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);
+  }
+  expect(seen.size).toBe(paths.length);
+  await expect(page.locator('.banner .art b').first()).not.toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.banner .art b').first()).toHaveCSS('animation-name', 'none');
 });

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Nonogram } from '@/components/Nonogram';
+import { Banner } from '@/components/Banner';
 import { Themed } from '@/components/Themed';
 
 const title = 'Nonogram: Free Online Picture Logic Puzzles';
@@ -17,8 +18,7 @@ export default function Page() {
       <div className="container game">
         <BackLink href="/games" label="Games" />
         <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Puzzle', href: '/games#puzzle' }, { name: 'Nonogram', href: '/games/puzzle/nonogram' }]} />
-        <h1>Nonogram</h1>
-        <p className="lead">Use the numbers to reveal the hidden picture.</p>
+        <Banner section="games" group="Puzzle"><h1>Nonogram</h1><p className="lead">Use the numbers to reveal the hidden picture.</p></Banner>
         <Nonogram />
       </div>
       <div className="container prose faq">

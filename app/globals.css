@@ -251,3 +251,28 @@ label.fields{display:flex;flex-direction:column;text-align:left}
 .guides-list{text-align:center}.guides-list h2{font-size:1rem;margin:12px 0 0}
 .guides-list a{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;font-size:.9rem}
 .badges li.act{padding:0;border:0;background:none}.badges li.act::before{content:none}.badges button{font:inherit;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:99px;padding:3px 14px;cursor:pointer}
+/* ---- rang har jagah */
+.icon.tinted{background:linear-gradient(135deg,var(--from),var(--to));color:#fff}
+.tool-card{border-left:4px solid var(--to);background:linear-gradient(110deg,color-mix(in srgb,var(--to) 14%,var(--card)),var(--card) 60%)}
+.tool-card:hover{border-color:var(--to);box-shadow:0 14px 30px -14px var(--to)}
+.tool-card:hover .icon{animation:kx-wiggle .6s ease}
+section.group:has(>.group-title){padding:4px 16px 18px;margin-top:22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--to) 30%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--to) 13%,transparent),transparent 65%)}
+.group-title{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.group-icon{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--from),var(--to));animation:kx-bob 3.5s ease-in-out infinite}
+.group-title::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--to),transparent);transform-origin:left;animation:kx-type 3s ease-out both}
+.tile{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,var(--from),var(--to));border:0;color:#fff}
+.tile:hover{box-shadow:0 18px 34px -14px var(--to);transform:translateY(-6px) scale(1.02)}
+.tile small{color:rgba(255,255,255,.92)}
+.tile .dot,:root[data-theme=dark] .tile .dot{background:rgba(255,255,255,.2);color:#fff}
+.tile .glyph{position:absolute;z-index:-1;right:10px;top:4px;font-size:44px;font-style:normal;font-weight:800;opacity:.2;animation:kx-bob 5s ease-in-out infinite}
+.tile .glyph+.glyph{top:auto;bottom:4px;right:44px;font-size:24px;animation-delay:-2s}
+.tile:hover .glyph{opacity:.4}.tile:hover .dot{animation:kx-wiggle .6s ease}
+.result dl>div,.result .out{animation:kx-pop .35s ease-out}
+.result dl>div{border-left:4px solid var(--accent)}
+.tool-box{border-top:5px solid var(--accent)}
+@keyframes kx-wiggle{25%{transform:rotate(-12deg) scale(1.15)}65%{transform:rotate(10deg) scale(1.15)}}
+@keyframes kx-pop{from{opacity:.2;transform:scale(.97)}}
+/* scroll par ek ke baad ek upar aate hain (jahan browser support kare) */
+@supports (animation-timeline:view()){.tool-card,.tiles>li{animation:kx-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes kx-reveal{from{opacity:.25;translate:0 28px}}
+@media(prefers-reduced-motion:reduce){.tool-card,.tiles>li,.tile *,.group-icon,.group-title::after,.tool-card:hover .icon,.result dl>div{animation:none!important}}

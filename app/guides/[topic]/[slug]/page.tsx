@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/meta';
 import { GUIDES, guidePath } from '@/lib/guides';
 import { ITEMS, SITE, TOPICS } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
+import { Banner } from '@/components/Banner';
 import { Themed } from '@/components/Themed';
 import { ToolCard } from '@/components/ToolCard';
 
@@ -28,8 +29,7 @@ export default async function Page({ params }: Params) {
         <BackLink href={topic.href} label={`Back to ${topic.name}`} />
         <Breadcrumbs trail={[{ name: 'Guides', href: '/guides' }, { name: g.title, href: guidePath(g) }]} />
         <article lang={g.lang}>
-          <h1>{g.title}</h1>
-          <p className="label">Kradexo · <time dateTime={g.date}>{g.date}</time></p>
+          <Banner topic={g.topic} group={g.group}><h1>{g.title}</h1><p className="lead">Kradexo · <time dateTime={g.date}>{g.date}</time></p></Banner>
           {g.sections.map(s => (
             <section key={s.h}>
               <h2>{s.h}</h2>

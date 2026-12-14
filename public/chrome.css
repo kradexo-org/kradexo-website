@@ -83,14 +83,61 @@ dialog.install>div{padding:18px}dialog.install h2{margin:0 0 8px;font-size:1.2re
 .backdrop.stripes::after{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent) 0 2px,transparent 2px 18px)}
 .backdrop.rings::after{background:repeating-radial-gradient(circle at 100% 0,color-mix(in srgb,var(--accent) 14%,transparent) 0 2px,transparent 2px 46px)}
 .backdrop.rays::after{background:repeating-conic-gradient(from 0deg at 50% -8%,color-mix(in srgb,var(--glow) 20%,transparent) 0 5deg,transparent 5deg 14deg)}
-.backdrop span{position:absolute;left:var(--x);top:var(--y);color:var(--accent);opacity:.16;animation:kx-float calc(7s + var(--i) * .8s) ease-in-out calc(var(--i) * -1.3s) infinite}
+.backdrop span{position:absolute;left:var(--x);top:var(--y);color:var(--accent);opacity:.28;animation:kx-float calc(7s + var(--i) * .8s) ease-in-out calc(var(--i) * -1.3s) infinite}
 .backdrop span svg{width:calc(24px + var(--i) * 3px);height:auto;aspect-ratio:1}
 .backdrop.rise span{animation:kx-rise calc(14s + var(--i) * 1.6s) linear calc(var(--i) * -3s) infinite}
 .backdrop.drift span{animation:kx-drift calc(10s + var(--i)) ease-in-out calc(var(--i) * -2s) infinite}
 @keyframes kx-float{50%{transform:translateY(-18px)}}
-@keyframes kx-rise{from{transform:translateY(40vh) rotate(-8deg);opacity:0}15%,75%{opacity:.2}to{transform:translateY(-45vh) rotate(8deg);opacity:0}}
+@keyframes kx-rise{from{transform:translateY(40vh) rotate(-8deg);opacity:0}15%,75%{opacity:.36}to{transform:translateY(-45vh) rotate(8deg);opacity:0}}
 @keyframes kx-drift{50%{transform:translate(26px,-12px) rotate(14deg)}}
-@media(max-width:640px){.backdrop span:nth-child(n+7){display:none}.backdrop span{opacity:.1}}
+@media(max-width:640px){.backdrop span:nth-child(n+7){display:none}.backdrop span{opacity:.18}}
 @media(prefers-reduced-motion:reduce){.backdrop span{animation:none}}
 @media print{.backdrop{display:none}}
 @media(max-width:370px){.site-header:not(.focus) .site-logo span{display:none}}
+/* ---- banner: har topic/tool ka apna rang, akshar aur scene */
+.banner{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;margin:14px 0 20px;padding:28px 18px;min-height:170px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff;background:linear-gradient(130deg,var(--from),var(--to),var(--from));background-size:220% 220%;box-shadow:0 18px 40px -18px var(--to);animation:kx-flow 12s ease-in-out infinite,kx-in .5s ease-out backwards}
+.banner-text{position:relative;z-index:1}
+.banner h1,.banner .hd h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);margin:0}
+.banner .lead{color:#fff;margin:8px auto 0;max-width:620px;text-align:center}
+.banner .hd{margin:0}
+.banner .hd-icon{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);animation:kx-bob 3s ease-in-out infinite}
+.banner .badges{margin:14px 0 0;justify-content:center}.banner .badges li{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.banner .badges li::before{color:#fff}.banner .badges li.act{background:none;border:0}.banner .badges button{background:#fff;color:#111827}
+.art-wrap,.art{position:absolute;inset:0;pointer-events:none;display:block}
+.art b{position:absolute;left:var(--x);top:var(--y);font-size:calc(14px + var(--i) * 3px);line-height:1;color:#fff;opacity:.22;animation:kx-bob calc(5s + var(--i) * .5s) ease-in-out calc(var(--i) * -.9s) infinite}
+.art i{display:block;position:absolute}
+.fx-sun{position:absolute;left:50%;top:100%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,102,.32) 0 7deg,transparent 7deg 18deg);mask-image:radial-gradient(closest-side,#000,transparent);animation:kx-spin 40s linear infinite}
+.fx-flame{position:absolute;right:8%;bottom:16px;width:26px;height:40px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff7cc,#ffb300 55%,#ff5a00);box-shadow:0 0 30px 10px rgba(255,170,0,.55);animation:kx-flicker 1.1s ease-in-out infinite alternate}
+.fx-ecg{position:absolute;left:0;bottom:6px;width:100%;height:70px;fill:none;stroke:rgba(255,255,255,.6);stroke-width:2.5}
+.fx-ecg path{stroke-dasharray:35 65;animation:kx-dash 3s linear infinite}
+.fx-bars,.fx-steam,.fx-bubbles,.fx-code,.fx-field{position:absolute;inset:0}
+.fx-bars i{bottom:0;left:calc(var(--i) * 7.3% + .5%);width:4%;height:var(--h);border-radius:6px 6px 0 0;background:rgba(255,255,255,.14);transform-origin:bottom;animation:kx-grow 2.8s ease-in-out calc(var(--i) * -.33s) infinite alternate}
+.fx-steam i{bottom:-20px;left:calc(8% + var(--i) * 16%);width:22px;height:90px;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(10px);animation:kx-steam 5s ease-in calc(var(--i) * -.8s) infinite}
+.fx-road{position:absolute;left:0;right:0;bottom:14px;height:5px;background:repeating-linear-gradient(90deg,#fde047 0 28px,transparent 28px 56px);animation:kx-road 1s linear infinite}
+.fx-wheelie{position:absolute;bottom:17px;left:-40px;font-size:30px;animation:kx-cross 7s linear infinite}
+.fx-trail{position:absolute;left:-10%;right:-10%;top:30%;border-top:2px dashed rgba(255,255,255,.35);transform:rotate(-6deg)}
+.fx-flyer{position:absolute;left:-50px;top:22%;font-size:34px;animation:kx-cross 9s linear infinite}
+.fx-bubbles i{left:var(--x);top:var(--y);width:calc(10px + var(--i) * 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);animation:kx-bob calc(4s + var(--i) * .4s) ease-in-out calc(var(--i) * -1s) infinite}
+.fx-code i{left:3%;top:calc(14% + var(--i) * 17%);width:var(--w);height:8px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.05));transform-origin:left;animation:kx-type 4s steps(24) calc(var(--i) * -.8s) infinite}
+.fx-code i:nth-child(even){left:auto;right:3%}
+.fx-field i{bottom:-4px;left:calc(var(--i) * 3.6%);width:7px;height:var(--h);border-radius:100% 0 0 0;background:rgba(190,242,100,.45);transform-origin:bottom;animation:kx-sway 3s ease-in-out calc(var(--i) * -.2s) infinite alternate}
+.fx-orbit{position:absolute;border:1.5px dashed rgba(255,255,255,.35);border-radius:50%;animation:kx-spin 24s linear infinite}
+.fx-orbit::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:-6px;left:50%;box-shadow:0 0 16px 4px rgba(255,255,255,.7)}
+.fx-orbit.a{width:260px;height:260px;right:-60px;top:-90px}.fx-orbit.b{width:200px;height:200px;left:-50px;bottom:-110px;animation-direction:reverse;animation-duration:16s}
+html{scrollbar-color:var(--accent) transparent}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@keyframes kx-flow{50%{background-position:100% 100%}}
+@keyframes kx-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes kx-bob{50%{transform:translateY(-10px) rotate(10deg)}}
+@keyframes kx-spin{to{transform:rotate(360deg)}}
+@keyframes kx-flicker{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.14,.92) rotate(4deg)}}
+@keyframes kx-dash{to{stroke-dashoffset:-100}}
+@keyframes kx-grow{from{transform:scaleY(.35)}}
+@keyframes kx-steam{from{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:1}to{opacity:0;transform:translate(18px,-150px) scale(1.5)}}
+@keyframes kx-road{to{background-position:-56px 0}}
+@keyframes kx-cross{to{left:110%}}
+@keyframes kx-type{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+@keyframes kx-sway{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@media(max-width:640px){.banner{border-radius:18px;padding:20px 12px}.art b:nth-of-type(n+6){display:none}}
+@media(prefers-reduced-motion:reduce){.banner,.banner *{animation:none!important}}
+@media print{.banner{background:none;color:#000;box-shadow:none;min-height:0}.art-wrap{display:none}.banner h1,.banner .hd h1,.banner .lead{color:#000;text-shadow:none}}

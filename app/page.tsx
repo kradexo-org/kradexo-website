@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { HOME_META } from '@/lib/meta';
 import { CATEGORIES, GAMES, ITEMS, LIVE_TOPICS, TOPICS, groupsOf } from '@/lib/site';
-import { resolveTheme } from '@/lib/themes';
+import { groupColours, resolveTheme } from '@/lib/themes';
 import { GUIDES } from '@/lib/guides';
 import { Icon } from '@/components/Icons';
 import { ToolCard } from '@/components/ToolCard';
@@ -9,10 +9,8 @@ import { ToolCard } from '@/components/ToolCard';
 export const metadata = HOME_META;
 
 const n = (i: number) => ({ '--i': i }) as CSSProperties;
-const tint = (section: string, topic?: string, group?: string) => {
-  const th = resolveTheme(section, topic, group);
-  return { '--tl': th.light, '--td': th.dark } as CSSProperties;
-};
+const tint = (section: string, topic?: string, group?: string) => groupColours(section, topic, group) as CSSProperties;
+const glyphs = (topic: string) => resolveTheme('tools', topic).glyphs.split(' ').slice(0, 2);
 const POPULAR = ['concrete', 'paint', 'board-and-batten', 'json-formatter', 'sip-calculator', 'jaap-counter', 'password-generator', 'spin-wheel'];
 const FLOATING = ['slab', 'braces', 'diya', 'rupee', 'leaf', 'game'];
 const item = (slug: string) => ITEMS.find(i => i.slug === slug)!;
@@ -45,6 +43,7 @@ export default function Home() {
         <ul className="tiles topics-grid">
           {LIVE_TOPICS.map(t => (
             <li key={t}><a className="tile" href={TOPICS[t].href} style={tint('tools', t)}>
+              {glyphs(t).map((g, i) => <i key={i} className="glyph" aria-hidden="true">{g}</i>)}
               <span className="dot"><Icon name={TOPICS[t].icon} /></span>
               <b>{TOPICS[t].name}</b>
               <small>{groupsOf(t).join(' · ')}</small>

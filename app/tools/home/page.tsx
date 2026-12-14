@@ -3,6 +3,9 @@ import { pageMeta } from '@/lib/meta';
 import { ITEMS, groupsOf } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
+import { groupColours } from '@/lib/themes';
+import { Banner } from '@/components/Banner';
+import { GroupTitle } from '@/components/GroupTitle';
 import { Themed } from '@/components/Themed';
 import { TopicGuides } from '@/components/TopicGuides';
 
@@ -20,14 +23,13 @@ export default function Page() {
       <section className="top"><div className="container">
         <BackLink href="/tools" label="All tools" />
         <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: 'Home projects', href: '/tools/home' }]} />
-        <h1>Home project calculators</h1>
-        <p className="lead">Measure once, buy the right amount: a shopping list, a diagram and a cost estimate from your own prices.</p>
+        <Banner topic="home"><h1>Home project calculators</h1><p className="lead">Measure once, buy the right amount: a shopping list, a diagram and a cost estimate from your own prices.</p></Banner>
         <div className="chips">{groups.map(g => <a key={g} className="chip" href={`#${g.toLowerCase()}`}>{g}</a>)}</div>
       </div></section>
       <div className="container">
         {groups.map(g => (
-          <section key={g} id={g.toLowerCase()} className="group">
-            <h2>{g}</h2>
+          <section key={g} id={g.toLowerCase()} className="group" style={groupColours('tools', 'home', g)}>
+            <GroupTitle topic="home" group={g} />
             <div className="grid">{ITEMS.filter(i => i.topic === 'home' && i.group === g).map(i => <ToolCard key={i.slug} item={i} />)}</div>
           </section>
         ))}
