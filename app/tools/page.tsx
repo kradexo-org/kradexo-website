@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { ITEMS } from '@/lib/site';
-import { ItemCard, Breadcrumbs } from '@/components/Layout';
+import { Breadcrumbs } from '@/components/Layout';
+import { Directory } from '@/components/Directory';
 
-export const metadata: Metadata = pageMeta('Tools', 'Free online tools from Kradexo: fast, private and no sign-up.', '/tools');
+export const metadata: Metadata = pageMeta('All Tools', 'All free online tools from Kradexo: home project calculators and developer tools. No sign-up.', '/tools');
 
 export default function Page() {
-  const items = ITEMS.filter(i => i.category === 'tools');
   return (
-    <div className="container section">
-      <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }]} />
-      <h1>Tools</h1>
-      <p className="lead">Free online tools from Kradexo: fast, private and no sign-up.</p>
-      {items.length ? <div className="grid">{items.map(i => <ItemCard key={i.slug} item={i} />)}</div>
-        : <div className="card soon"><span className="tag">Coming soon</span><h3>First tools are being built</h3><p>Check back soon.</p></div>}
-    </div>
+    <>
+      <section className="top"><div className="container">
+        <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }]} />
+        <h1>All tools</h1>
+        <p className="lead">Search, or pick a topic.</p>
+      </div></section>
+      <Directory />
+    </>
   );
 }

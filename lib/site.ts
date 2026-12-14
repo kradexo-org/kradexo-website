@@ -9,29 +9,46 @@ export const SITE = {
   social: { youtube: '', linkedin: '', instagram: '' } as Record<string, string>,
 };
 
+// Topic = URL ka folder (/tools/<topic>/...). Group = sirf page par heading aur filter, URL mein nahi.
+export const TOPICS = {
+  home: { name: 'Home projects', href: '/tools/home', groups: ['Outdoor', 'Indoor'], icon: 'house', blurb: 'Materials, bags, boards and cost for jobs around the house.' },
+  developer: { name: 'Developer tools', href: '', groups: [] as string[], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },
+};
+export type Topic = keyof typeof TOPICS;
+// Home page par dikhne wale chune hue tools (slug).
+export const FEATURED = ['json-formatter', 'concrete', 'paint', 'fence'];
+
 export type Item = {
-  slug: string; // e.g. "json-formatter"
+  slug: string;
   category: 'tools' | 'games';
-  sub: string; // subcategory, e.g. "developer"
+  topic: Topic;
+  group: string;
   name: string;
   description: string;
-  status: 'live' | 'soon';
-  href: string; // external subdomain, or internal path once the tool lives here
-  tag: string;
+  href: string;
+  icon: string; // components/Icons.tsx ka naam
+  words?: string; // search ke liye extra shabd
 };
 
-// Naya tool/game yahan add karo. Internal tool hone par href = `/tools/<sub>/<slug>`.
+const home = (slug: string, group: string, name: string, description: string, icon: string, words = ''): Item => ({
+  slug, category: 'tools', topic: 'home', group, name: `${name} Calculator`, description, href: `/tools/home/${slug}-calculator`, icon, words,
+});
+
+// Naya tool yahan ek line mein jodo: home, tools aur search mein apne aap aa jayega.
 export const ITEMS: Item[] = [
+  home('concrete', 'Outdoor', 'Concrete', 'Yards and bags for slabs, footings and post holes', 'slab', 'cement'),
+  home('gravel', 'Outdoor', 'Gravel', 'Tons, yards and bags for driveways and paths', 'stones', 'stone rock'),
+  home('paver', 'Outdoor', 'Paver', 'Pavers, base gravel, sand and edging for a patio', 'pavers', 'patio brick'),
+  home('mulch', 'Outdoor', 'Mulch', 'Bags or cubic yards for beds and tree rings', 'leaf', 'garden soil'),
+  home('fence', 'Outdoor', 'Fence', 'Posts, rails, pickets, concrete and cost', 'fence', 'yard'),
+  home('retaining-wall', 'Outdoor', 'Retaining Wall', 'Blocks, caps, base and drainage gravel', 'wall', 'block'),
+  home('paint', 'Indoor', 'Paint', 'Gallons, primer and tape for a room', 'roller', 'wall colour'),
+  home('flooring', 'Indoor', 'Flooring', 'Boxes of plank or tile, waste included', 'floor', 'tile wood'),
+  home('baseboard', 'Indoor', 'Baseboard', 'Linear feet and trim pieces for your rooms', 'ruler', 'trim'),
+  home('board-and-batten', 'Indoor', 'Board and Batten', 'Even spacing, layout marks and boards to buy', 'batten', 'wall panel'),
   {
-    slug: 'json-formatter', category: 'tools', sub: 'developer', name: 'JSON Formatter',
-    description: 'Format, validate, explore, compare and convert JSON. Tree, table and graph views, JSONPath, schema and more.',
-    status: 'live', href: 'https://jsonformatter.kradexo.com/', tag: 'Developer',
-  },
-  {
-    slug: 'home-calculators', category: 'tools', sub: 'home', name: 'Home Project Calculators',
-    description: 'Concrete, gravel, pavers, mulch, fence, paint and flooring: shopping list, diagram and cost estimate.',
-    status: 'live', href: '/tools/home', tag: 'Home',
+    slug: 'json-formatter', category: 'tools', topic: 'developer', group: '', name: 'JSON Formatter',
+    description: 'Format, validate, compare and convert JSON', href: 'https://jsonformatter.kradexo.com/', icon: 'braces',
+    words: 'validator viewer csv yaml jwt',
   },
 ];
-
-export const SUBCATEGORIES: Record<string, string> = { developer: 'Developer tools', home: 'Home projects' };

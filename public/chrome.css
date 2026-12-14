@@ -1,0 +1,34 @@
+/* Header, footer aur search: main site aur tool pages dono yahi file use karte hain */
+.site-header{position:sticky;top:0;z-index:20;background:#0a0f1c;color:#e8edf7;border-bottom:1px solid #1f2a44}
+.site-bar,.site-foot{max-width:1080px;margin:0 auto;padding:0 16px}
+.site-bar{display:flex;align-items:center;gap:8px;height:64px}
+.site-logo{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.2rem;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.site-logo:hover{text-decoration:none}
+.site-header a.navlink,.site-header summary{color:#c3cde0;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}
+.site-header a.navlink:hover,.site-header summary:hover{background:#18233b;color:#fff;text-decoration:none}
+.site-header details{position:relative;margin:0;grid-column:auto}
+.site-header summary::-webkit-details-marker{display:none}
+.site-header summary::after{content:" ▾";font-size:.8em}
+.site-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#101828;border:1px solid #1f2a44;border-radius:12px;padding:8px;box-shadow:0 16px 32px rgba(0,0,0,.35)}
+.site-menu a{display:block;color:#e8edf7;padding:8px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.site-menu a:hover{background:#18233b;text-decoration:none}
+.site-search{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;background:#141d33;color:#9aa6bd;border:1px solid #26324f;border-radius:10px;padding:8px 12px;min-height:40px}
+.site-search:hover{border-color:#12b5d6;color:#fff}
+.site-search kbd{font:600 .72rem system-ui;border:1px solid #2f3d5f;border-radius:5px;padding:1px 6px}
+.site-footer{background:#0a0f1c;color:#9aa6bd;margin-top:48px;padding:32px 0 24px;font-size:.93rem}
+.site-foot{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.site-footer h4{margin:0 0 8px;color:#fff;font-size:.9rem}
+.site-footer a{display:block;color:#9aa6bd;padding:3px 0}.site-footer a:hover{color:#fff}
+.site-cols{display:flex;flex-wrap:wrap;gap:48px}
+.site-footer p{margin:8px 0 0;max-width:300px}
+.site-copy{max-width:1080px;margin:24px auto 0;padding:16px 16px 0;border-top:1px solid #1f2a44;font-size:.85rem}
+dialog.finder{width:min(560px,calc(100vw - 24px));margin:10vh auto auto;padding:0;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 24px 64px rgba(10,15,28,.35);background:#fff;color:#0f1b2d}
+dialog.finder::backdrop{background:rgba(10,15,28,.55)}
+.finder input{width:100%;border:0;border-bottom:1px solid #e3e8f0;border-radius:0;outline:0;font:inherit;font-size:1.05rem;padding:16px;background:none;color:inherit}
+.finder ul{list-style:none;margin:0;padding:8px;max-height:55vh;overflow:auto}
+.finder li a{display:block;padding:8px 12px;border-radius:10px;color:#0f1b2d;text-decoration:none;font-weight:600}
+.finder li a span{display:block;font-weight:400;font-size:.87rem;color:#5a6578}
+.finder li a[aria-selected=true],.finder li a:hover{background:#e6f6f9;text-decoration:none}
+.finder p{margin:0;padding:12px 16px;color:#5a6578}
+@media(max-width:640px){.site-search span,.site-search kbd{display:none}.site-header .wide{display:none}.site-logo{font-size:1.08rem}.site-header a.navlink,.site-header summary{padding:8px}}
+@media print{.site-header,.site-footer{display:none}}

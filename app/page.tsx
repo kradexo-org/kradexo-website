@@ -1,31 +1,44 @@
 import { HOME_META } from '@/lib/meta';
-import Link from 'next/link';
-import { ITEMS } from '@/lib/site';
-import { ItemCard } from '@/components/Layout';
+import { FEATURED, ITEMS, TOPICS, type Topic } from '@/lib/site';
+import { ToolCard } from '@/components/ToolCard';
+import { Icon } from '@/components/Icons';
 
 export const metadata = HOME_META;
 
 export default function Home() {
-  const live = ITEMS.filter(i => i.status === 'live');
   return (
     <>
       <section className="hero"><div className="container">
-        <span className="pill">Free · No sign-up · Private</span>
-        <h1>Simple, private tools<br />that <em>just work.</em></h1>
-        <p className="lead">Kradexo builds small, fast tools and games. They run in your browser and your data stays on your device.</p>
-        <div className="cta"><Link className="btn primary" href="/tools">Browse tools</Link><Link className="btn" href="/about">About Kradexo</Link></div>
+        <h1>Free online tools that <em>just work</em></h1>
+        <p className="lead">No sign-up and no clutter. What you type stays in your browser.</p>
+        <button type="button" className="hero-search" data-search>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          Search free tools
+        </button>
       </div></section>
-      <section className="container section">
-        <h2>Live now</h2>
-        <div className="grid">{live.map(i => <ItemCard key={i.slug} item={i} />)}
-          <div className="card soon"><span className="tag">Coming soon</span><h3>More tools &amp; games</h3><p>Web tools, browser extensions and web games are on the way.</p></div>
+      <section className="container block">
+        <h2>Browse by topic</h2>
+        <div className="topics">
+          {(Object.keys(TOPICS) as Topic[]).map(t => {
+            const items = ITEMS.filter(i => i.topic === t);
+            return (
+              <a key={t} className="card topic" href={TOPICS[t].href || items[0].href}>
+                <span className={`icon ${t}`}><Icon name={TOPICS[t].icon} /></span>
+                <span><h3>{TOPICS[t].name}</h3><p>{TOPICS[t].blurb}</p><span className="count">{items.length} {items.length === 1 ? 'tool' : 'tools'}</span></span>
+              </a>
+            );
+          })}
         </div>
       </section>
-      <section className="container section values">
-        <div><h3>Private by design</h3><p>Tools process your input in the browser. We do not upload what you paste or open.</p></div>
-        <div><h3>Fast and simple</h3><p>No sign-up, no clutter. Each tool does one job well.</p></div>
-        <div><h3>Free to use</h3><p>Free versions of tools that are usually paid.</p></div>
+      <section className="container block">
+        <div className="group-head"><h2>Featured tools</h2><a href="/tools">All {ITEMS.length} tools →</a></div>
+        <div className="grid">{FEATURED.map(s => <ToolCard key={s} item={ITEMS.find(i => i.slug === s)!} />)}</div>
       </section>
+      <div className="container note">
+        <div><h3>Free to use</h3><p>No account needed. Open a tool and start.</p></div>
+        <div><h3>Private</h3><p>Tools work inside your browser. We do not upload what you paste or type.</p></div>
+        <div><h3>No sign-up</h3><p>No email, no forms. Each tool does one job well.</p></div>
+      </div>
     </>
   );
 }

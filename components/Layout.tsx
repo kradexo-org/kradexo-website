@@ -1,17 +1,23 @@
 import Link from 'next/link';
-import { Logo } from './Logo';
-import { SITE } from '@/lib/site';
+import { LogoMark } from './Logo';
+import { ITEMS, SITE, TOPICS } from '@/lib/site';
+
+// Tool pages (calculator repo, src/build.mjs) mein yahi header/footer markup hai: badlo to dono jagah.
+const topics = Object.values(TOPICS).map(t => ({ name: t.name, href: t.href || ITEMS.find(i => TOPICS[i.topic] === t)!.href }));
 
 export function Header() {
   return (
-    <header className="header"><div className="container bar">
-      <Link href="/" aria-label="Kradexo home"><Logo /></Link>
-      <nav aria-label="Main">
-        <Link href="/tools">Tools</Link>
-        <Link href="/games">Games</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
-      </nav>
+    <header className="site-header"><div className="site-bar">
+      <a className="site-logo" href="/" aria-label="Kradexo home"><LogoMark size={30} /><span>Kradexo</span></a>
+      <details>
+        <summary>Tools</summary>
+        <div className="site-menu">{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
+      </details>
+      <a className="navlink wide" href="/about">About</a>
+      <button type="button" className="site-search" data-search aria-label="Search tools">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <span>Search tools</span><kbd>Ctrl K</kbd>
+      </button>
     </div></header>
   );
 }
@@ -19,17 +25,17 @@ export function Header() {
 export function Footer() {
   const social = Object.entries(SITE.social).filter(([, v]) => v);
   return (
-    <footer className="footer"><div className="container foot">
-      <div><Logo /><p className="muted">Simple, private tools that just work.</p></div>
-      <div className="cols">
-        <div><h4>Explore</h4><Link href="/tools">Tools</Link><Link href="/games">Games</Link></div>
-        <div><h4>Company</h4><Link href="/about">About</Link><Link href="/contact">Contact</Link></div>
-        <div><h4>Legal</h4><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link></div>
+    <footer className="site-footer"><div className="site-foot">
+      <div><a className="site-logo" href="/"><LogoMark size={30} /><span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
+      <div className="site-cols">
+        <div><h4>Tools</h4>{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
+        <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
+        <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
         {social.length > 0 && (
           <div><h4>Follow</h4>{social.map(([k, v]) => <a key={k} href={v} rel="noopener me" target="_blank" style={{textTransform:'capitalize'}}>{k}</a>)}</div>
         )}
       </div>
-    </div><div className="container copy">&copy; 2026 Kradexo</div></footer>
+    </div><div className="site-copy">&copy; 2026 Kradexo</div></footer>
   );
 }
 
@@ -51,8 +57,3 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[]
   );
 }
 
-export function ItemCard({ item }: { item: import('@/lib/site').Item }) {
-  const live = item.status === 'live';
-  const inner = (<><span className="tag">{live ? item.tag : 'Coming soon'}</span><h3>{item.name}</h3><p>{item.description}</p><span className="go">{live ? 'Open →' : ''}</span></>);
-  return live ? <a className="card" href={item.href}>{inner}</a> : <div className="card soon">{inner}</div>;
-}
