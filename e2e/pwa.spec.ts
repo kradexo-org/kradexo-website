@@ -72,3 +72,37 @@ test('a visited tool still works with the internet off', async ({ page, context 
   await page.locator('.tap').click();
   await expect(page.locator('.jaap .big')).toContainText('1 / 108');
 });
+
+test('home fits every width without sideways scroll, with no console errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', e => errors.push(e.message));
+  for (const width of [320, 360, 414, 600, 700, 768, 800, 900, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const bad = await page.evaluate(() => {
+      const wide = document.documentElement.clientWidth;
+      const tiles = [...document.querySelectorAll('.tile, .card')].filter(t => t.getBoundingClientRect().right > wide + 1).length;
+      return { overflow: document.documentElement.scrollWidth - wide, tiles };
+    });
+    expect(bad, `width ${width}`).toEqual({ overflow: 0, tiles: 0 });
+    for (const path of ['/tools', '/tools/devotional', '/guides', '/games']) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} at ${width}`).toBe(0);
+    }
+  }
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  expect(errors).toEqual([]);
+});
+
+test('calculator and Bagh Chal pages carry their theme too', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  for (const [path, colour] of [['/tools/home/concrete-calculator', resolveTheme('tools', 'home', 'Outdoor').light], ['/tools/home/paint-calculator', resolveTheme('tools', 'home', 'Indoor').light], ['/games/board/bagh-chal', resolveTheme('games', undefined, 'Board').light]]) {
+    await page.goto(path);
+    expect(await accent(), path).toBe(colour);
+    await expect(page.locator('.backdrop')).toHaveCount(1);
+    await expect(page.locator('.backdrop span').first()).toHaveCSS('position', 'absolute');
+    await expect(page.locator('.backdrop svg path').first()).toHaveAttribute('d', /\S/);
+  }
+});

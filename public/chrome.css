@@ -74,3 +74,23 @@ dialog.finder::backdrop{background:rgba(5,8,18,.6);-webkit-backdrop-filter:blur(
 }
 dialog.install>div{padding:18px}dialog.install h2{margin:0 0 8px;font-size:1.2rem}dialog.install button{font:inherit;font-weight:700;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .site-foot button.linklike{display:block;background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-align:left}
+/* theme ka background art: halka, padhne mein dakhal nahi */
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.backdrop::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 0%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 70%),radial-gradient(55% 45% at 0% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.backdrop::after{content:"";position:absolute;inset:0;opacity:.5;mask-image:linear-gradient(#000,transparent 75%)}
+.backdrop.dots::after{background:radial-gradient(color-mix(in srgb,var(--accent) 28%,transparent) 1.2px,transparent 1.6px) 0 0/22px 22px}
+.backdrop.grid::after{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/30px 30px}
+.backdrop.stripes::after{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent) 0 2px,transparent 2px 18px)}
+.backdrop.rings::after{background:repeating-radial-gradient(circle at 100% 0,color-mix(in srgb,var(--accent) 14%,transparent) 0 2px,transparent 2px 46px)}
+.backdrop.rays::after{background:repeating-conic-gradient(from 0deg at 50% -8%,color-mix(in srgb,var(--glow) 20%,transparent) 0 5deg,transparent 5deg 14deg)}
+.backdrop span{position:absolute;left:var(--x);top:var(--y);color:var(--accent);opacity:.16;animation:kx-float calc(7s + var(--i) * .8s) ease-in-out calc(var(--i) * -1.3s) infinite}
+.backdrop span svg{width:calc(24px + var(--i) * 3px);height:auto;aspect-ratio:1}
+.backdrop.rise span{animation:kx-rise calc(14s + var(--i) * 1.6s) linear calc(var(--i) * -3s) infinite}
+.backdrop.drift span{animation:kx-drift calc(10s + var(--i)) ease-in-out calc(var(--i) * -2s) infinite}
+@keyframes kx-float{50%{transform:translateY(-18px)}}
+@keyframes kx-rise{from{transform:translateY(40vh) rotate(-8deg);opacity:0}15%,75%{opacity:.2}to{transform:translateY(-45vh) rotate(8deg);opacity:0}}
+@keyframes kx-drift{50%{transform:translate(26px,-12px) rotate(14deg)}}
+@media(max-width:640px){.backdrop span:nth-child(n+7){display:none}.backdrop span{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.backdrop span{animation:none}}
+@media print{.backdrop{display:none}}
+@media(max-width:370px){.site-header:not(.focus) .site-logo span{display:none}}
