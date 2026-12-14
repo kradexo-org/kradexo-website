@@ -235,3 +235,37 @@ body:has(.game-page) .tools-menu,body:has(.game-page) .navlink{display:none}
 .pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);border:11px solid transparent;border-top:20px solid var(--ink);z-index:1}
 label.fields{display:flex;flex-direction:column;text-align:left}
 @media print{.tool-box .fields,.tool-box .chip{display:none}.tables{grid-template-columns:repeat(4,1fr)}}
+/* theme ka background art: halka, padhne mein dakhal nahi */
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.backdrop::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 0%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 70%),radial-gradient(55% 45% at 0% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.backdrop::after{content:"";position:absolute;inset:0;opacity:.5;mask-image:linear-gradient(#000,transparent 75%)}
+.backdrop.dots::after{background:radial-gradient(color-mix(in srgb,var(--accent) 28%,transparent) 1.2px,transparent 1.6px) 0 0/22px 22px}
+.backdrop.grid::after{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/30px 30px}
+.backdrop.stripes::after{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent) 0 2px,transparent 2px 18px)}
+.backdrop.rings::after{background:repeating-radial-gradient(circle at 100% 0,color-mix(in srgb,var(--accent) 14%,transparent) 0 2px,transparent 2px 46px)}
+.backdrop.rays::after{background:repeating-conic-gradient(from 0deg at 50% -8%,color-mix(in srgb,var(--glow) 20%,transparent) 0 5deg,transparent 5deg 14deg)}
+.backdrop span{position:absolute;left:var(--x);top:var(--y);color:var(--accent);opacity:.16;animation:kx-float calc(7s + var(--i) * .8s) ease-in-out calc(var(--i) * -1.3s) infinite}
+.backdrop span svg{width:calc(24px + var(--i) * 3px);height:auto;aspect-ratio:1}
+.backdrop.rise span{animation:kx-rise calc(14s + var(--i) * 1.6s) linear calc(var(--i) * -3s) infinite}
+.backdrop.drift span{animation:kx-drift calc(10s + var(--i)) ease-in-out calc(var(--i) * -2s) infinite}
+@keyframes kx-float{50%{transform:translateY(-18px)}}
+@keyframes kx-rise{from{transform:translateY(40vh) rotate(-8deg);opacity:0}15%,75%{opacity:.2}to{transform:translateY(-45vh) rotate(8deg);opacity:0}}
+@keyframes kx-drift{50%{transform:translate(26px,-12px) rotate(14deg)}}
+@media(max-width:640px){.backdrop span:nth-child(n+7){display:none}.backdrop span{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.backdrop span{animation:none}}
+@media print{.backdrop{display:none}}
+/* home: saari categories */
+.tabs-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,46%),1fr));gap:12px;margin-top:12px;padding:0;list-style:none}
+.tile{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--tl) 13%,var(--card)),var(--card) 70%);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.tile:hover{text-decoration:none;transform:translateY(-4px);border-color:var(--tl);box-shadow:var(--shadow)}
+.tile .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tl);color:#fff}
+.tile b{line-height:1.25}
+.tile small{color:var(--muted);font-size:.76rem;line-height:1.4}
+:root[data-theme=dark] .tile{--tl:var(--td)}:root[data-theme=dark] .tile .dot{color:#0a0f1c}
+.anchor{scroll-margin-top:80px}
+.guide{max-width:720px}.guide article li{margin:4px 0}
+.guides-list ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 18px;justify-content:center}
+.guides-list{text-align:center}.guides-list h2{font-size:1rem;margin:12px 0 0}
+.guides-list a{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;font-size:.9rem}
+.badges li.act{padding:0;border:0;background:none}.badges li.act::before{content:none}.badges button{font:inherit;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:99px;padding:3px 14px;cursor:pointer}

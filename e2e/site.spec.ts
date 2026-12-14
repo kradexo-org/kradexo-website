@@ -54,18 +54,15 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       }
     });
 
-    test('home shows the big sections, then topic and group', async ({ page }) => {
+    test('home shows every category, then games and guides', async ({ page }) => {
       await page.goto('/');
-      await expect(page.locator('.cats h3')).toHaveText(['Tools', 'Games', 'Apps & extensions']);
-      await expect(page.locator('.cats a')).toHaveCount(2);
-      await expect(page.locator('.panel-topic h3')).toHaveText(TOPIC_NAMES);
-      await expect(page.locator('.panel-topic.home h4')).toHaveText(['Outdoor', 'Indoor']);
-      await page.locator('.panel-topic.developer .panel-head').click();
+      await expect(page.locator('.tabs-row a')).toHaveText(['Tools', 'Games', 'Apps', 'Guides']);
+      await expect(page.locator('.topics-grid b')).toHaveText(TOPIC_NAMES);
+      await expect(page.locator('#games .tile')).toHaveCount(2);
+      await expect(page.locator('#guides .tile')).toHaveCount(3);
+      await page.locator('.topics-grid a', { hasText: 'Developer tools' }).click();
       await expect(page).toHaveURL('/tools/developer');
       await page.goto('/');
-      await page.locator('.cats a', { hasText: 'Games' }).click();
-      await expect(page).toHaveURL('/games');
-      await expect(page.locator('a.back')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
 

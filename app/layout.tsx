@@ -11,8 +11,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `Kradexo - ${SITE.tagline}`, template: '%s - Kradexo' },
   description: SITE.description,
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
 };
+
+export const viewport = { themeColor: '#0a0f1c' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Kradexo', url: SITE.url, logo: SITE.url + '/favicon.svg', email: SITE.email,

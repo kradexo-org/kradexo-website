@@ -3,6 +3,8 @@ import { pageMeta } from '@/lib/meta';
 import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf, indexableTopic, type Topic } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
+import { Themed } from '@/components/Themed';
+import { TopicGuides } from '@/components/TopicGuides';
 import { groupId } from '@/components/ToolPage';
 
 // /tools/home ka apna page hai.
@@ -22,6 +24,7 @@ export default async function Page({ params }: { params: Promise<{ topic: string
   const topic = TOPICS[t];
   return (
     <>
+      <Themed topic={t} />
       <section className="top"><div className="container">
         <BackLink href="/tools" label="All tools" />
         <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: topic.name, href: topic.href }]} />
@@ -36,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ topic: string
           </section>
         ))}
       </div>
+      <TopicGuides topic={t} />
     </>
   );
 }

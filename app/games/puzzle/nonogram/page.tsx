@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Nonogram } from '@/components/Nonogram';
+import { Themed } from '@/components/Themed';
 
 const title = 'Nonogram: Free Online Picture Logic Puzzles';
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="game-page">
+      <Themed section="games" group="Puzzle" />
       <div className="container game">
         <BackLink href="/games" label="Games" />
         <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Puzzle', href: '/games#puzzle' }, { name: 'Nonogram', href: '/games/puzzle/nonogram' }]} />

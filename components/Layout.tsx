@@ -12,7 +12,7 @@ export function Footer() {
       <div><a className="site-logo" href="/"><LogoMark size={30} /><span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
       <div className="site-cols">
         <div><h4>Tools</h4>{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
-        <div><h4>More</h4><a href="/games">Games</a></div>
+        <div><h4>More</h4><a href="/games">Games</a><a href="/guides">Guides</a><button type="button" className="linklike" data-install>Install app</button></div>
         <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
         <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
         {social.length > 0 && (

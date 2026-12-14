@@ -3,6 +3,8 @@ import { pageMeta } from '@/lib/meta';
 import { ITEMS, groupsOf } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { ToolCard } from '@/components/ToolCard';
+import { Themed } from '@/components/Themed';
+import { TopicGuides } from '@/components/TopicGuides';
 
 const title = 'Home Project Calculators: Materials, Bags and Cost';
 export const metadata: Metadata = {
@@ -14,6 +16,7 @@ export default function Page() {
   const groups = groupsOf('home');
   return (
     <>
+      <Themed topic="home" />
       <section className="top"><div className="container">
         <BackLink href="/tools" label="All tools" />
         <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: 'Home projects', href: '/tools/home' }]} />
@@ -29,6 +32,7 @@ export default function Page() {
           </section>
         ))}
       </div>
+      <TopicGuides topic="home" />
       <div className="container prose faq">
         <h2>How these calculators work</h2>
         <p>You enter measurements in feet and inches (meters work too). The page works out the area or volume, adds a waste allowance you can change, and rounds up to whole bags, boards or boxes, because that is how stores sell them.</p>

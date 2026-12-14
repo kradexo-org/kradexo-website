@@ -99,4 +99,34 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
   });
+
+  // ---- app (PWA): poori site ka ek app
+  if (!document.querySelector('link[rel=manifest]')) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: '/manifest.webmanifest' }));
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
+      const loaded = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin));
+      reg.active?.postMessage({ save: [location.pathname, ...loaded] });
+    }).catch(() => {});
+  }
+  // App khulne par wahi page, jahan se install kiya tha
+  if (new URLSearchParams(location.search).get('from') === 'app') {
+    let start; try { start = localStorage.getItem('kx-start'); } catch {}
+    if (start && start !== '/' && start.startsWith('/') && !start.startsWith('//')) location.replace(start);
+  }
+  let ask = null;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; });
+  const installHelp = () => {
+    let box = document.querySelector('dialog.install');
+    if (!box) {
+      box = Object.assign(document.createElement('dialog'), { className: 'finder install' });
+      box.innerHTML = '<div><h2>Install Kradexo</h2><p><b>iPhone / iPad (Safari):</b> tap Share, then "Add to Home Screen".</p><p><b>Android (Chrome):</b> open the ⋮ menu, then "Install app" or "Add to Home screen".</p><p><b>Computer:</b> use the install icon at the right of the address bar.</p><form method="dialog"><button>Close</button></form></div>';
+      document.body.append(box);
+    }
+    box.showModal();
+  };
+  document.addEventListener('click', async (e) => {
+    if (!e.target.closest?.('[data-install]')) return;
+    try { localStorage.setItem('kx-start', location.pathname); } catch {}
+    if (ask) { ask.prompt(); await ask.userChoice.catch(() => {}); ask = null; } else installHelp();
+  });
 })();

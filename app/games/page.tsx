@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/meta';
 import { GAMES } from '@/lib/site';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Icon } from '@/components/Icons';
+import { Themed } from '@/components/Themed';
 
 // Jab tak koi game nahi hai, page Google mein index nahi hoga.
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function Page() {
   const groups = [...new Set(GAMES.map(g => g.group))];
   return (
     <>
+      <Themed section="games" />
       <section className="top"><div className="container">
         <BackLink href="/" label="Home" />
         <Breadcrumbs trail={[{ name: 'Games', href: '/games' }]} />
