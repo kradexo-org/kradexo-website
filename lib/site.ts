@@ -19,7 +19,7 @@ export const CATEGORIES = [
 
 // Games alag list mein (tools ki ginti aur search groups mein na milein).
 export const GAMES = [
-  { name: 'Nonogram', href: '/games/nonogram', group: 'Puzzle', icon: 'game', description: 'Picture logic puzzles: use the numbers to reveal a hidden picture.' },
+  { name: 'Nonogram', href: '/games/puzzle/nonogram', group: 'Puzzle', icon: 'game', description: 'Picture logic puzzles: use the numbers to reveal a hidden picture.' },
 ];
 
 export const TOPICS = {

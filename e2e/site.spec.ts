@@ -195,7 +195,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       const errors = watchErrors(page);
       await page.goto('/games');
       await page.locator('a.card', { hasText: 'Nonogram' }).click();
-      await expect(page).toHaveURL('/games/nonogram');
+      await expect(page).toHaveURL('/games/puzzle/nonogram');
       const cells = page.locator('.nono-grid button');
       await expect(cells).toHaveCount(25);
       const wanted = PUZZLES[0].rows.join('');
@@ -272,10 +272,10 @@ test('every nonogram has exactly one solution', () => {
 test('thin pages stay out of Google, and the home page shows no small counts', async ({ page }) => {
   const paths = await sitemapPaths(page);
   expect(paths).not.toContain('/tools/developer');
-  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/nonogram', '/tools/home']));
+  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/puzzle/nonogram', '/tools/home']));
   await page.goto('/tools/developer');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
-  await page.goto('/games/nonogram');
+  await page.goto('/games/puzzle/nonogram');
   await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
   await page.goto('/');
   await expect(page.locator('.stats')).toHaveCount(0);

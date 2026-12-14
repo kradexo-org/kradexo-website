@@ -5,7 +5,7 @@ import { Nonogram } from '@/components/Nonogram';
 
 const title = 'Nonogram: Free Online Picture Logic Puzzles';
 export const metadata: Metadata = {
-  ...pageMeta(title, 'Play free nonogram (picross) puzzles in your browser. Use the row and column numbers to reveal a hidden picture. No sign-up.', '/games/nonogram'),
+  ...pageMeta(title, 'Play free nonogram (picross) puzzles in your browser. Use the row and column numbers to reveal a hidden picture. No sign-up.', '/games/puzzle/nonogram'),
   title: { absolute: title },
 };
 
@@ -14,7 +14,7 @@ export default function Page() {
     <div className="game-page">
       <div className="container game">
         <BackLink href="/games" label="Games" />
-        <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Nonogram', href: '/games/nonogram' }]} />
+        <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Puzzle', href: '/games#puzzle' }, { name: 'Nonogram', href: '/games/puzzle/nonogram' }]} />
         <h1>Nonogram</h1>
         <p className="lead">Use the numbers to reveal the hidden picture.</p>
         <Nonogram />

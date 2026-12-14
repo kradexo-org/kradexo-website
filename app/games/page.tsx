@@ -22,7 +22,7 @@ export default function Page() {
       </div></section>
       <div className="container">
         {groups.map(group => (
-          <section key={group} className="group">
+          <section key={group} id={group.toLowerCase()} className="group">
             <h2>{group}</h2>
             <div className="grid">
               {GAMES.filter(g => g.group === group).map(g => (
