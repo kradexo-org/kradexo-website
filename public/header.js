@@ -85,6 +85,7 @@
     const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     card.style.setProperty('--mx', x + 'px');
     card.style.setProperty('--my', y + 'px');
+    if (!card.classList.contains('topic')) return;
     card.style.setProperty('--ry', ((x / r.width - 0.5) * 5).toFixed(2) + 'deg');
     card.style.setProperty('--rx', ((0.5 - y / r.height) * 5).toFixed(2) + 'deg');
   }, { passive: true });

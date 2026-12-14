@@ -11,7 +11,7 @@ export function Directory() {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = ITEMS.filter(i => {
     const text = `${i.name} ${i.description} ${i.group} ${TOPICS[i.topic].name} ${i.words ?? ''}`.toLowerCase();
-    return words.every(w => text.includes(w)) && (filter === 'All' || TOPICS[i.topic].name === filter);
+    return words.every(w => text.includes(w)) && (filter === 'All' || TOPICS[i.topic].name === filter || i.group === filter);
   });
   return (
     <div className="container directory">
@@ -20,7 +20,7 @@ export function Directory() {
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search tools, e.g. concrete or JSON" aria-label="Filter tools" />
       </label>
       <div className="chips" role="group" aria-label="Topic">
-        {['All', ...topics.map(t => TOPICS[t].name)].map(c => (
+        {['All', ...topics.flatMap(t => [TOPICS[t].name, ...TOPICS[t].groups])].map(c => (
           <button key={c} type="button" className="chip" aria-pressed={filter === c} onClick={() => setFilter(c)}>{c}</button>
         ))}
       </div>
@@ -36,7 +36,7 @@ export function Directory() {
               if (!list.length) return null;
               return (
                 <div key={g}>
-                  {g && <h3 className="muted" style={{ marginTop: 16 }}>{g}</h3>}
+                  {g && <h3 className="group-label">{g}</h3>}
                   <div className="grid">{list.map(i => <ToolCard key={i.slug} item={i} />)}</div>
                 </div>
               );

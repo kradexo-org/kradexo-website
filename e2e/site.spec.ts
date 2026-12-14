@@ -132,6 +132,30 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       expect(errors).toEqual([]);
     });
 
+    test('a tool page reads as that tool: name in header, other tools at the side', async ({ page }) => {
+      await page.goto(TOOL);
+      await expect(page.locator('.site-header .tool-name')).toContainText('Concrete Calculator');
+      await expect(page.locator('.badges li')).toHaveCount(3);
+      const more = page.locator('nav.more');
+      await expect(more.locator('a[aria-current=page]')).toHaveText('Concrete calculator');
+      await expect(more.locator('.more-group p')).toHaveText(['Outdoor', 'Indoor']);
+      await expect(more.locator('li a')).toHaveCount(10);
+      const side = (await more.boundingBox())!;
+      const tool = (await page.locator('.shell > .tool').boundingBox())!;
+      if (viewport.width >= 1080) expect(side.x).toBeGreaterThanOrEqual(tool.x + tool.width);
+      else expect(side.y).toBeGreaterThanOrEqual(tool.y + tool.height);
+      await more.locator('a', { hasText: 'Paint calculator' }).click();
+      await expect(page).toHaveURL('/tools/home/paint-calculator');
+    });
+
+    test('all tools page shows groups and filters by them', async ({ page }) => {
+      await page.goto('/tools');
+      await expect(page.locator('.group-label')).toHaveText(['Outdoor', 'Indoor']);
+      await expect(page.locator('a.card .label')).toHaveCount(11);
+      await page.locator('.chip', { hasText: 'Indoor' }).click();
+      await expect(page.locator('a.card')).toHaveCount(4);
+    });
+
     test('concrete calculator result changes with the input', async ({ page }) => {
       const errors = watchErrors(page);
       await page.goto(TOOL);
