@@ -12,7 +12,7 @@ export const SITE = {
 // Topic = URL ka folder (/tools/<topic>/...). Group = sirf page par heading aur filter, URL mein nahi.
 export const TOPICS = {
   home: { name: 'Home projects', href: '/tools/home', groups: ['Outdoor', 'Indoor'], icon: 'house', blurb: 'Materials, bags, boards and cost for jobs around the house.' },
-  developer: { name: 'Developer tools', href: '', groups: [] as string[], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },
+  developer: { name: 'Developer tools', href: '/tools/developer', groups: [] as string[], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },
 };
 export type Topic = keyof typeof TOPICS;
 // Home page par dikhne wale chune hue tools (slug).
