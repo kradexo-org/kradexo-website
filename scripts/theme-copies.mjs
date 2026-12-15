@@ -3,6 +3,7 @@
 // Har page mein us topic ka rang aur background art jodta hai. Dobara chalane par purana block badal jaata hai.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolveTheme } from '../lib/themes.ts';
+import { TIPS } from '../lib/tips.ts';
 import { bannerArt, bannerStyle, themeCss } from '../lib/art.ts';
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -25,7 +26,9 @@ function apply(file, th, topic, slug) {
   // calculator: heading se badges tak; Bagh Chal: heading aur lead
   const block_ = bare.includes('class="hd"') ? /<div class="hd">[\s\S]*?<ul class="badges">[\s\S]*?<\/ul>/ : /<h1>[\s\S]*?<p class="lead">[\s\S]*?<\/p>/;
   if (!block_.test(bare)) throw new Error(`no heading block in ${file}`);
-  const html = bare.replace(block_, m => open + m + close)
+  const list = TIPS[slug];
+  const tipsHtml = list ? '<!--kx-tips--><section class="tips" id="tips"><h2>Tips &amp; tricks</h2><ul>' + list.map(x => '<li>' + x.replace(/&/g, '&amp;') + '</li>').join('') + '</ul></section><!--/kx-tips-->' : '';
+  const html = bare.replace(/<!--kx-tips-->[\s\S]*?<!--\/kx-tips-->/g, '').replace('<h2>Questions and answers</h2>', () => tipsHtml + '<h2>Questions and answers</h2>').replace(block_, m => open + m + close)
     .replace(/<!--kx-theme-->[\s\S]*?<!--\/kx-theme-->/g, '')
     .replace(/<!--kx-art-->[\s\S]*?<!--\/kx-art-->/g, '')
     .replace(/<!--kx-manifest-->[\s\S]*?<!--\/kx-manifest-->/g, '')
@@ -45,6 +48,7 @@ for (const name of readdirSync(new URL('../public/home/', import.meta.url))) {
 const bagh = 'public/games/bagh-chal.html';
 writeFileSync(new URL(`../${bagh}`, import.meta.url), read(bagh)
   .replaceAll('/games/board/bagh-chal', '/games/bagh-chal')
+  .replace(/<h2( id="tips")?>(Strategy tips|Tips &amp; tricks)<\/h2>([\s\S]*?)<h2>Questions<\/h2>/, (_, a, b, mid) => '<section class="tips" id="tips"><h2>Tips &amp; tricks</h2>' + mid + '</section><h2>Questions</h2>')
   .replace('<a href="/games">Games</a> / <span aria-current="page">', '<a href="/games">Games</a> / <span>Board</span> / <span aria-current="page">'));
 apply(bagh, resolveTheme('games', undefined, 'Board'), 'games', 'bagh-chal');
 console.log(`themed ${count} calculators and Bagh Chal`);

@@ -60,10 +60,10 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.goto('/');
       await expect(page.locator('.topics-grid b')).toHaveText([...TOPIC_NAMES, 'Games']);
       await expect(page.locator('.view-type')).toBeHidden();
-      await page.locator('.view-switch label', { hasText: 'By type' }).click();
+      await page.locator('.view-switch label', { hasText: 'Type se dekho' }).click();
       await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Guides']);
       await expect(page.locator('.view-topic')).toBeHidden();
-      await page.locator('.view-switch label', { hasText: 'By topic' }).click();
+      await page.locator('.view-switch label', { hasText: 'Topic se dekho' }).click();
       await expect(page.locator('#newest .tile')).toHaveCount(4);
       await expect(page.locator('#home-guides .tile')).toHaveCount(3);
       await page.locator('.topics-grid a', { hasText: 'Developer tools' }).click();

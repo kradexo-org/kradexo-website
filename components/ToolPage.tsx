@@ -1,5 +1,6 @@
 import { ITEMS, TOPICS, type Item, type Topic } from '@/lib/site';
 import { ARTICLES } from '@/lib/tools/content';
+import { TIPS } from '@/lib/tips';
 import { BackLink, Breadcrumbs } from './Layout';
 import { Icon } from './Icons';
 import { ToolBody } from './ToolBody';
@@ -45,6 +46,7 @@ export function ToolPage({ item }: { item: Item }) {
         <article className="faq">
           <h2>How it works</h2>
           {article.how.map(p => <p key={p}>{p}</p>)}
+          {TIPS[item.slug] && <section className="tips" id="tips"><h2>Tips &amp; tricks</h2><ul>{TIPS[item.slug].map(x => <li key={x}>{x}</li>)}</ul></section>}
           <h2>Questions</h2>
           {article.faq.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
           {article.sources && <><h2>Sources</h2><ul>{article.sources.map(([label, url]) => <li key={url}><a href={url} rel="noopener" target="_blank">{label}</a></li>)}</ul></>}

@@ -56,8 +56,8 @@ export default function Home() {
       <div className="views container">
         <fieldset className="view-switch">
           <legend className="vh">Browse</legend>
-          <label><input type="radio" name="view" id="view-topic" defaultChecked />By topic</label>
-          <label><input type="radio" name="view" id="view-type" />By type</label>
+          <label><input type="radio" name="view" id="view-topic" defaultChecked />Topic se dekho</label>
+          <label><input type="radio" name="view" id="view-type" />Type se dekho</label>
         </fieldset>
 
         <section className="view view-topic block">

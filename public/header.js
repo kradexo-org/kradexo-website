@@ -143,7 +143,7 @@
     let box = document.querySelector('dialog.install');
     if (!box) {
       box = Object.assign(document.createElement('dialog'), { className: 'finder install' });
-      box.innerHTML = '<div><h2>Install Kradexo</h2><p><b>iPhone / iPad (Safari):</b> tap Share, then "Add to Home Screen".</p><p><b>Android (Chrome):</b> open the ⋮ menu, then "Install app" or "Add to Home screen".</p><p><b>Computer:</b> use the install icon at the right of the address bar.</p><form method="dialog"><button>Close</button></form></div>';
+      box.innerHTML = '<div><h2>Install Kradexo</h2><p><b>iPhone / iPad (Safari):</b> tap Share, then "Add to Home Screen".</p><p><b>Android (Chrome):</b> open the ⋮ menu, then "Install app" or "Add to Home screen".</p><p><b>Computer:</b> use the install icon at the right of the address bar.</p><p>Kradexo is one app. If you already installed it from another page, remove it first, then install again from the topic you want it to open on.</p><form method="dialog"><button>Close</button></form></div>';
       document.body.append(box);
     }
     box.showModal();

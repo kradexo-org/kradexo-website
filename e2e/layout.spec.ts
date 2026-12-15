@@ -5,7 +5,7 @@ for (const width of [390, 1280]) {
   test(`nothing is clipped or overlapping at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const [path, view] of [['/', ''], ['/', 'By type'], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
+    for (const [path, view] of [['/', ''], ['/', 'Type se dekho'], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
       await page.goto(path, { waitUntil: 'networkidle' });
       if (view) await page.locator('.view-switch label', { hasText: view }).click();
       const found = await page.evaluate(() => {

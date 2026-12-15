@@ -175,3 +175,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 @supports (animation-timeline:scroll()){.banner:has(.scene3d) .art-wrap{animation:kx-par linear both;animation-timeline:scroll();animation-range:0 420px}}
 @keyframes kx-par{to{translate:0 34px}}
 @media(prefers-reduced-motion:reduce){.scene3d{display:none}}
+
+/* Tips & tricks */
+.tips{margin:1.5rem 0;padding:1rem 1.2rem;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.tips h2{margin:0 0 .6rem}
+.tips ul{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}
+
+/* phone: theme button saaf dikhe aur dabe nahi */
+.site-header .theme summary{color:var(--ink);flex:none;min-width:40px}
+.site-header .theme{flex:none}
