@@ -9,9 +9,9 @@
     if (!g) continue;
     host.append(canvas);
     const colours = host.dataset.scene.split(',');
-    const dots = Array.from({ length: 36 }, (_, i) => [Math.sin(i * 7.3) * 3, Math.cos(i * 3.1) * 1.6, Math.sin(i * 1.7) * 2]);
-    let w = 0, h = 0, tx = 0, ty = 0, seen = true;
-    const size = () => { w = host.clientWidth; h = host.clientHeight; const d = Math.min(devicePixelRatio, 1.5); canvas.width = w * d; canvas.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+    const dots = Array.from({ length: 24 }, (_, i) => [Math.sin(i * 7.3) * 3, Math.cos(i * 3.1) * 1.6, Math.sin(i * 1.7) * 2]);
+    let w = 0, h = 0, tx = 0, ty = 0, seen = true, last = 0;
+    const size = () => { w = host.clientWidth; h = host.clientHeight; const d = 1; canvas.width = w * d; canvas.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
     new ResizeObserver(size).observe(host);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(host);
     addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
@@ -23,7 +23,8 @@
     };
     const draw = (time) => {
       requestAnimationFrame(draw);
-      if (!seen || document.hidden || !w) return;
+      if (!seen || document.hidden || !w || time - last < 40) return; // lagbhag 25 frame/sec kaafi hai
+      last = time;
       const t = time / 4000;
       g.clearRect(0, 0, w, h);
       for (const [side, colour] of [[0.1, colours[0]], [0.9, colours[1] || colours[0]]]) {

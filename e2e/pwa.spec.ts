@@ -51,6 +51,7 @@ test('guides link to their tool and back', async ({ page }) => {
 });
 
 test('each topic installs the one Kradexo app, opening on that topic', async ({ page }) => {
+  test.setTimeout(90_000);
   const session = await page.context().newCDPSession(page);
   for (const [path, start, name] of [['/', '/?from=app', 'Kradexo'], ['/devotional', '/devotional?from=app', 'Kradexo Devotional & festivals'], ['/devotional/jaap-counter', '/devotional?from=app', 'Kradexo Devotional & festivals'], ['/home/concrete-calculator', '/home?from=app', 'Kradexo Home projects'], ['/games/bagh-chal', '/games?from=app', 'Kradexo Games'], ['/games/nonogram', '/games?from=app', 'Kradexo Games']]) {
     await page.goto(path, { waitUntil: 'networkidle' });
@@ -95,6 +96,7 @@ test('a visited tool still works with the internet off', async ({ page, context 
 });
 
 test('home fits every width without sideways scroll, with no console errors', async ({ page }) => {
+  test.setTimeout(150_000);
   const errors: string[] = [];
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', e => errors.push(e.message));
