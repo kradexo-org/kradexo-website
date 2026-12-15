@@ -290,3 +290,21 @@ section.group:has(>.group-title){padding:4px 16px 18px;margin-top:22px;border-ra
 .group-links{list-style:none;padding:0}
 .kind-tabs{justify-content:center}
 .kind{scroll-margin-top:80px;margin-top:28px}.kind-title{text-align:center;margin:0}
+
+/* home: Tools, Games, Guides pehli screen par hi dikhein */
+.type-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:22px auto 0;padding:0;list-style:none;text-align:left}
+.type-cards .tile{padding:14px 16px}
+.type-cards small{display:block}
+@media(max-width:600px){.type-cards{gap:8px}.type-cards .tile{padding:10px}.type-cards small{font-size:.72rem}}
+.type-cards .pv{display:block;opacity:.85}
+.type-tabs{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:18px auto 0;padding:4px;border:0;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.type-tabs label{padding:7px 18px;border-radius:99px;font-weight:700;cursor:pointer;color:var(--muted)}
+.type-tabs label:has(:checked){background:var(--accent);color:var(--accent-ink)}
+.type-tabs label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.type-tabs input{position:absolute;opacity:0;width:1px;height:1px}
+.view-type .vt{display:none}
+.view-type:has(#vt-tools:checked) .vt-tools,.view-type:has(#vt-games:checked) .vt-games,.view-type:has(#vt-guides:checked) .vt-guides{display:block}
+.hero{padding-bottom:40px}
+@media(max-width:600px){.hero{padding:32px 0 28px}.hero h1{margin:12px auto 10px}.hero .lead{margin-bottom:18px}.type-cards .pv{display:none}}
+.hero{padding-top:56px}.hero h1{margin:14px auto 10px}.hero .lead{margin-bottom:20px}.type-cards{margin-top:16px}.tabs-row{margin-top:12px}
+@media(max-width:600px){.hero{padding-top:32px}}

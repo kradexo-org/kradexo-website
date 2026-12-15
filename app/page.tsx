@@ -30,6 +30,12 @@ const Head = ({ title, href, label }: { title: string; href: string; label: stri
 export default function Home() {
   const tools = ENTRIES.filter(e => e.type === 'tool');
   const guides = ENTRIES.filter(e => e.type === 'guide');
+  const games = ENTRIES.filter(e => e.type === 'game');
+  const TYPES = [
+    { href: '/tools', name: 'Tools', icon: 'sigma', note: tools.filter(e => POPULAR.includes(e.slug)).slice(0, 3).map(e => e.name.replace(' Calculator', '')).join(', '), colours: tint('tools', 'developer') },
+    { href: '/games', name: 'Games', icon: 'game', note: games.map(e => e.name).join(', '), colours: tint('games') },
+    { href: '/guides', name: 'Guides', icon: 'text', note: guides.slice(0, 3).map(e => e.name.replace(/ Recipe$/, '')).join(', '), colours: tint('tools', 'kitchen') },
+  ];
   return (
     <>
       <section className="hero">
@@ -50,35 +56,44 @@ export default function Home() {
           <div className="tabs-row" role="group" aria-label="Search by type">
             {[['tool', 'Tools'], ['game', 'Games'], ['guide', 'Guides']].map(([k, label]) => <button key={k} type="button" className="chip" data-search={k}>{label}</button>)}
           </div>
+          <ul className="type-cards" aria-label="What is on Kradexo">
+            {TYPES.map(t => <li key={t.name}><a className="tile" href={t.href} style={t.colours}><span className="dot"><Icon name={t.icon} /></span><b>{t.name}</b><small className="pv">{t.note}</small></a></li>)}
+          </ul>
         </div>
       </section>
 
       <div className="views container">
         <fieldset className="view-switch">
           <legend className="vh">Browse</legend>
-          <label><input type="radio" name="view" id="view-topic" defaultChecked />Topic se dekho</label>
-          <label><input type="radio" name="view" id="view-type" />Type se dekho</label>
+          <label><input type="radio" name="view" id="view-topic" defaultChecked />By topic</label>
+          <label><input type="radio" name="view" id="view-type" />By type</label>
         </fieldset>
 
         <section className="view view-topic block">
           <h2>Pick a topic</h2>
           <ul className="tiles topics-grid">
-            {LIVE_TOPICS.map(t => <Tile key={t} href={TOPICS[t].href} name={TOPICS[t].name} icon={TOPICS[t].icon} note={groupsOf(t).slice(0, 3).join(' · ')} colours={tint('tools', t)} glyphs={resolveTheme('tools', t).glyphs.split(' ').slice(0, 2)} />)}
             <Tile href={GAMES_TOPIC.href} name={GAMES_TOPIC.name} icon={GAMES_TOPIC.icon} note={GAME_SHELVES.filter(s => GAMES.some(g => g.group === s)).slice(0, 3).join(' · ')} colours={tint('games')} glyphs={['♟', '★']} />
+            {LIVE_TOPICS.map(t => <Tile key={t} href={TOPICS[t].href} name={TOPICS[t].name} icon={TOPICS[t].icon} note={groupsOf(t).slice(0, 3).join(' · ')} colours={tint('tools', t)} glyphs={resolveTheme('tools', t).glyphs.split(' ').slice(0, 2)} />)}
           </ul>
         </section>
 
         <div className="view view-type">
-          <section className="block">
+          <fieldset className="type-tabs">
+            <legend className="vh">Type</legend>
+            <label><input type="radio" name="vt" id="vt-tools" defaultChecked />Tools</label>
+            <label><input type="radio" name="vt" id="vt-games" />Games</label>
+            <label><input type="radio" name="vt" id="vt-guides" />Guides</label>
+          </fieldset>
+          <section className="block vt vt-tools">
             <Head title="Tools" href="/tools" label="All tools" />
             <ul className="chips group-links">{LIVE_TOPICS.map(t => <li key={t}><a className="chip" href={TOPICS[t].href}>{TOPICS[t].name}</a></li>)}</ul>
             <div className="grid">{tools.filter(e => POPULAR.includes(e.slug)).map(e => <EntryCard key={e.href} entry={e} />)}</div>
           </section>
-          <section className="block">
+          <section className="block vt vt-games">
             <Head title="Games" href="/games" label="All games" />
             <ul className="tiles">{ENTRIES.filter(e => e.type === 'game').map(entryTile)}</ul>
           </section>
-          <section className="block">
+          <section className="block vt vt-guides">
             <Head title="Guides" href="/guides" label="All guides" />
             <ul className="tiles">{guides.map(entryTile)}</ul>
           </section>

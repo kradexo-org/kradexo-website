@@ -5,7 +5,7 @@ for (const width of [390, 1280]) {
   test(`nothing is clipped or overlapping at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const [path, view] of [['/', ''], ['/', 'Type se dekho'], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
+    for (const [path, view] of [['/', ''], ['/', 'By type'], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
       await page.goto(path, { waitUntil: 'networkidle' });
       if (view) await page.locator('.view-switch label', { hasText: view }).click();
       const found = await page.evaluate(() => {
@@ -24,6 +24,20 @@ for (const width of [390, 1280]) {
         return { clipped, overlaps: overlaps.slice(0, 8), sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       expect.soft(found, `${path} ${view} at ${width}`).toEqual({ clipped: [], overlaps: [], sideways: 0 });
+    }
+  });
+}
+
+// Tools, Games, Guides pehli screen par hi dikhne chahiye (scroll ke bina).
+for (const [width, height] of [[390, 844], [1280, 720]]) {
+  test(`type cards are in the first screen at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    for (const name of ['Tools', 'Games', 'Guides']) {
+      const card = page.locator('.type-cards a', { hasText: new RegExp(`^${name}`) });
+      await expect(card, name).toBeVisible();
+      const box = await card.boundingBox();
+      expect(box!.y + box!.height, `${name} bottom`).toBeLessThanOrEqual(height);
     }
   });
 }
