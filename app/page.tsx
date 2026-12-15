@@ -34,7 +34,7 @@ export default function Home() {
   const TYPES = [
     { href: '/tools', name: 'Tools', icon: 'sigma', note: tools.filter(e => POPULAR.includes(e.slug)).slice(0, 3).map(e => e.name.replace(' Calculator', '')).join(', '), colours: tint('tools', 'developer') },
     { href: '/games', name: 'Games', icon: 'game', note: games.map(e => e.name).join(', '), colours: tint('games') },
-    { href: '/guides', name: 'Guides', icon: 'text', note: guides.slice(0, 3).map(e => e.name.replace(/ Recipe$/, '')).join(', '), colours: tint('tools', 'kitchen') },
+    { href: '/guides', name: 'Guides', icon: 'text', note: 'Aarti, Sooji halwa, Concrete slab', colours: tint('tools', 'kitchen') },
   ];
   return (
     <>

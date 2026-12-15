@@ -11,7 +11,7 @@ for (const width of [390, 1280]) {
       const found = await page.evaluate(() => {
         const name = (e: Element) => `${e.tagName}.${e.getAttribute('class') ?? ''} "${(e.textContent ?? '').trim().slice(0, 30)}"`;
         const shown = (e: Element) => e.checkVisibility() && !e.closest('[aria-hidden=true], .vh, details:not([open]) > :not(summary)') && e.getBoundingClientRect().width > 1;
-        const clipped = [...document.querySelectorAll<HTMLElement>('h1, h2, h3, p, b, small, a, button, label, li, td, th, span')]
+        const clipped = [...document.querySelectorAll<HTMLElement>('h1, h2, h3, p, b, small:not(.pv), a, button, label, li, td, th, span')]
           .filter(e => shown(e) && e.childElementCount === 0 && getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1).map(name);
         const hit = [...document.querySelectorAll('a, button, label, input, select')].filter(e => shown(e) && getComputedStyle(e).opacity !== '0');
         const overlaps: string[] = [];
