@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `Kradexo - ${SITE.tagline}`, template: '%s - Kradexo' },
   description: SITE.description,
+  manifest: '/manifest.webmanifest',
   icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
 };
 

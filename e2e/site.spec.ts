@@ -7,7 +7,7 @@ const TOPIC_NAMES = LIVE_TOPICS.map(t => TOPICS[t].name);
 const SOURCES = Object.values(ARTICLES).flatMap(a => (a.sources ?? []).map(s => s[1])); // tool pages ke sarkari/official source
 
 const FORMATTER = 'https://jsonformatter.kradexo.com/';
-const TOOL = '/tools/home/concrete-calculator';
+const TOOL = '/home/concrete-calculator';
 
 async function sitemapPaths(page: Page) {
   const xml = await (await page.request.get('/sitemap.xml')).text();
@@ -45,6 +45,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
 
     test('every page except home has a visible back link that works', async ({ page }) => {
+      test.setTimeout(120_000);
       for (const path of (await sitemapPaths(page)).filter(p => p !== '/')) {
         await page.goto(path);
         const back = page.locator('a.back');
@@ -55,16 +56,31 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       }
     });
 
-    test('home shows every category, then games and guides', async ({ page }) => {
+    test('home switches between a topic view and a type view', async ({ page }) => {
       await page.goto('/');
-      await expect(page.locator('.tabs-row a')).toHaveText(['Tools', 'Games', 'Apps', 'Guides']);
-      await expect(page.locator('.topics-grid b')).toHaveText(TOPIC_NAMES);
-      await expect(page.locator('#games .tile')).toHaveCount(2);
-      await expect(page.locator('#guides .tile')).toHaveCount(3);
+      await expect(page.locator('.topics-grid b')).toHaveText([...TOPIC_NAMES, 'Games']);
+      await expect(page.locator('.view-type')).toBeHidden();
+      await page.locator('.view-switch label', { hasText: 'By type' }).click();
+      await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Guides']);
+      await expect(page.locator('.view-topic')).toBeHidden();
+      await page.locator('.view-switch label', { hasText: 'By topic' }).click();
+      await expect(page.locator('#newest .tile')).toHaveCount(4);
+      await expect(page.locator('#home-guides .tile')).toHaveCount(3);
       await page.locator('.topics-grid a', { hasText: 'Developer tools' }).click();
-      await expect(page).toHaveURL('/tools/developer');
+      await expect(page).toHaveURL('/developer');
       await page.goto('/');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    });
+
+    test('hero search tabs filter by type', async ({ page }) => {
+      await page.goto('/');
+      await page.locator('.tabs-row button', { hasText: 'Games' }).click();
+      await expect(page.locator('dialog.finder li a')).toHaveCount(2);
+      await page.locator('dialog.finder [data-kind=guide]').click();
+      await expect(page.locator('dialog.finder li a')).toHaveCount(3);
+      await page.locator('dialog.finder [data-kind=tool]').click();
+      await page.locator('dialog.finder input').fill('jaap');
+      await expect(page.locator('dialog.finder li a')).toHaveCount(1);
     });
 
     test('Tools menu lists every live topic and opens one', async ({ page }) => {
@@ -73,7 +89,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page.locator('.mega a.mega-link')).toHaveText(TOPIC_NAMES);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       await page.locator('.mega a.mega-link', { hasText: 'Developer tools' }).click();
-      await expect(page).toHaveURL('/tools/developer');
+      await expect(page).toHaveURL('/developer');
     });
 
     test('outside links are only our own subdomain tools, and cards say so', async ({ page }) => {
@@ -83,7 +99,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
         // Apne subdomain wale tools aur Privacy page ka Google ad settings link hi bahar ja sakte hain
         expect(outside.filter(h => !/^https:\/\/[a-z0-9-]+\.kradexo\.com\//.test(h!) && h !== 'https://adssettings.google.com' && !SOURCES.includes(h!)), path).toEqual([]);
       }
-      await page.goto('/tools/developer');
+      await page.goto('/developer');
       await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('on jsonformatter.kradexo.com');
     });
 
@@ -100,7 +116,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.keyboard.press('Control+k');
       await page.locator('dialog.finder input').fill('paint');
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL('/tools/home/paint-calculator');
+      await expect(page).toHaveURL('/home/paint-calculator');
       await page.goBack();
       await expect(page).toHaveURL(TOOL);
     });
@@ -157,7 +173,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       if (viewport.width >= 1080) expect(side.x).toBeGreaterThanOrEqual(tool.x + tool.width);
       else expect(side.y).toBeGreaterThanOrEqual(tool.y + tool.height);
       await more.locator('a', { hasText: 'Paint calculator' }).click();
-      await expect(page).toHaveURL('/tools/home/paint-calculator');
+      await expect(page).toHaveURL('/home/paint-calculator');
     });
 
     test('all tools page filters by topic first, then by that topic\'s group', async ({ page }) => {
@@ -179,9 +195,9 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.goto('/about');
       await page.locator('.tools-menu > summary').click();
       await page.locator('.mega a.mega-link', { hasText: 'Home projects' }).click();
-      await expect(page.locator('.group h2')).toHaveText(['Outdoor', 'Indoor']);
+      await expect(page.locator('#tools .group h2')).toHaveText(['Outdoor', 'Indoor']);
       await page.locator('a.card', { hasText: 'Paint Calculator' }).click();
-      await expect(page).toHaveURL('/tools/home/paint-calculator');
+      await expect(page).toHaveURL('/home/paint-calculator');
       await expect(page.locator('.crumbs')).toContainText('Home projects / Indoor / Paint');
     });
 
@@ -189,7 +205,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       const errors = watchErrors(page);
       await page.goto('/games');
       await page.locator('a.card', { hasText: 'Nonogram' }).click();
-      await expect(page).toHaveURL('/games/puzzle/nonogram');
+      await expect(page).toHaveURL('/games/nonogram');
       const cells = page.locator('.nono-grid button');
       await expect(cells).toHaveCount(25);
       const wanted = PUZZLES[0].rows.join('');
@@ -207,7 +223,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       const res = await page.goto('/games');
       expect(res!.status()).toBe(200);
       await page.locator('a.card', { hasText: 'Bagh Chal' }).click();
-      await expect(page).toHaveURL('/games/board/bagh-chal');
+      await expect(page).toHaveURL('/games/bagh-chal');
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('.site-header .tool-name')).toContainText('Bagh Chal');
       await expect(page.locator('#board')).toBeVisible();
@@ -266,7 +282,7 @@ test.describe('SEO, without JavaScript (what a crawler reads)', () => {
 });
 
 test('layout does not shift while the home page and a tool page load', async ({ page }) => {
-  for (const path of ['/', TOOL]) {
+  for (const path of ['/', '/devotional', '/games', TOOL]) {
     await page.goto(path, { waitUntil: 'networkidle' });
     const shift = await page.evaluate(() => new Promise<number>(done => {
       let total = 0;
@@ -284,11 +300,11 @@ test('every nonogram has exactly one solution', () => {
 
 test('thin pages stay out of Google, and the home page shows no small counts', async ({ page }) => {
   const paths = await sitemapPaths(page);
-  expect(paths).not.toContain('/tools/developer');
-  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/board/bagh-chal', '/games/puzzle/nonogram', '/tools/home']));
-  await page.goto('/tools/developer');
+  expect(paths).not.toContain('/developer');
+  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/bagh-chal', '/games/nonogram', '/home']));
+  await page.goto('/developer');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
-  await page.goto('/games/puzzle/nonogram');
+  await page.goto('/games/nonogram');
   await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
   await page.goto('/');
   await expect(page.locator('.stats')).toHaveCount(0);

@@ -42,24 +42,24 @@ test('Kruti Dev to Unicode', () => {
 test('converter, counter, wheel and title checker work in the page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto('/tools/files/jpg-to-png-converter');
+  await page.goto('/files/jpg-to-png-converter');
   const jpg = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 8; c.getContext('2d')!.fillRect(0, 0, 4, 4); return c.toDataURL('image/jpeg').split(',')[1]; });
   await page.locator('input[type=file]').setInputFiles({ name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpg, 'base64') });
   await expect(page.getByRole('link', { name: 'Download PNG' })).toHaveAttribute('download', 'photo.png');
 
-  await page.goto('/tools/devotional/jaap-counter');
+  await page.goto('/devotional/jaap-counter');
   await page.locator('.tap').click();
   await page.locator('.tap').click();
   await expect(page.locator('.jaap .big')).toContainText('2 / 108');
   await page.reload();
   await expect(page.locator('.jaap .big')).toContainText('2 / 108');
 
-  await page.goto('/tools/everyday/spin-wheel');
+  await page.goto('/everyday/spin-wheel');
   await page.locator('textarea').fill('only\nthese');
   await page.locator('.tap').click();
   await expect(page.locator('.wheel .big')).toHaveText(/^(only|these)$/, { timeout: 8000 });
 
-  await page.goto('/tools/creator/youtube-title-length-checker');
+  await page.goto('/creator/youtube-title-length-checker');
   await page.locator('#t-title').fill('x'.repeat(101));
   await expect(page.locator('.len.over')).toContainText('101 / 100');
   expect(errors).toEqual([]);

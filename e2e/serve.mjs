@@ -4,9 +4,22 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..', 'out');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
+const types = { '.webmanifest': 'application/manifest+json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
+
+// public/_redirects ko Cloudflare Pages ki tarah padhta hai (:name aur :splat, query saath jaati hai)
+const rules = readFileSync(resolve(import.meta.dirname, '..', 'public', '_redirects'), 'utf8').split(/\r?\n/)
+  .filter((line) => line.startsWith('/'))
+  .map((line) => {
+    const [from, to, code] = line.split(/\s+/);
+    return { to, code: Number(code), match: new RegExp('^' + from.replace(/:(\w+)/g, '(?<$1>[^/]+)').replace('*', '(?<splat>.*)') + '$') };
+  });
 
 createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  for (const rule of rules) {
+    const found = rule.match.exec(url.pathname);
+    if (found) { res.writeHead(rule.code, { location: rule.to.replace(/:(\w+)/g, (_, name) => found.groups[name]) + url.search }); return res.end(); }
+  }
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const base = join(root, path);
   const flat = join(root, path.replace(/(__next\.[^/]*)\.__PAGE__\.txt$/, '$1/__PAGE__.txt')); // Windows build nested likhta hai

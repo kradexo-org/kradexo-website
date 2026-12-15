@@ -1,6 +1,6 @@
 // Pehle network (taaki purana page na dikhe), net na ho to saved copy.
-const CACHE = 'kx-v1';
-const CORE = ['/', '/tools', '/games', '/chrome.css', '/header.js', '/favicon.svg', '/search-index.json'];
+const CACHE = 'kx-v2';
+const CORE = ['/', '/tools', '/games', '/guides', '/chrome.css', '/header.js', '/favicon.svg', '/search-index.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(CORE.map((u) => c.add(u)))).then(() => self.skipWaiting()));

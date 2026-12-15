@@ -27,18 +27,18 @@ export function BackLink({ href, label }: { href: string; label: string }) {
   return <a className="back" href={href}><span aria-hidden="true">←</span> {label}</a>;
 }
 
-export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[] }) {
+export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[] }) {
   const all = [{ name: 'Home', href: '/' }, ...trail];
   const ld = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE.url + (c.href === '/' ? '/' : c.href) })),
+    itemListElement: all.filter(c => c.href).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE.url + c.href })),
   };
   return (
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
         {all.map((c, i) => i < all.length - 1
-          ? <span key={c.href}><a href={c.href}>{c.name}</a> / </span>
-          : <span key={c.href} aria-current="page">{c.name}</span>)}
+          ? <span key={c.name}>{c.href ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>} / </span>
+          : <span key={c.name} aria-current="page">{c.name}</span>)}
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>

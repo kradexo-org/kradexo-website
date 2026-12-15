@@ -28,17 +28,23 @@ function apply(file, th, topic, slug) {
   const html = bare.replace(block_, m => open + m + close)
     .replace(/<!--kx-theme-->[\s\S]*?<!--\/kx-theme-->/g, '')
     .replace(/<!--kx-art-->[\s\S]*?<!--\/kx-art-->/g, '')
-    .replace('</head>', () => `${head}</head>`)
+    .replace(/<!--kx-manifest-->[\s\S]*?<!--\/kx-manifest-->/g, '')
+    .replace('</head>', () => `<!--kx-manifest--><link rel="manifest" href="/manifests/${topic}.webmanifest"><!--/kx-manifest-->${head}</head>`)
     .replace(/<body[^>]*>/, m => m + body);
   writeFileSync(new URL(`../${file}`, import.meta.url), html);
 }
 
 let count = 0;
-for (const name of readdirSync(new URL('../public/tools/home/', import.meta.url))) {
+for (const name of readdirSync(new URL('../public/home/', import.meta.url))) {
   if (!name.endsWith('-calculator.html')) continue;
   const slug = name.replace('-calculator.html', '');
-  apply(`public/tools/home/${name}`, resolveTheme('tools', 'home', groupOf(slug), slug), 'home', slug);
+  apply(`public/home/${name}`, resolveTheme('tools', 'home', groupOf(slug), slug), 'home', slug);
   count++;
 }
-apply('public/games/board/bagh-chal.html', resolveTheme('games', undefined, 'Board'), 'games', 'bagh-chal');
+// Bagh Chal ka apna generator purane pate likhta hai: copy par naye pate aur group wala breadcrumb
+const bagh = 'public/games/bagh-chal.html';
+writeFileSync(new URL(`../${bagh}`, import.meta.url), read(bagh)
+  .replaceAll('/games/board/bagh-chal', '/games/bagh-chal')
+  .replace('<a href="/games">Games</a> / <span aria-current="page">', '<a href="/games">Games</a> / <span>Board</span> / <span aria-current="page">'));
+apply(bagh, resolveTheme('games', undefined, 'Board'), 'games', 'bagh-chal');
 console.log(`themed ${count} calculators and Bagh Chal`);

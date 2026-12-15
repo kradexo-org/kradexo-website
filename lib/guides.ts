@@ -49,4 +49,4 @@ export const GUIDES: Guide[] = [
   },
 ];
 
-export const guidePath = (g: Guide) => `/guides/${g.topic}/${g.slug}`;
+export const guidePath = (g: Guide) => `/${g.topic}/${g.slug}`;

@@ -42,7 +42,7 @@ for (const [topic, slug, , name] of TOOL_META) {
     page.on('console', m => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', e => errors.push(e.message));
     await page.setViewportSize({ width: 375, height: 780 });
-    const res = await page.goto(`/tools/${topic}/${slug}`);
+    const res = await page.goto(`/${topic}/${slug}`);
     expect(res!.status()).toBe(200);
     await expect(page.locator('h1')).toHaveText(name);
     await expect(page.locator('.site-header.focus .tool-name')).toContainText(name);
@@ -58,7 +58,7 @@ for (const [topic, slug, , name] of TOOL_META) {
 }
 
 test('typing in a tool changes its result', async ({ page }) => {
-  await page.goto('/tools/money/sip-calculator');
+  await page.goto('/money/sip-calculator');
   await page.locator('#t-monthly').fill('1000');
   await page.locator('#t-rate').fill('0');
   await page.locator('#t-years').fill('2');

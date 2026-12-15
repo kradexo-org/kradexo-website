@@ -1,26 +1,34 @@
+import type { CSSProperties } from 'react';
 import { pageMeta } from '@/lib/meta';
-import { GUIDES, guidePath } from '@/lib/guides';
-import { TOPICS } from '@/lib/site';
+import { ENTRIES, topicOf } from '@/lib/entries';
+import { LIVE_TOPICS } from '@/lib/site';
+import { groupColours } from '@/lib/themes';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Themed } from '@/components/Themed';
-import { Icon } from '@/components/Icons';
+import { EntryCard } from '@/components/EntryCard';
 
 export const metadata = pageMeta('Guides', 'Short, practical guides from Kradexo that go with our free tools: home projects, kitchen and devotional.', '/guides');
 
 export default function Page() {
+  const guides = ENTRIES.filter(e => e.type === 'guide');
+  const topics = LIVE_TOPICS.filter(t => guides.some(g => g.topic === t));
   return (
     <>
       <Themed />
-      <div className="container prose">
+      <section className="top"><div className="container">
         <BackLink href="/" label="Home" />
         <Breadcrumbs trail={[{ name: 'Guides', href: '/guides' }]} />
         <h1>Guides</h1>
-        <div className="grid">{GUIDES.map(g => (
-          <a key={g.slug} className="card" href={guidePath(g)} lang={g.lang}>
-            <span className="icon"><Icon name={TOPICS[g.topic].icon} /></span>
-            <span><span className="label">{TOPICS[g.topic].name}</span><h3>{g.title}</h3><p>{g.description}</p></span>
-          </a>
-        ))}</div>
+        <p className="lead">Short, practical reading that goes with our tools.</p>
+        <nav className="chips kind-tabs" aria-label="Topic">{topics.map(t => <a key={t} className="chip" href={`#${t}`}>{topicOf(t).name}</a>)}</nav>
+      </div></section>
+      <div className="container">
+        {topics.map(t => (
+          <section key={t} id={t} className="group">
+            <div className="group-head" style={groupColours('tools', t) as CSSProperties}><h2>{topicOf(t).name}</h2><a href={topicOf(t).href}>See topic →</a></div>
+            <div className="grid">{guides.filter(g => g.topic === t).map(g => <EntryCard key={g.href} entry={g} />)}</div>
+          </section>
+        ))}
       </div>
     </>
   );

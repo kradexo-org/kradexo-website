@@ -28,7 +28,7 @@ export function ToolPage({ item }: { item: Item }) {
     <div className="tool-page container">
       <Themed topic={item.topic} group={item.group} slug={item.slug} />
       <BackLink href={topic.href} label={`Back to ${topic.name}`} />
-      <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }, { name: topic.name, href: topic.href }, { name: item.group, href: `${topic.href}#${groupId(item.group)}` }, { name: item.name, href: item.href }]} />
+      <Breadcrumbs trail={[{ name: topic.name, href: topic.href }, { name: item.group }, { name: item.name, href: item.href }]} />
       <Banner topic={item.topic} group={item.group} slug={item.slug}>
         <div className="hd"><span className="hd-icon"><Icon name={item.icon} /></span><h1>{item.name}</h1></div>
         <p className="lead">{article.lead}</p>

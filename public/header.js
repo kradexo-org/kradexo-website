@@ -2,22 +2,26 @@
 (() => {
   if (window.__kradexoHeader) return;
   window.__kradexoHeader = true;
-  let dialog, input, list, items, active = 0, enterPending = false;
+  let dialog, input, list, items, active = 0, enterPending = false, kind = '';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function render() {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = (items || []).filter((i) => words.every((w) => i.text.includes(w)));
+    const found = (items || []).filter((i) => (!kind || i.type === kind) && words.every((w) => i.text.includes(w)));
     active = Math.min(active, Math.max(found.length - 1, 0));
     if (enterPending && items) { enterPending = false; if (found[active]) location.href = found[active].href; }
     list.innerHTML = found.map((i, n) => `<li><a href="${esc(i.href)}" aria-selected="${n === active}">${esc(i.name)}<span>${esc(i.topic)} · ${esc(i.description)}${i.site ? ` · opens ${esc(i.site)} ↗` : ''}</span></a></li>`).join('')
       || `<p>${items ? 'No tool matches that.' : 'Loading…'}</p>`;
   }
-  async function open() {
+  function setKind(k) {
+    kind = k;
+    dialog.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === k)));
+  }
+  async function open(start = '') {
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'finder';
       dialog.setAttribute('aria-label', 'Search tools');
-      dialog.innerHTML = '<input type="search" placeholder="Search tools, e.g. concrete or JSON" aria-label="Search tools"><ul></ul><div class="keys"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>';
+      dialog.innerHTML = '<input type="search" placeholder="Search, e.g. concrete, jaap or puzzle" aria-label="Search tools"><div class="kinds" role="group" aria-label="Type">' + [['', 'All'], ['tool', 'Tools'], ['game', 'Games'], ['guide', 'Guides']].map(([k, n]) => `<button type="button" data-kind="${k}">${n}</button>`).join('') + '</div><ul></ul><div class="keys"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>';
       document.body.append(dialog);
       input = dialog.querySelector('input');
       list = dialog.querySelector('ul');
@@ -36,10 +40,15 @@
           else if (!items) enterPending = true; // index abhi load ho raha hai
         }
       });
-      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+        const pick = e.target.closest('[data-kind]');
+        if (pick) { setKind(pick.dataset.kind); active = 0; render(); input.focus(); }
+      });
     }
     input.value = '';
     active = 0;
+    setKind(['tool', 'game', 'guide'].includes(start) ? start : '');
     render();
     if (!dialog.open) dialog.showModal();
     input.focus();
@@ -80,25 +89,33 @@
   // Card par mouse ke peeche chalti roshni aur halka 3D jhukav
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    const card = e.target.closest?.('.card, .cards a');
+    const card = e.target.closest?.('.card, .cards a, .tile');
     if (!card) return;
     const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     card.style.setProperty('--mx', x + 'px');
     card.style.setProperty('--my', y + 'px');
-    if (!card.classList.contains('topic')) return;
-    card.style.setProperty('--ry', ((x / r.width - 0.5) * 5).toFixed(2) + 'deg');
-    card.style.setProperty('--rx', ((0.5 - y / r.height) * 5).toFixed(2) + 'deg');
+    if (document.querySelector('.tool-page, [data-calc], #board')) return;
+    card.style.setProperty('--ry', ((x / r.width - 0.5) * 12).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - y / r.height) * 12).toFixed(2) + 'deg');
   }, { passive: true });
 
   document.addEventListener('click', (e) => {
     const set = e.target.closest('[data-theme-set]');
     if (set) { const menu = set.closest('details'); menu.open = false; choose(set.dataset.themeSet, menu); }
-    if (e.target.closest('[data-search]')) open();
+    const finder = e.target.closest('[data-search]');
+    if (finder) open(finder.dataset.search);
     document.querySelectorAll('.site-bar > details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
   });
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const weak = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) < 4 || (navigator.deviceMemory || 8) < 4;
+  if (!calm && !weak && document.querySelector('[data-scene]')) {
+    const load = () => setTimeout(() => document.body.append(Object.assign(document.createElement('script'), { src: '/scene3d.js' })), 200);
+    if (document.readyState === 'complete') load(); else addEventListener('load', load);
+  }
 
   // ---- app (PWA): poori site ka ek app
   if (!document.querySelector('link[rel=manifest]')) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: '/manifest.webmanifest' }));
@@ -108,10 +125,17 @@
       reg.active?.postMessage({ save: [location.pathname, ...loaded] });
     }).catch(() => {});
   }
-  // App khulne par wahi page, jahan se install kiya tha
+  // Topic ka app: browser manifest ka start_url na maane to saved topic par ek baar bhej do
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch {} return null; };
+  addEventListener('appinstalled', () => {
+    const topic = document.querySelector('link[rel=manifest]')?.getAttribute('href')?.match(/\/manifests\/([a-z]+)\./)?.[1];
+    store('kx-app-topic', topic ?? null);
+    store('kx-app-done', null);
+  });
   if (new URLSearchParams(location.search).get('from') === 'app') {
-    let start; try { start = localStorage.getItem('kx-start'); } catch {}
-    if (start && start !== '/' && start.startsWith('/') && !start.startsWith('//')) location.replace(start);
+    const topic = store('kx-app-topic'), done = store('kx-app-done');
+    store('kx-app-done', '1');
+    if (!done && topic && /^[a-z]+$/.test(topic) && location.pathname === '/') location.replace('/' + topic);
   }
   let ask = null;
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; });
@@ -126,7 +150,6 @@
   };
   document.addEventListener('click', async (e) => {
     if (!e.target.closest?.('[data-install]')) return;
-    try { localStorage.setItem('kx-start', location.pathname); } catch {}
     if (ask) { ask.prompt(); await ask.userChoice.catch(() => {}); ask = null; } else installHelp();
   });
 })();

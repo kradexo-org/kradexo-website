@@ -1,26 +1,41 @@
 import type { CSSProperties } from 'react';
 import { HOME_META } from '@/lib/meta';
-import { CATEGORIES, GAMES, ITEMS, LIVE_TOPICS, TOPICS, groupsOf } from '@/lib/site';
+import { CATEGORIES, GAMES, GAMES_TOPIC, GAME_SHELVES, LIVE_TOPICS, TOPICS, groupsOf } from '@/lib/site';
+import { ENTRIES, topicOf, type Entry } from '@/lib/entries';
 import { groupColours, resolveTheme } from '@/lib/themes';
-import { GUIDES } from '@/lib/guides';
 import { Icon } from '@/components/Icons';
-import { ToolCard } from '@/components/ToolCard';
+import { EntryCard } from '@/components/EntryCard';
 
 export const metadata = HOME_META;
 
 const n = (i: number) => ({ '--i': i }) as CSSProperties;
 const tint = (section: string, topic?: string, group?: string) => groupColours(section, topic, group) as CSSProperties;
-const glyphs = (topic: string) => resolveTheme('tools', topic).glyphs.split(' ').slice(0, 2);
-const POPULAR = ['concrete', 'paint', 'board-and-batten', 'json-formatter', 'sip-calculator', 'jaap-counter', 'password-generator', 'spin-wheel'];
+const POPULAR = ['concrete', 'paint', 'board-and-batten', 'json-formatter', 'jaap-counter', 'bagh-chal', 'sooji-halwa-recipe', 'sip-calculator'];
+// Naya item jodo to yahan upar likho.
+const NEWEST = ['om-jai-jagdish-hare-aarti', 'nonogram', 'password-generator', 'spin-wheel'];
 const FLOATING = ['slab', 'braces', 'diya', 'rupee', 'leaf', 'game'];
-const item = (slug: string) => ITEMS.find(i => i.slug === slug)!;
+const bySlug = (slug: string) => ENTRIES.find(e => e.slug === slug)!;
+
+function Tile({ href, name, icon, note, colours, glyphs = [] }: { href: string; name: string; icon: string; note: string; colours: CSSProperties; glyphs?: string[] }) {
+  return (
+    <li><a className="tile" href={href} style={colours}>
+      {glyphs.map((g, i) => <i key={i} className="glyph" aria-hidden="true">{g}</i>)}
+      <span className="dot"><Icon name={icon} /></span><b>{name}</b><small>{note}</small>
+    </a></li>
+  );
+}
+const entryTile = (e: Entry) => <Tile key={e.href} href={e.href} name={e.name} icon={e.icon} note={topicOf(e.topic).name} colours={e.type === 'game' ? tint('games', undefined, e.group) : tint('tools', e.topic, e.group)} />;
+const Head = ({ title, href, label }: { title: string; href: string; label: string }) => <div className="group-head"><h2>{title}</h2><a href={href}>{label} →</a></div>;
 
 export default function Home() {
+  const tools = ENTRIES.filter(e => e.type === 'tool');
+  const guides = ENTRIES.filter(e => e.type === 'guide');
   return (
     <>
       <section className="hero">
         <span className="aurora a" aria-hidden="true" /><span className="aurora b" aria-hidden="true" /><span className="aurora c" aria-hidden="true" />
         <span className="gridlines" aria-hidden="true" />
+        <span className="scene3d" data-scene="#45d3f0,#f59e0b" aria-hidden="true" />
         <span className="floaters" aria-hidden="true">{FLOATING.map((f, i) => <span key={f} style={n(i)}><Icon name={f} /></span>)}</span>
         <div className="container">
           <span className="pill"><i aria-hidden="true" />Free tools · no sign-up</span>
@@ -29,63 +44,69 @@ export default function Home() {
           <span className="search-ring">
             <button type="button" className="hero-search" data-search>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-              <span>Search free tools</span><kbd>Ctrl K</kbd>
+              <span>Search tools, games and guides</span><kbd>Ctrl K</kbd>
             </button>
           </span>
-          <nav className="tabs-row" aria-label="Sections">
-            <a className="chip" href="#tools">Tools</a><a className="chip" href="#games">Games</a><a className="chip" href="#apps">Apps</a><a className="chip" href="#guides">Guides</a>
-          </nav>
+          <div className="tabs-row" role="group" aria-label="Search by type">
+            {[['tool', 'Tools'], ['game', 'Games'], ['guide', 'Guides']].map(([k, label]) => <button key={k} type="button" className="chip" data-search={k}>{label}</button>)}
+          </div>
         </div>
       </section>
 
-      <section className="container block anchor" id="tools">
-        <div className="group-head"><h2>Tools by category</h2><a href="/tools">All tools →</a></div>
-        <ul className="tiles topics-grid">
-          {LIVE_TOPICS.map(t => (
-            <li key={t}><a className="tile" href={TOPICS[t].href} style={tint('tools', t)}>
-              {glyphs(t).map((g, i) => <i key={i} className="glyph" aria-hidden="true">{g}</i>)}
-              <span className="dot"><Icon name={TOPICS[t].icon} /></span>
-              <b>{TOPICS[t].name}</b>
-              <small>{groupsOf(t).join(' · ')}</small>
-            </a></li>
-          ))}
-        </ul>
-      </section>
+      <div className="views container">
+        <fieldset className="view-switch">
+          <legend className="vh">Browse</legend>
+          <label><input type="radio" name="view" id="view-topic" defaultChecked />By topic</label>
+          <label><input type="radio" name="view" id="view-type" />By type</label>
+        </fieldset>
+
+        <section className="view view-topic block">
+          <h2>Pick a topic</h2>
+          <ul className="tiles topics-grid">
+            {LIVE_TOPICS.map(t => <Tile key={t} href={TOPICS[t].href} name={TOPICS[t].name} icon={TOPICS[t].icon} note={groupsOf(t).slice(0, 3).join(' · ')} colours={tint('tools', t)} glyphs={resolveTheme('tools', t).glyphs.split(' ').slice(0, 2)} />)}
+            <Tile href={GAMES_TOPIC.href} name={GAMES_TOPIC.name} icon={GAMES_TOPIC.icon} note={GAME_SHELVES.filter(s => GAMES.some(g => g.group === s)).slice(0, 3).join(' · ')} colours={tint('games')} glyphs={['♟', '★']} />
+          </ul>
+        </section>
+
+        <div className="view view-type">
+          <section className="block">
+            <Head title="Tools" href="/tools" label="All tools" />
+            <ul className="chips group-links">{LIVE_TOPICS.map(t => <li key={t}><a className="chip" href={TOPICS[t].href}>{TOPICS[t].name}</a></li>)}</ul>
+            <div className="grid">{tools.filter(e => POPULAR.includes(e.slug)).map(e => <EntryCard key={e.href} entry={e} />)}</div>
+          </section>
+          <section className="block">
+            <Head title="Games" href="/games" label="All games" />
+            <ul className="tiles">{ENTRIES.filter(e => e.type === 'game').map(entryTile)}</ul>
+          </section>
+          <section className="block">
+            <Head title="Guides" href="/guides" label="All guides" />
+            <ul className="tiles">{guides.map(entryTile)}</ul>
+          </section>
+        </div>
+      </div>
 
       <section className="container block">
-        <h2>Popular tools</h2>
-        <div className="grid">{POPULAR.map(s => <ToolCard key={s} item={item(s)} />)}</div>
+        <h2>Popular</h2>
+        <div className="grid">{POPULAR.map(s => <EntryCard key={s} entry={bySlug(s)} />)}</div>
       </section>
 
-      <section className="container block anchor" id="games">
-        <div className="group-head"><h2>Games</h2><a href="/games">All games →</a></div>
-        <ul className="tiles">
-          {GAMES.map(g => (
-            <li key={g.href}><a className="tile" href={g.href} style={tint('games', undefined, g.group)}>
-              <span className="dot"><Icon name={g.icon} /></span><b>{g.name}</b><small>{g.group}</small>
-            </a></li>
-          ))}
-        </ul>
+      <section className="container block" id="newest">
+        <h2>Newly added</h2>
+        <ul className="tiles">{NEWEST.map(s => entryTile(bySlug(s)))}</ul>
       </section>
 
-      <section className="container block anchor" id="apps">
+      <section className="container block" id="home-guides">
+        <Head title="Latest guides" href="/guides" label="All guides" />
+        <ul className="tiles">{guides.map(entryTile)}</ul>
+      </section>
+
+      <section className="container block" id="apps">
         <h2>Apps &amp; extensions</h2>
         <div className="cats">
           {CATEGORIES.filter(c => !c.href).map(c => (
             <div key={c.name} className="card cat soon"><span className="icon"><Icon name={c.icon} /></span><h3>{c.name}</h3><p>{c.blurb}</p><span className="count">Coming soon</span></div>
           ))}
         </div>
-      </section>
-
-      <section className="container block anchor" id="guides">
-        <div className="group-head"><h2>Guides</h2><a href="/guides">All guides →</a></div>
-        <ul className="tiles">
-          {GUIDES.map(g => (
-            <li key={g.slug}><a className="tile" href={`/guides/${g.topic}/${g.slug}`} style={tint('tools', g.topic)}>
-              <span className="dot"><Icon name={TOPICS[g.topic].icon} /></span><b>{g.title}</b><small>{TOPICS[g.topic].name}</small>
-            </a></li>
-          ))}
-        </ul>
       </section>
     </>
   );

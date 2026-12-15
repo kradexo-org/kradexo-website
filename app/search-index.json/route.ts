@@ -1,16 +1,11 @@
-import { GAMES, ITEMS, TOPICS } from '@/lib/site';
-import { GUIDES, guidePath } from '@/lib/guides';
+import { ENTRIES, TYPE_NAMES, topicOf } from '@/lib/entries';
 
 export const dynamic = 'force-static';
 
 export function GET() {
-  return Response.json([
-    ...ITEMS.map(i => ({
-      name: i.name, href: i.href, topic: TOPICS[i.topic].name, description: i.description,
-      site: i.href.startsWith('http') ? new URL(i.href).host : '',
-      text: `${i.name} ${i.description} ${i.group} ${TOPICS[i.topic].name} ${i.words ?? ''}`.toLowerCase(),
-    })),
-    ...GAMES.map(g => ({ name: g.name, href: g.href, topic: 'Games', description: g.description, site: '', text: `${g.name} ${g.description} ${g.group} game ${g.words}`.toLowerCase() })),
-    ...GUIDES.map(g => ({ name: g.title, href: guidePath(g), topic: 'Guide', description: g.description, site: '', text: `${g.title} ${g.description} guide blog`.toLowerCase() })),
-  ]);
+  return Response.json(ENTRIES.map(e => ({
+    name: e.name, href: e.href, type: e.type, topic: topicOf(e.topic).name, description: e.description,
+    site: e.href.startsWith('http') ? new URL(e.href).host : '',
+    text: `${e.name} ${e.description} ${e.group} ${topicOf(e.topic).name} ${TYPE_NAMES[e.type]} ${e.words}`.toLowerCase(),
+  })));
 }
