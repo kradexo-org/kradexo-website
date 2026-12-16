@@ -22,7 +22,7 @@ export default function Page() {
         <p className="lead">Short, practical reading that goes with our tools.</p>
         <nav className="chips kind-tabs" aria-label="Topic">{topics.map(t => <a key={t} className="chip" href={`#${t}`}>{topicOf(t).name}</a>)}</nav>
       </div></section>
-      <div className="container">
+      <div className="container blog-list">
         {topics.map(t => (
           <section key={t} id={t} className="group">
             <div className="group-head" style={groupColours('tools', t) as CSSProperties}><h2>{topicOf(t).name}</h2><a href={topicOf(t).href}>See topic →</a></div>

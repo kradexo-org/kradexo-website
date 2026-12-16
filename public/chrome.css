@@ -270,3 +270,22 @@ main #game .stats{margin-top:6px}main #game #status{margin:2px 0 6px}
 main #board{max-width:min(600px,calc(100vh - 225px))}
 .guide .crumbs{display:none}
 @media(max-width:640px){main #game .controls{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}main #game .controls button,main #game .controls select{flex:none;white-space:nowrap}}
+/* category aur list pages: title, back aur chips ek hi line mein */
+.top .container{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px}
+.top .back{float:none;margin:0}
+.top h1{margin:0}
+.top .container>.lead{margin:0;flex:1 1 0;min-width:0}
+.top .banner{flex:1 1 420px;margin:0}
+.top .kind-tabs{margin:0 0 0 auto}
+.top .container>.banner~.kind-tabs{margin:0}
+.kind:first-child>.kind-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+section.group:has(>.group-title){background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin-top:14px}
+.group>.group-title{font-size:1rem;gap:8px;margin:0 0 8px}
+.group>.group-title .group-icon{width:26px;height:26px;border-radius:8px}.group>.group-title .group-icon svg{width:15px;height:15px}
+.group>.group-title::after{height:1px}
+.directory{padding-top:10px}.directory .group{margin-top:14px}.directory .group-head h2{font-size:1.1rem;margin:0 0 8px}
+.directory .group-label{display:none}.directory .group-label+.grid,.directory .group>div+div>.grid{margin-top:10px}
+.directory .group>div:first-of-type+div>.grid{margin-top:10px}
+.container.blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start;padding-top:12px;padding-bottom:24px}
+.blog-list>.group{margin:0}.blog-list .group-head h2{font-size:1rem;margin:0 0 6px}.blog-list .grid{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
+@media(max-width:640px){.top .container>.lead{display:none}.top .kind-tabs{margin-left:0;width:100%}.top .banner{flex-basis:0}}
