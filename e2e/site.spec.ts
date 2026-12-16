@@ -208,7 +208,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       for (let i = 0; i < wanted.length; i++) if (wanted[i] === '#') await cells.nth(i).click();
       await expect(page.locator('.nono-status')).toContainText('Solved! It is a picture of: Heart.');
       await page.locator('.nono-status button').click();
-      await page.locator('.nono .chips button', { hasText: '10×10' }).first().click();
+      await page.locator('.nono select').selectOption('4');
       await expect(cells).toHaveCount(100);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(errors).toEqual([]);

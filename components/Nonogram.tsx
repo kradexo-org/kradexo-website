@@ -43,18 +43,14 @@ export function Nonogram() {
 
   return (
     <div className="nono">
-      <div className="chips" role="group" aria-label="Puzzle">
-        {PUZZLES.map((p, i) => (
-          <button key={p.name} type="button" className="chip" aria-pressed={i === index} onClick={() => open(i)}>
-            {`Puzzle ${i + 1} · ${p.rows.length}×${p.rows.length}`}
-          </button>
-        ))}
-      </div>
-      <div className="nono-tools">
-        <button type="button" className="chip" aria-pressed={!crossing} onClick={() => setCrossing(false)}>■ Fill</button>
-        <button type="button" className="chip" aria-pressed={crossing} onClick={() => setCrossing(true)}>✕ Cross out</button>
-        <button type="button" className="chip" onClick={() => setCells(blank(size))}>Start again</button>
-        <button type="button" className="chip" onClick={share}>{shared ? 'Link copied' : 'Share'}</button>
+      <div className="nono-tools" role="toolbar" aria-label="Nonogram">
+        <select aria-label="Puzzle" value={index} onChange={e => open(Number(e.target.value))}>
+          {PUZZLES.map((p, i) => <option key={p.name} value={i}>{`Puzzle ${i + 1} · ${p.rows.length}×${p.rows.length}`}</option>)}
+        </select>
+        <button type="button" className="chip" aria-pressed={!crossing} onClick={() => setCrossing(false)}>■<span> Fill</span></button>
+        <button type="button" className="chip" aria-pressed={crossing} onClick={() => setCrossing(true)}>✕<span> Cross out</span></button>
+        <button type="button" className="chip nono-end" aria-label="Start again" onClick={() => setCells(blank(size))}>↺<span> Start again</span></button>
+        <button type="button" className="chip" aria-label="Share" onClick={share}>{shared ? '✓' : '↗'}<span>{shared ? ' Link copied' : ' Share'}</span></button>
       </div>
       <div className="nono-board" style={{ '--n': size } as CSSProperties}>
         <span />

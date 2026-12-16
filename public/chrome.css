@@ -226,7 +226,47 @@ main .tool.tool-panel>.tool-box:has(>.fields):has(>.result)>.chip{justify-self:s
 @media(max-width:760px){.result-peek:not([hidden]){display:block;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;font:inherit;font-weight:800;font-size:1rem;padding:12px 16px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow);cursor:pointer}}
 /* nonogram: puzzle aur button upar patti, board usi panel mein */
 .game-page .nono{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px 8px 16px;margin-bottom:16px}
-.game-page .nono>.chips{margin:0;justify-content:flex-start}
-.game-page .nono>.nono-tools{justify-content:flex-start;border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 14px}
+.game-page .nono>.nono-tools{flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 6px}
+.nono-tools select{font:inherit;font-size:.9rem;font-weight:600;height:36px;min-width:0;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nono-tools .chip{white-space:nowrap}.nono-tools .nono-end{margin-left:auto}
+.game-page .nono .nono-board{--cell:min(56px,calc((100vw - 110px) / var(--n)),calc((100vh - 250px) / (var(--n) + 2)));font-size:1rem;margin-top:10px}
+.game-page .nono .nono-status{margin:8px 0 0;min-height:30px}
+.game-page .game{padding-top:0}
+@media(max-width:640px){.nono-tools .chip span{display:none}.game-page .nono .nono-board{--cell:min(44px,calc((100vw - 100px) / var(--n)))}}
 @media print{.result-peek{display:none}}
 #game .controls{border-bottom:1px solid var(--line);padding-bottom:10px}
+/* Bagh Chal: poora khel ek screen mein */
+main #game{padding:8px 12px 12px}
+main #board{max-width:min(600px,calc(100vh - 200px));min-width:min(100%,300px)}
+main #game .stats{margin-top:6px}main #game #status{margin:2px 0 6px}
+@media(max-width:640px){main #game{padding:6px}main #game .controls{gap:4px}main #game .controls button,main #game .controls select{font-size:.8rem;min-height:36px;padding:4px 7px}}
+/* phone par tool ki patti ek hi line, baaki side mein khisake */
+@media(max-width:760px){main .tool .tool-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}main .tool .tool-bar button{flex:none;white-space:nowrap;padding:0 10px}main .tool .tool-bar .tb-end{flex:none;flex-wrap:nowrap}}
+/* category aur list pages: patla header, content turant */
+.top{padding:10px 0 8px}
+.top .back{float:left;margin:6px 12px 0 0}
+.top .crumbs{display:none}
+.top h1{font-size:1.5rem;margin:6px 0 0;text-align:left}
+.top .lead{margin:0;text-align:left;font-size:.9rem}
+.top .banner{display:flex;flex-direction:row;align-items:center;min-height:0;margin:0 0 0 0;padding:10px 18px;border-radius:14px;text-align:left}
+.top .banner .banner-text{display:flex;flex:1;flex-wrap:wrap;align-items:center;column-gap:16px;padding:0}
+.top .banner h1{margin:0;font-size:1.3rem}
+.top .banner .lead{flex:1 1 260px;margin:0}
+.top .banner .badges{margin:0 0 0 auto}
+.top .kind-tabs{clear:both;justify-content:flex-start;margin:8px 0 0}
+.kind-title{margin:14px 0 8px;font-size:1.15rem}
+.top+.container .kind:first-child{margin-top:0}
+.directory .topic-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.directory .topic-chips .chip{flex:none}
+@media(max-width:640px){.top .banner{padding:8px 12px}.top .banner .lead{display:none}.top .banner h1{font-size:1.1rem}}
+/* padhne wala text safed (theme ke card) background par */
+.guide article,.shell>article.faq,.game-page .prose.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;box-shadow:var(--shadow)}
+.guide article h2:first-of-type,.shell>article.faq h2:first-child,.game-page .prose.faq h2:first-child{margin-top:8px}
+.guide{padding-top:10px}.guide .crumbs{margin-bottom:6px}
+.guide article .banner{margin:-16px -22px 14px;min-height:0;padding:14px 22px;border-radius:13px 13px 0 0;box-shadow:none}
+.guide article .banner h1{font-size:1.5rem}
+.guide article .banner .art-wrap{display:none}
+@media(max-width:640px){.guide article,.shell>article.faq,.game-page .prose.faq{padding:12px 14px}.guide article .banner{margin:-12px -14px 10px;padding:12px 14px}.guide article .banner h1{font-size:1.25rem}}
+.top .banner>.art-wrap,.top .banner>.scene3d,.guide article .banner>.art-wrap{display:none}
+main #board{max-width:min(600px,calc(100vh - 225px))}
+.guide .crumbs{display:none}
+@media(max-width:640px){main #game .controls{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}main #game .controls button,main #game .controls select{flex:none;white-space:nowrap}}
