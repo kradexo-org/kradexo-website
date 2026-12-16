@@ -1,0 +1,2 @@
+import{h as e,v as t}from"./index-CWKYv-EI.js";function n(r,i=``,a={}){for(let[o,s]of Object.entries(r)){let r=i?`${i}.${o}`:o;e(s)?n(s,r,a):a[r]=Array.isArray(s)?t(s):s}return a}function r(e){let t=e==null?``:String(e);return/[",\n\r]/.test(t)?`"${t.replace(/"/g,`""`)}"`:t}function i(t){return Array.isArray(t)?t:e(t)?Object.values(t).find(Array.isArray)??[t]:[t]}function a(t){let a=i(t).map(t=>e(t)?n(t):{value:t}),o=[...new Set(a.flatMap(e=>Object.keys(e)))];return[o.map(r).join(`,`),...a.map(e=>o.map(t=>r(e[t])).join(`,`))].join(`
+`)}export{a as n,n as t};

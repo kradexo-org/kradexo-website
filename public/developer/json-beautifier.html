@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/jf/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    
+    <!-- Set the saved theme before anything paints, so a dark page never flashes light while the app loads. -->
+    <script>
+      try {
+        var t = localStorage.getItem('kx-theme')
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#05080f}html[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;background:#eceae4}</style>
+    <meta name="theme-color" content="#0b111d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without holding up the first paint; the page shows system fonts until they arrive. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <script type="module" crossorigin src="/jf/assets/index-CWKYv-EI.js"></script>
+    <link rel="stylesheet" crossorigin href="/jf/assets/index-DZqKrBsd.css">
+      <title>JSON Beautifier — Pretty Print JSON Online | Kradexo</title>
+    <meta name="description" content="Beautify messy or minified JSON with 2 spaces, 4 spaces or Tab, and sort keys. Runs in your browser; your JSON is never uploaded." />
+    <meta property="og:title" content="JSON Beautifier — Pretty Print JSON Online | Kradexo" />
+    <meta property="og:description" content="Beautify messy or minified JSON with 2 spaces, 4 spaces or Tab, and sort keys. Runs in your browser; your JSON is never uploaded." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kradexo JSON Formatter" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Beautifier — Pretty Print JSON Online | Kradexo" />
+    <meta name="twitter:description" content="Beautify messy or minified JSON with 2 spaces, 4 spaces or Tab, and sort keys. Runs in your browser; your JSON is never uploaded." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://kradexo.com/developer/json-beautifier" />
+    <meta property="og:url" content="https://kradexo.com/developer/json-beautifier" />
+    <meta property="og:image" content="https://kradexo.com/jf/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kradexo JSON Formatter" />
+    <meta name="twitter:image" content="https://kradexo.com/jf/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JSON Beautifier","url":"https://kradexo.com/developer/json-beautifier","description":"Beautify messy or minified JSON with 2 spaces, 4 spaces or Tab, and sort keys. Runs in your browser; your JSON is never uploaded.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kradexo","url":"https://kradexo.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kradexo","item":"https://kradexo.com/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://kradexo.com/developer"},{"@type":"ListItem","position":3,"name":"JSON Formatter","item":"https://kradexo.com/developer/json-formatter"},{"@type":"ListItem","position":4,"name":"JSON Beautifier","item":"https://kradexo.com/developer/json-beautifier"}]}]}</script>
+  </head>
+  <body>
+    <div id="root"><div style="min-height:100vh"><h1>Beautify JSON with one click</h1><p>Paste minified or badly indented JSON and press Beautify. You choose the indent and can sort keys alphabetically. If the JSON has errors, the status bar names the line and Repair can fix common mistakes.</p></div><section id="tips"><h2>Tips &amp; tricks</h2><ul><li>Press Repair to fix trailing commas, single quotes and unquoted keys in one go.</li><li>In the Tree tab, search for a key or value, then copy its JSONPath to use in your code.</li><li>Add ?url= and a link to the address to load JSON from that link.</li><li>Ctrl or ⌘ + O opens a file, and Ctrl or ⌘ + Z undoes the last action.</li></ul></section><h2>How to use JSON Beautifier</h2><ol><li>Paste your JSON into the Raw tab, or press Import to open a .json file.</li><li>Choose the indent you want: 2 spaces, 4 spaces or Tab.</li><li>Press Beautify. Turn on Sort keys if you want every object in alphabetical order.</li><li>Press Copy, or Export to save the result as a file.</li></ol><h2>JSON Formatter: questions and answers</h2><h3>Is my JSON safe here?</h3><p>Yes. Formatting, validation, tree, diff and conversion all run inside your browser. Nothing is uploaded, and there is no &quot;save online&quot; link that others could find. The last document is kept only in this browser's local storage so it is still there after a reload; press Clear to remove it.</p><h3>How do I format or beautify JSON?</h3><p>Paste JSON into the Raw tab, drop a .json file on it, or press Import. Pick 2 spaces, 4 spaces or Tab, then press Beautify. Minify removes all whitespace, and Sort keys orders every object alphabetically.</p><h3>My JSON has an error. Can it be fixed?</h3><p>The status bar shows the line and column of the first error. Repair fixes common problems such as single quotes, unquoted keys, trailing commas, comments and Python-style True or None.</p><h3>How do I find a value in a large JSON file?</h3><p>Open the Tree tab and type in the search box. Only matching keys and values and their parents stay visible. Hover any row and press &quot;path&quot; to copy its JSONPath, such as $.trips[0].id.</p><h3>Can I compare two JSON documents?</h3><p>Yes. The Compare tab compares two documents by structure, so key order does not matter, and lists every added, removed and changed value with its path.</p><h3>Which formats can I convert JSON to?</h3><p>YAML, CSV, XML, TypeScript interfaces and JSON Schema. CSV uses the first array of objects and flattens nested keys. TypeScript and JSON Schema mark keys that are missing from some array items as optional.</p><h3>What else can it do?</h3><p>Table shows an array as sortable rows. Graph draws objects as connected boxes and saves a PNG. Query runs JSONPath such as $.trips[?(@.fare > 200)]. Schema checks your JSON against a JSON Schema. JWT decodes a token and shows when it expires. Import can also load JSON from a URL, and big numbers like 12345678901234567890 keep every digit.</p><h2>All JSON tools</h2><ul><li><a href="/developer/json-formatter">JSON Formatter</a></li><li><a href="/developer/json-validator">JSON Validator</a></li><li><a href="/developer/json-viewer">JSON Viewer</a></li><li><a href="/developer/json-to-table">JSON to Table</a></li><li><a href="/developer/json-visualizer">JSON Visualizer</a></li><li><a href="/developer/jsonpath-tester">JSONPath Tester</a></li><li><a href="/developer/json-diff">JSON Diff</a></li><li><a href="/developer/json-to-csv">JSON to CSV</a></li><li><a href="/developer/json-to-yaml">JSON to YAML</a></li><li><a href="/developer/json-to-xml">JSON to XML</a></li><li><a href="/developer/json-to-typescript">JSON to TypeScript</a></li><li><a href="/developer/json-schema-generator">JSON Schema Generator</a></li><li><a href="/developer/json-schema-validator">JSON Schema Validator</a></li><li><a href="/developer/jwt-decoder">JWT Decoder</a></li><li><a href="/developer/dummy-json-generator">Dummy JSON Generator</a></li><li><a href="/developer/json-beautifier">JSON Beautifier</a></li><li><a href="/developer/json-minifier">JSON Minifier</a></li><li><a href="/developer/json-pretty-print">JSON Pretty Print</a></li><li><a href="/developer/json-escape">JSON Escape</a></li><li><a href="/developer/json-unescape">JSON Unescape</a></li><li><a href="/developer/json-to-excel">JSON to Excel</a></li><li><a href="/developer/json-compare">JSON Compare</a></li><li><a href="/developer/python-dict-to-json">Python Dict to JSON</a></li><li><a href="/developer/json-repair">JSON Repair</a></li><li><a href="/developer/json-formatter-big-numbers">Big Number JSON Formatter</a></li></ul></div>
+  </body>
+</html>

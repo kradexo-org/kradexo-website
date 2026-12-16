@@ -96,7 +96,7 @@ export const ITEMS: Item[] = [
   home('board-and-batten', 'Indoor', 'Board and Batten', 'Even spacing, layout marks and boards to buy', 'batten', 'wall panel'),
   {
     slug: 'json-formatter', type: 'tool', topic: 'developer', group: 'Format', name: 'JSON Formatter',
-    description: 'Format, validate, compare and convert JSON', href: 'https://jsonformatter.kradexo.com/', icon: 'braces',
+    description: 'Format, validate, compare and convert JSON', href: '/developer/json-formatter', icon: 'braces',
     words: 'validator viewer csv yaml jwt',
   },
   // Chhote tools: lib/tools/meta.ts

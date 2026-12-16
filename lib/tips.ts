@@ -1,6 +1,11 @@
 // "Tips & tricks": har tool aur game ke 3-5 kaam ke, apne likhe tips. Slug se match hota hai.
 // Naya tool jodo to yahan bhi uska ek entry daalo (e2e test na hone par fail karega).
 export const TIPS: Record<string, string[]> = {
+  'json-formatter': [
+    'Press Repair to fix trailing commas, single quotes and unquoted keys in one go.',
+    'In the Tree tab, search for a key or value, then copy its JSONPath to use in your code.',
+    'Add ?url= and a link to the address to load JSON from that link.',
+  ],
   // Home calculators (US units)
   concrete: [
     'Add 5 to 10 percent for waste, uneven ground and spills, then round up to whole bags. A short pour is much worse than one spare bag.',

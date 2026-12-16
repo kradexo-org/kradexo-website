@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ITEMS } from '../lib/site';
 
-// Har tool aur game page par "Tips & tricks" hona chahiye (json-formatter doosre domain par hai).
+// Har tool aur game page par "Tips & tricks" hona chahiye.
 const pages = [...ITEMS.filter(i => i.href.startsWith('/')).map(i => i.href), '/games/nonogram', '/games/bagh-chal'];
 
 test('every tool and game page has a Tips section', async ({ page }) => {

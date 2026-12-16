@@ -6,7 +6,7 @@ import { ARTICLES } from '../lib/tools/content';
 const TOPIC_NAMES = LIVE_TOPICS.map(t => TOPICS[t].name);
 const SOURCES = Object.values(ARTICLES).flatMap(a => (a.sources ?? []).map(s => s[1])); // tool pages ke sarkari/official source
 
-const FORMATTER = 'https://jsonformatter.kradexo.com/';
+const FORMATTER = '/developer/json-formatter';
 const TOOL = '/home/concrete-calculator';
 
 async function sitemapPaths(page: Page) {
@@ -100,7 +100,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
         expect(outside.filter(h => !/^https:\/\/[a-z0-9-]+\.kradexo\.com\//.test(h!) && h !== 'https://adssettings.google.com' && !SOURCES.includes(h!)), path).toEqual([]);
       }
       await page.goto('/developer');
-      await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('on jsonformatter.kradexo.com');
+      await expect(page.locator(`a.card[href="${FORMATTER}"]`)).toContainText('JSON Formatter');
     });
 
     test('header search finds a calculator and opens it', async ({ page }) => {

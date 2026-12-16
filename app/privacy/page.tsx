@@ -8,7 +8,7 @@ export default function Page() {
 <Breadcrumbs trail={[{ name: 'Privacy Policy', href: '/privacy' }]} />
     <h1>Privacy Policy</h1>
     <p className="muted">Last updated: 13 December 2026</p>
-    <p>This policy covers kradexo.com and the tools hosted on its subdomains, such as jsonformatter.kradexo.com (&quot;the Sites&quot;). We keep it short and plain.</p>
+    <p>This policy covers kradexo.com and the tools hosted on its subdomains, such as calc.kradexo.com (&quot;the Sites&quot;). We keep it short and plain.</p>
     <h2>Your content stays on your device</h2>
     <p>Our tools, including the JSON Formatter, process what you paste or open inside your browser. We do not upload that content to our servers and we cannot read it. Some tools may keep your last input and settings in your browser&apos;s local storage on your device so they are there next time; you can clear this by clearing site data in your browser.</p>
     <h2>Information we collect</h2>
