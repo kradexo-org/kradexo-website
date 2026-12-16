@@ -176,15 +176,13 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.goto('/tools');
       await expect(page.locator('.directory .group h2')).toHaveText(TOPIC_NAMES);
       await expect(page.locator('a.card')).toHaveCount(ITEMS.length);
-      await expect(page.locator('.topic-chips .chip')).toHaveText(['All', ...TOPIC_NAMES]);
-      await expect(page.locator('.group-chips')).toHaveCount(0);
-      await page.locator('.topic-chips .chip', { hasText: 'Home projects' }).click();
-      await expect(page.locator('.group-chips .chip')).toHaveText(['All home projects', 'Outdoor', 'Indoor']);
-      await page.locator('.group-chips .chip', { hasText: 'Outdoor' }).click();
+      await expect(page.locator('.directory-top select option')).toHaveText(['All topics', ...TOPIC_NAMES]);
+      await page.locator('.directory-top select').selectOption({ label: 'Home projects' });
+      await expect(page.locator('.directory-top select').nth(1).locator('option')).toHaveText(['All home projects', 'Outdoor', 'Indoor']);
+      await page.locator('.directory-top select').nth(1).selectOption('Outdoor');
       await expect(page.locator('a.card')).toHaveCount(6);
-      await page.locator('.topic-chips .chip', { hasText: 'All' }).first().click();
-      await page.locator('.directory-top input').fill('paint');
-      await expect(page.locator('a.card h3')).toHaveText(['Paint Calculator']);
+      await page.locator('.directory-top select').first().selectOption('');
+      await expect(page.locator('a.card')).toHaveCount(ITEMS.length);
     });
 
     test('a tool is reached topic first, then group', async ({ page }) => {

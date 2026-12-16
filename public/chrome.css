@@ -299,3 +299,8 @@ section.group:has(>.group-title){background:none;border:0;border-radius:0;box-sh
 .directory-top .search{flex:0 1 240px;min-width:160px;margin:0}.directory-top .search input{height:38px;font-size:.9rem}
 .directory-top .topic-chips{flex:1 1 0;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 0;scrollbar-width:thin}.directory-top .topic-chips .chip{flex:none}
 @media(max-width:640px){.top .banner h1{font-size:1.15rem}.directory-top .search{flex:1 1 0}.directory-top .topic-chips{flex-basis:100%}}
+/* list pages: ek hi header (site header); neeche sirf title aur filter, alag patti nahi */
+.top{background:none;border-bottom:0;padding:14px 0 4px}
+.top .kind-tabs{flex-wrap:wrap;overflow:visible}
+.directory-top .pick select{font:inherit;font-size:.9rem;font-weight:600;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
