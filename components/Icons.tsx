@@ -3,6 +3,7 @@ const PATHS: Record<string, string> = {
   puzzle: 'M9 4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v6h-5a2 2 0 1 0-4 0H4v-5a2 2 0 1 0 0-4V4z',
   phone: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
   board: 'M4 4h16v16H4zM4 12h16M12 4v16M4 4l16 16M20 4L4 20',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   text: 'M4 6h16M4 12h10M4 18h13',
   image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01',
   rupee: 'M7 5h11M7 9h11M7 5c8 0 8 8 0 8l8 7',

@@ -60,14 +60,16 @@ export default function Home() {
       </section>
 
       <div className="views container">
-        <fieldset className="view-switch">
-          <legend className="vh">Browse</legend>
-          <label><input type="radio" name="view" id="view-topic" defaultChecked />By topic</label>
-          <label><input type="radio" name="view" id="view-type" />By type</label>
-        </fieldset>
+        <div className="views-head">
+          <h2>Explore</h2>
+          <fieldset className="view-switch">
+            <legend className="vh">Browse</legend>
+            <label><input type="radio" name="view" id="view-topic" defaultChecked /><Icon name="grid" />By topic</label>
+            <label><input type="radio" name="view" id="view-type" /><Icon name="text" />By type</label>
+          </fieldset>
+        </div>
 
         <section className="view view-topic block">
-          <h2>Pick a topic</h2>
           <ul className="tiles topics-grid">
             <Tile href={GAMES_TOPIC.href} name={GAMES_TOPIC.name} icon={GAMES_TOPIC.icon} note={GAME_SHELVES.filter(s => GAMES.some(g => g.group === s)).slice(0, 3).join(' · ')} colours={tint('games')} glyphs={['♟', '★']} />
             {LIVE_TOPICS.map(t => <Tile key={t} href={TOPICS[t].href} name={TOPICS[t].name} icon={TOPICS[t].icon} note={groupsOf(t).slice(0, 3).join(' · ')} colours={tint('tools', t)} glyphs={resolveTheme('tools', t).glyphs.split(' ').slice(0, 2)} />)}
@@ -75,22 +77,15 @@ export default function Home() {
         </section>
 
         <div className="view view-type">
-          <fieldset className="type-tabs">
-            <legend className="vh">Type</legend>
-            <label><input type="radio" name="vt" id="vt-tools" defaultChecked />Tools</label>
-            <label><input type="radio" name="vt" id="vt-games" />Games</label>
-            <label><input type="radio" name="vt" id="vt-guides" />Blogs</label>
-          </fieldset>
-          <section className="block vt vt-tools">
+          <section className="type-col">
             <Head title="Tools" href="/tools" label="All tools" />
-            <ul className="chips group-links">{LIVE_TOPICS.map(t => <li key={t}><a className="chip" href={TOPICS[t].href}>{TOPICS[t].name}</a></li>)}</ul>
-            <div className="grid">{tools.filter(e => POPULAR.includes(e.slug)).map(e => <EntryCard key={e.href} entry={e} />)}</div>
+            <ul className="tiles">{tools.filter(e => POPULAR.includes(e.slug)).map(entryTile)}</ul>
           </section>
-          <section className="block vt vt-games">
+          <section className="type-col">
             <Head title="Games" href="/games" label="All games" />
-            <ul className="tiles">{ENTRIES.filter(e => e.type === 'game').map(entryTile)}</ul>
+            <ul className="tiles">{games.map(entryTile)}</ul>
           </section>
-          <section className="block vt vt-guides">
+          <section className="type-col">
             <Head title="Blogs" href="/blogs" label="All blogs" />
             <ul className="tiles">{guides.map(entryTile)}</ul>
           </section>
