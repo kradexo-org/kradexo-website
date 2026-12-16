@@ -153,29 +153,3 @@
     if (ask) { ask.prompt(); await ask.userChoice.catch(() => {}); ask = null; } else installHelp();
   });
 })();
-
-// Calculator aur Bagh Chal ke static pages: unka heading usi tool header mein le jaate hain jo baaki tools par hai.
-(() => {
-  const build = () => {
-    const main = document.querySelector('main'), h1 = main?.querySelector('h1'), lead = main?.querySelector('.lead');
-    if (!h1 || !document.querySelector('[data-calc], svg#board') || document.querySelector('.tool-header')) return;
-    const game = !!document.querySelector('svg#board');
-    const head = document.createElement('header');
-    head.className = 'tool-header';
-    head.innerHTML = `<a class="th-btn back" href="${game ? '/games' : '/tools'}" aria-label="${game ? 'All games' : 'All tools'}">←<span>${game ? 'All games' : 'All tools'}</span></a>
-      <span class="th-icon"></span><div class="th-name"><small>by <a href="/">Kradexo</a></small></div><p class="th-tagline"></p>
-      <a class="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a><span class="th-badge" title="What you type stays in your browser">Private · Local</span>`;
-    const icon = main.querySelector('.hd-icon svg');
-    if (icon) head.querySelector('.th-icon').append(icon); else head.querySelector('.th-icon').textContent = '♟';
-    head.querySelector('.th-name').prepend(h1);
-    head.querySelector('.th-tagline').textContent = lead?.textContent ?? '';
-    const theme = document.querySelector('.site-header details.theme');
-    if (theme) { theme.querySelector('summary').textContent = '◐'; head.append(theme); }
-    main.querySelector('a.back')?.remove();
-    (main.querySelector('.banner') ?? lead)?.remove();
-    main.querySelector('.hd')?.remove();
-    lead?.remove();
-    main.prepend(head);
-  };
-  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', build) : build();
-})();

@@ -5,6 +5,7 @@ import { Breadcrumbs } from './Layout';
 import { ToolHeader } from './ToolHeader';
 import { Icon } from './Icons';
 import { ToolBody } from './ToolBody';
+import { PanelInit } from './PanelInit';
 import { Themed } from './Themed';
 import { TopicGuides } from './TopicGuides';
 
@@ -31,7 +32,11 @@ export function ToolPage({ item }: { item: Item }) {
       <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} />
       <Breadcrumbs trail={[{ name: topic.name, href: topic.href }, { name: item.group }, { name: item.name, href: item.href }]} />
       <div className="shell">
-        <div className="tool"><ToolBody slug={item.slug} /></div>
+        <div className="tool tool-panel">
+          <div className="tool-bar" role="toolbar" aria-label={item.name} />
+          <ToolBody slug={item.slug} />
+          <PanelInit />
+        </div>
         <nav className="more" aria-label={`More ${topic.name}`}>
           <h2>{`More ${topic.name.toLowerCase().replace(/ tools$/, '')} tools`}</h2>
           <List title={topic.name} items={same} current={item.slug} />

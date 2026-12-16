@@ -33,7 +33,10 @@ function apply(file, th, topic, slug) {
     .replace(/<!--kx-art-->[\s\S]*?<!--\/kx-art-->/g, '')
     .replace(/<!--kx-manifest-->[\s\S]*?<!--\/kx-manifest-->/g, '')
     .replace('</head>', () => `<!--kx-manifest--><link rel="manifest" href="/manifests/${topic}.webmanifest"><!--/kx-manifest-->${head}</head>`)
-    .replace(/<body[^>]*>/, m => m + body);
+    .replace(/<body[^>]*>/, m => m + body)
+    .replace(/<!--kx-tool--><script>[\s\S]*?<\/script><!--\/kx-tool-->|<script src="\/static-tool\.js"><\/script>/g, '')
+    // inline, taaki header pehle paint se pehle ban jaye (alag file laane mein page khisakta tha)
+    .replace('</main>', () => `</main><!--kx-tool--><script>${read('scripts/static-tool.js')}</script><!--/kx-tool-->`);
   writeFileSync(new URL(`../${file}`, import.meta.url), html);
 }
 
@@ -48,6 +51,7 @@ for (const name of readdirSync(new URL('../public/home/', import.meta.url))) {
 const bagh = 'public/games/bagh-chal.html';
 writeFileSync(new URL(`../${bagh}`, import.meta.url), read(bagh)
   .replaceAll('/games/board/bagh-chal', '/games/bagh-chal')
+  .replace(/<section class="tips" id="tips">(<h2>Tips &amp; tricks<\/h2>[\s\S]*?)<\/section>/, '$1')
   .replace(/<h2( id="tips")?>(Strategy tips|Tips &amp; tricks)<\/h2>([\s\S]*?)<h2>Questions<\/h2>/, (_, a, b, mid) => '<section class="tips" id="tips"><h2>Tips &amp; tricks</h2>' + mid + '</section><h2>Questions</h2>')
   .replace('<a href="/games">Games</a> / <span aria-current="page">', '<a href="/games">Games</a> / <span>Board</span> / <span aria-current="page">'));
 apply(bagh, resolveTheme('games', undefined, 'Board'), 'games', 'bagh-chal');
