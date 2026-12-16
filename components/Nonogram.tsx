@@ -1,5 +1,5 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { PUZZLES, clue, columns } from '@/lib/nonogram';
 
 type Mark = '.' | '#' | 'x';
@@ -11,6 +11,18 @@ export function Nonogram() {
   const size = puzzle.rows.length;
   const [cells, setCells] = useState<Mark[]>(() => blank(size));
   const [crossing, setCrossing] = useState(false);
+
+  const [shared, setShared] = useState(false);
+  // Share kiya hua link usi puzzle par khulta hai (?p=3)
+  useEffect(() => {
+    const n = Number(new URLSearchParams(location.search).get('p')) - 1;
+    if (PUZZLES[n]) { setIndex(n); setCells(blank(PUZZLES[n].rows.length)); }
+  }, []);
+  const share = () => {
+    const url = `${location.origin}${location.pathname}?p=${index + 1}`;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) return void navigator.share({ title: 'Nonogram', url }).catch(() => {});
+    navigator.clipboard?.writeText(url).then(() => { setShared(true); setTimeout(() => setShared(false), 1800); }, () => {});
+  };
 
   const lines = puzzle.rows.map((_, r) => cells.slice(r * size, r * size + size).join(''));
   const rowClues = puzzle.rows.map(r => clue(r));
@@ -42,6 +54,7 @@ export function Nonogram() {
         <button type="button" className="chip" aria-pressed={!crossing} onClick={() => setCrossing(false)}>■ Fill</button>
         <button type="button" className="chip" aria-pressed={crossing} onClick={() => setCrossing(true)}>✕ Cross out</button>
         <button type="button" className="chip" onClick={() => setCells(blank(size))}>Start again</button>
+        <button type="button" className="chip" onClick={share}>{shared ? 'Link copied' : 'Share'}</button>
       </div>
       <div className="nono-board" style={{ '--n': size } as CSSProperties}>
         <span />

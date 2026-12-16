@@ -102,6 +102,16 @@
     main.querySelector('.hd')?.remove();
     lead?.remove();
     main.prepend(head);
+    const controls = main.querySelector('#game .controls');
+    if (controls) {
+      const share = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Share' });
+      share.addEventListener('click', () => {
+        const url = location.origin + location.pathname;
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ title: document.title, url }).catch(() => {});
+        navigator.clipboard?.writeText(url).then(() => { share.textContent = 'Link copied'; setTimeout(() => (share.textContent = 'Share'), 1800); }, () => {});
+      });
+      controls.append(share);
+    }
     const tool = main.querySelector('form[data-calc]') && main.querySelector('.tool');
     if (!tool) return;
     // patti ki jagah pehle hi bana do, taaki page khisake nahi; button panel.js bharta hai

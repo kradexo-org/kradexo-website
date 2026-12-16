@@ -229,3 +229,4 @@ main .tool.tool-panel>.tool-box:has(>.fields):has(>.result)>.chip{justify-self:s
 .game-page .nono>.chips{margin:0;justify-content:flex-start}
 .game-page .nono>.nono-tools{justify-content:flex-start;border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 14px}
 @media print{.result-peek{display:none}}
+#game .controls{border-bottom:1px solid var(--line);padding-bottom:10px}
