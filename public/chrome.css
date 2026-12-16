@@ -229,7 +229,7 @@ main .tool.tool-panel>.tool-box:has(>.fields):has(>.result)>.chip{justify-self:s
 .game-page .nono>.nono-tools{flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 6px}
 .nono-tools select{font:inherit;font-size:.9rem;font-weight:600;height:36px;min-width:0;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .nono-tools .chip{white-space:nowrap}.nono-tools .nono-end{margin-left:auto}
-.game-page .nono .nono-board{--cell:min(56px,calc((100vw - 110px) / var(--n)),calc((100vh - 250px) / (var(--n) + 2)));font-size:1rem;margin-top:10px}
+.game-page .nono .nono-board{--cell:min(56px,calc((100vw - 110px) / var(--n)),max(26px,calc((100vh - 250px) / (var(--n) + 2))));font-size:1rem;margin-top:10px}
 .game-page .nono .nono-status{margin:8px 0 0;min-height:30px}
 .game-page .game{padding-top:0}
 @media(max-width:640px){.nono-tools .chip span{display:none}.game-page .nono .nono-board{--cell:min(44px,calc((100vw - 100px) / var(--n)))}}

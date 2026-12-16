@@ -101,7 +101,6 @@
     head.querySelector('.th-tagline').textContent = lead?.textContent ?? '';
     const theme = document.querySelector('.site-header details.theme');
     if (theme) { theme.querySelector('summary').textContent = '◐'; head.append(theme); }
-    head.insertAdjacentHTML('beforeend', '<button type="button" class="th-btn th-install" data-install aria-label="Install app">⤓<span>Install</span></button>');
     main.querySelector('a.back')?.remove();
     (main.querySelector('.banner') ?? lead)?.remove();
     main.querySelector('.hd')?.remove();
@@ -116,6 +115,7 @@
         navigator.clipboard?.writeText(url).then(() => { share.textContent = 'Link copied'; setTimeout(() => (share.textContent = 'Share'), 1800); }, () => {});
       });
       controls.append(share);
+      controls.insertAdjacentHTML('beforeend', '<button type="button" data-install>⤓ Install</button>');
     }
     const tool = main.querySelector('form[data-calc]') && main.querySelector('.tool');
     if (!tool) return;

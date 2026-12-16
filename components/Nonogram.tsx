@@ -51,6 +51,7 @@ export function Nonogram() {
         <button type="button" className="chip" aria-pressed={crossing} onClick={() => setCrossing(true)}>✕<span> Cross out</span></button>
         <button type="button" className="chip nono-end" aria-label="Start again" onClick={() => setCells(blank(size))}>↺<span> Start again</span></button>
         <button type="button" className="chip" aria-label="Share" onClick={share}>{shared ? '✓' : '↗'}<span>{shared ? ' Link copied' : ' Share'}</span></button>
+        <button type="button" className="chip" aria-label="Install app" data-install>⤓<span> Install</span></button>
       </div>
       <div className="nono-board" style={{ '--n': size } as CSSProperties}>
         <span />

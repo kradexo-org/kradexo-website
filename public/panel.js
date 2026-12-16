@@ -81,6 +81,9 @@
     if (own.length) end.append(...own);
     else if (result) button('Copy result', (b) => copy(b, result.innerText.replace(/\n(Copy|Copied)$/, ''), 'Copied'));
 
+    // Install patti mein sabse aakhir mein (kaam install.js karta hai)
+    button('⤓ Install', () => {}).dataset.install = '';
+
     // Phone par: result screen se bahar ho to neeche ek chhoti patti
     if (!result) return;
     const peek = make('button', { type: 'button', className: 'result-peek', hidden: true });
