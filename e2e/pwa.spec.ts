@@ -130,8 +130,8 @@ test('calculator and Bagh Chal pages carry their theme too', async ({ page }) =>
   }
 });
 
-test('topics, groups and tools look different from each other, and move', async ({ page }) => {
-  const paths = ['/money', '/devotional/jaap-counter', '/kitchen/recipe-scaler', '/home/concrete-calculator', '/home/paint-calculator', '/home/fence-calculator', '/games/bagh-chal', '/games/nonogram'];
+test('topic pages look different from each other, and move', async ({ page }) => {
+  const paths = ['/money', '/devotional', '/kitchen', '/home'];
   const seen = new Set<string>();
   for (const path of paths) {
     await page.goto(path);
@@ -161,15 +161,15 @@ test('heading and banner are fully visible as soon as the page paints', async ({
       return '';
     });
     expect(faded, path).toBe('');
-    if (path !== '/' && path !== '/money') await expect(page.locator('.banner h1')).toBeVisible();
+    if (path !== '/' && path !== '/money') await expect(page.locator('h1')).toBeVisible();
   }
 });
 
-test('tool sits right under the hero; guides come after it', async ({ page }) => {
+test('tool sits right under the header; guides come after it', async ({ page }) => {
   await page.goto('/devotional/jaap-counter', { waitUntil: 'networkidle' });
   const top = (s: string) => page.locator(s).first().evaluate(e => e.getBoundingClientRect().top);
   expect(await top('.guides-list')).toBeGreaterThan(await top('.shell'));
-  expect(await page.locator('.banner').evaluate(b => b.nextElementSibling?.className)).toBe('shell');
+  expect(await top('.shell')).toBeLessThan(140);
 });
 
 test('white text is readable on every topic hero', async ({ page }) => {
@@ -183,14 +183,16 @@ test('white text is readable on every topic hero', async ({ page }) => {
   }
 });
 
-test('tool and game pages keep the title line slim, so the tool gets the screen', async ({ page }) => {
+test('tool and game pages have the one-line tool header, so the tool gets the screen', async ({ page }) => {
   test.setTimeout(150000);
   const paths = [...TOOL_META.map(m => `/${m[0]}/${m[1]}`), ...ITEMS.filter(i => i.topic === 'home').map(i => i.href), '/games/bagh-chal', '/games/nonogram'];
   await page.setViewportSize({ width: 1366, height: 700 });
   for (const path of paths) {
     await page.goto(path);
-    const box = (await page.locator('.banner').boundingBox())!;
-    expect(box.height, path).toBeLessThanOrEqual(90);
-    expect(box.y + box.height, path).toBeLessThanOrEqual(170);
+    const head = page.locator('.tool-header');
+    await expect(head, path).toBeVisible();
+    await expect(head.locator('h1'), path).toHaveCount(1);
+    await expect(page.locator('.site-header'), path).toBeHidden();
+    expect((await head.boundingBox())!.height, path).toBeLessThanOrEqual(60);
   }
 });

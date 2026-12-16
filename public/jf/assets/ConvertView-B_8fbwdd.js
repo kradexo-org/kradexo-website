@@ -1,0 +1,1 @@
+import{b as e,i as t,n,u as r}from"./index-Dm1Fnh6a.js";var i=e();function a(){let e=r(e=>e.parsed),a=n();return e.kind===`ok`?(0,i.jsx)(`pre`,{className:`convert-out`,"data-testid":`convert-out`,children:a}):(0,i.jsx)(t,{what:`convert it`})}export{a as ConvertView};

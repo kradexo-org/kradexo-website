@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import { BackLink, Breadcrumbs } from '@/components/Layout';
+import { Breadcrumbs } from '@/components/Layout';
 import { Nonogram } from '@/components/Nonogram';
-import { Banner } from '@/components/Banner';
+import { ToolHeader } from '@/components/ToolHeader';
 import { Themed } from '@/components/Themed';
 import { TIPS } from '@/lib/tips';
 
@@ -18,9 +18,8 @@ export default function Page() {
     <div className="game-page">
       <Themed section="games" group="Puzzle" />
       <div className="container game">
-        <BackLink href="/games" label="Games" />
+        <ToolHeader icon="puzzle" name="Nonogram" tagline="Use the numbers to reveal the hidden picture." back="/games" backLabel="All games" />
         <Breadcrumbs trail={[{ name: 'Games', href: '/games' }, { name: 'Puzzle' }, { name: 'Nonogram', href: '/games/nonogram' }]} />
-        <Banner section="games" group="Puzzle" slug="nonogram"><h1>Nonogram</h1><p className="lead">Use the numbers to reveal the hidden picture.</p></Banner>
         <Nonogram />
       </div>
       <div className="container prose faq">

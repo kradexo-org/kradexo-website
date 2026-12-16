@@ -1,11 +1,11 @@
 import { ITEMS, TOPICS, type Item, type Topic } from '@/lib/site';
 import { ARTICLES } from '@/lib/tools/content';
 import { TIPS } from '@/lib/tips';
-import { BackLink, Breadcrumbs } from './Layout';
+import { Breadcrumbs } from './Layout';
+import { ToolHeader } from './ToolHeader';
 import { Icon } from './Icons';
 import { ToolBody } from './ToolBody';
 import { Themed } from './Themed';
-import { Banner } from './Banner';
 import { TopicGuides } from './TopicGuides';
 
 export const groupId = (group: string) => group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -28,13 +28,8 @@ export function ToolPage({ item }: { item: Item }) {
   return (
     <div className="tool-page container">
       <Themed topic={item.topic} group={item.group} slug={item.slug} />
-      <BackLink href={topic.href} label={`Back to ${topic.name}`} />
+      <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} />
       <Breadcrumbs trail={[{ name: topic.name, href: topic.href }, { name: item.group }, { name: item.name, href: item.href }]} />
-      <Banner topic={item.topic} group={item.group} slug={item.slug}>
-        <div className="hd"><span className="hd-icon"><Icon name={item.icon} /></span><h1>{item.name}</h1></div>
-        <p className="lead">{article.lead}</p>
-        <ul className="badges"><li>Free</li><li>No sign-up</li><li>Instant results</li><li className="act"><button type="button" data-install>Install app</button></li></ul>
-      </Banner>
       <div className="shell">
         <div className="tool"><ToolBody slug={item.slug} /></div>
         <nav className="more" aria-label={`More ${topic.name}`}>

@@ -121,14 +121,11 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page).toHaveURL(TOOL);
     });
 
-    test('tool page has the focused header and the tool above the fold', async ({ page }) => {
+    test('tool page has the tool header and the tool above the fold', async ({ page }) => {
       await page.goto(TOOL);
-      await expect(page.locator('.site-header.focus')).toBeVisible();
-      await expect(page.locator('.site-header .tools-menu')).toHaveCount(0);
+      await expect(page.locator('.tool-header')).toBeVisible();
+      await expect(page.locator('.site-header')).toBeHidden();
       await expect(page.locator('form[data-calc]')).toBeInViewport();
-      // styles sach mein lage hain: back link pill, patli heading, icon box
-      await expect(page.locator('a.back')).toHaveCSS('border-radius', '99px');
-      await expect(page.locator('.hd')).not.toHaveCSS('justify-content', 'center');
       const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(schema.join()).toContain('BreadcrumbList');
     });
@@ -162,8 +159,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
 
     test('a tool page reads as that tool: name in header, other tools at the side', async ({ page }) => {
       await page.goto(TOOL);
-      await expect(page.locator('.site-header .tool-name')).toContainText('Concrete Calculator');
-      await expect(page.locator('.badges li')).toHaveCount(3);
+      await expect(page.locator('.tool-header h1')).toHaveText('Concrete Calculator');
       const more = page.locator('nav.more');
       await expect(more.locator('a[aria-current=page]')).toHaveText('Concrete calculator');
       await expect(more.locator('.more-group p')).toHaveText(['Outdoor', 'Indoor']);
