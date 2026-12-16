@@ -77,7 +77,6 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.goto('/');
       await expect(page.locator('.topics-grid b')).toHaveText(['Games', ...TOPIC_NAMES]);
       await expect(page.locator('#newest .tile')).toHaveCount(4);
-      await expect(page.locator('#home-guides .tile')).toHaveCount(3);
       const menus = page.locator('.site-header .nav-menu');
       await expect(menus.locator('> summary')).toHaveText(['Tools', 'Games', 'Blogs']);
       for (const [name, every, url] of [['Games', 'All games', '/games'], ['Blogs', 'All blogs', '/blogs']]) {

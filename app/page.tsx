@@ -59,6 +59,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="container block popular">
+        <h2>Popular</h2>
+        <div className="grid">{POPULAR.map(s => <EntryCard key={s} entry={bySlug(s)} />)}</div>
+      </section>
+
       <div className="views container">
         <div className="views-head">
           <h2>Explore</h2>
@@ -92,19 +97,9 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="container block">
-        <h2>Popular</h2>
-        <div className="grid">{POPULAR.map(s => <EntryCard key={s} entry={bySlug(s)} />)}</div>
-      </section>
-
       <section className="container block" id="newest">
         <h2>Newly added</h2>
         <ul className="tiles">{NEWEST.map(s => entryTile(bySlug(s)))}</ul>
-      </section>
-
-      <section className="container block" id="home-guides">
-        <Head title="Latest blogs" href="/blogs" label="All blogs" />
-        <ul className="tiles">{guides.map(entryTile)}</ul>
       </section>
 
       <section className="container block" id="apps">

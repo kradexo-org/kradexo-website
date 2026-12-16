@@ -351,3 +351,5 @@ a.tool-card.card:hover::after,a.tool-card.card:focus-visible::after{opacity:1;tr
 .tool-card.card h3{font-size:1.2rem}.tool-card.card p{font-size:1rem}.tool-card.card .label{top:22px;right:18px;font-size:.74rem}
 }
 @media(max-width:600px){.views .view-topic .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.views .view-topic .tile{min-height:72px}.views .view-topic .tile b{font-size:.92rem}.tool-card.card{padding:16px}.tool-card.card .icon.tinted{width:54px;height:54px}.tool-card.card h3{font-size:1.1rem}.tool-card.card p{font-size:.95rem}}
+.popular{margin-top:26px}.popular+.views{margin-top:30px}
+@media(min-width:1000px){.popular .grid:has(>.tool-card){grid-template-columns:repeat(4,minmax(0,1fr))}.popular .tool-card.card{min-height:0;padding:18px}.popular .tool-card.card h3{font-size:1.08rem}.popular .tool-card.card p{font-size:.92rem}.popular .tool-card.card .label{max-width:calc(100% - 100px)}}
