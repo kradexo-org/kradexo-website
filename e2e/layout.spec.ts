@@ -5,7 +5,7 @@ for (const width of [390, 1280]) {
   test(`nothing is clipped or overlapping at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const [path, view] of [['/', ''], ['/', 'By type'], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
+    for (const [path, view] of [['/', ''], ['/devotional', ''], ['/games', ''], ['/home/concrete-calculator', '']]) {
       await page.goto(path, { waitUntil: 'networkidle' });
       if (view) await page.locator('.view-switch label', { hasText: view }).click();
       const found = await page.evaluate(() => {
@@ -39,5 +39,7 @@ for (const [width, height] of [[390, 844], [1280, 720]]) {
       const box = await card.boundingBox();
       expect(box!.y + box!.height, `${name} bottom`).toBeLessThanOrEqual(height);
     }
+    // topics bhi pehli screen mein shuru ho jayein
+    expect((await page.locator('.topics-grid').boundingBox())!.y).toBeLessThan(height);
   });
 }

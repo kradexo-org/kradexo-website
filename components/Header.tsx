@@ -2,7 +2,8 @@
 import { usePathname } from 'next/navigation';
 import { LogoMark } from './Logo';
 import { Icon } from './Icons';
-import { ITEMS, LIVE_TOPICS, TOPICS } from '@/lib/site';
+import { GAMES, ITEMS, LIVE_TOPICS, TOPICS } from '@/lib/site';
+import { GUIDES } from '@/lib/guides';
 import { TOOL_META } from '@/lib/tools/meta';
 
 export function Header() {
@@ -13,15 +14,27 @@ export function Header() {
     <header className={tool ? 'site-header focus' : 'site-header'}><div className="site-bar">
       <a className={tool ? 'site-logo brand' : 'site-logo'} href="/" aria-label="Kradexo home"><LogoMark size={30} /><span>Kradexo</span></a>
       {tool && <span className="tool-name"><span aria-hidden="true">/</span> {tool.name}</span>}
-      {!tool && <><details className="tools-menu">
+      {!tool && <><details className="tools-menu nav-menu">
         <summary>Tools</summary>
         <div className="site-menu mega">
           {LIVE_TOPICS.map(t => <a key={t} className="mega-link" href={TOPICS[t].href}><Icon name={TOPICS[t].icon} />{TOPICS[t].name}</a>)}
           <a className="mega-every" href="/tools">All tools →</a>
         </div>
       </details>
-      <a className="navlink" href="/games">Games</a>
-      <a className="navlink" href="/blogs">Blogs</a>
+      <details className="nav-menu">
+        <summary>Games</summary>
+        <div className="site-menu">
+          {GAMES.map(g => <a key={g.href} href={g.href}><Icon name={g.icon} />{g.name}</a>)}
+          <a className="menu-every" href="/games">All games →</a>
+        </div>
+      </details>
+      <details className="nav-menu">
+        <summary>Blogs</summary>
+        <div className="site-menu">
+          {LIVE_TOPICS.filter(t => GUIDES.some(g => g.topic === t)).map(t => <a key={t} href={`/blogs#${t}`}><Icon name={TOPICS[t].icon} />{TOPICS[t].name}</a>)}
+          <a className="menu-every" href="/blogs">All blogs →</a>
+        </div>
+      </details>
       <a className="navlink wide" href="/about">About</a></>}
       <button type="button" className="site-search" data-search aria-label="Search tools">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

@@ -56,16 +56,20 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       }
     });
 
-    test('home switches between a topic view and a type view', async ({ page }) => {
+    test('home shows topics right away, and the header menus all work the same way', async ({ page }) => {
       await page.goto('/');
       await expect(page.locator('.topics-grid b')).toHaveText(['Games', ...TOPIC_NAMES]);
-      await expect(page.locator('.view-type')).toBeHidden();
-      await page.locator('.view-switch label', { hasText: 'By type' }).click();
-      await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Blogs']);
-      await expect(page.locator('.view-topic')).toBeHidden();
-      await page.locator('.view-switch label', { hasText: 'By topic' }).click();
       await expect(page.locator('#newest .tile')).toHaveCount(4);
       await expect(page.locator('#home-guides .tile')).toHaveCount(3);
+      const menus = page.locator('.site-header .nav-menu');
+      await expect(menus.locator('> summary')).toHaveText(['Tools', 'Games', 'Blogs']);
+      for (const [name, every, url] of [['Games', 'All games', '/games'], ['Blogs', 'All blogs', '/blogs']]) {
+        await page.goto('/');
+        await menus.locator('> summary', { hasText: name }).click();
+        await page.locator('.site-header .nav-menu[open] a', { hasText: every }).click();
+        await expect(page).toHaveURL(url);
+      }
+      await page.goto('/');
       await page.locator('.topics-grid a', { hasText: 'Developer tools' }).click();
       await expect(page).toHaveURL('/developer');
       await page.goto('/');

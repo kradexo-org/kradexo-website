@@ -306,3 +306,23 @@ section.group:has(>.group-title){background:none;border:0;border-radius:0;box-sh
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* home par search ek hi: hero wala */
 body:has(.hero-search) .site-header .site-search{display:none}
+/* header: Tools, Games, Blogs teeno ek jaise dropdown */
+.site-header .nav-menu summary::after{content:" ▾";font-size:.8em}
+.site-header .nav-menu .site-menu a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.site-header .nav-menu .site-menu a svg{width:18px;height:18px;color:var(--accent)}
+.site-header .nav-menu .site-menu a:hover{background:var(--accent-soft)}
+.site-header .nav-menu:not(.tools-menu) .site-menu{left:0;right:auto;min-width:220px}
+.site-header .menu-every{border-top:1px solid var(--line);margin-top:4px;color:var(--accent)!important}
+/* home ki pehli screen: chhota hero, topics turant */
+.hero{padding:30px 0 22px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:10px auto 8px;max-width:none}
+.hero h1 .word.grad{display:inline}
+.hero .lead{margin:0 auto 16px;font-size:1rem}
+.hero .type-cards{margin-top:14px}.hero .type-cards .tile{padding:10px 14px;min-height:0}
+.views{margin-top:10px}.views .view-topic{margin-top:0}.views .view-topic h2{margin:0 0 10px}
+@media(max-width:600px){.hero{padding:18px 0 16px}.site-header .nav-menu summary{padding:8px 5px}}
+.site-header .nav-menu{position:static}.site-header .site-bar{position:relative}
+.site-header .nav-menu .site-menu.mega{right:16px;left:auto}
+.site-header .nav-menu:not(.tools-menu) .site-menu{left:auto;right:16px}
+@media(max-width:640px){.site-header .nav-menu .site-menu,.site-header .nav-menu .site-menu.mega{left:12px;right:12px;width:auto;min-width:0}}
+@media(max-width:380px){.site-header .site-bar{gap:2px}.site-header .nav-menu summary{padding:8px 3px;font-size:.88rem}.site-header .nav-menu summary::after{content:"▾"}.site-header .site-search,.site-header details.theme summary{width:36px;padding:0}}
