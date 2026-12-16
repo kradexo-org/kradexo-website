@@ -4,7 +4,7 @@ import { ITEMS, LIVE_TOPICS, TOPICS, groupsOf, type Topic } from '@/lib/site';
 import { ToolCard } from './ToolCard';
 
 // /tools: pehli line topic, topic chunne par hi uske group. List: topic -> group -> cards.
-export function Directory() {
+export function Directory({ head }: { head: React.ReactNode }) {
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState<Topic | ''>('');
   const [group, setGroup] = useState('');
@@ -18,7 +18,9 @@ export function Directory() {
     <button key={label} type="button" className="chip" aria-pressed={on} onClick={pick}>{label}</button>
   );
   return (
-    <div className="container directory">
+    <>
+    <section className="top directory-top"><div className="container">
+      {head}
       <label className="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search tools, e.g. concrete or JSON" aria-label="Filter tools" />
@@ -27,6 +29,8 @@ export function Directory() {
         {chip('All', !topic, () => { setTopic(''); setGroup(''); })}
         {topics.map(t => chip(TOPICS[t].name, topic === t, () => { setTopic(t); setGroup(''); }))}
       </div>
+    </div></section>
+    <div className="container directory">
       {topic && groupsOf(topic).length > 1 && (
         <div className="chips group-chips" role="group" aria-label={`${TOPICS[topic].name} groups`}>
           {chip(`All ${TOPICS[topic].name.toLowerCase()}`, !group, () => setGroup(''))}
@@ -55,5 +59,6 @@ export function Directory() {
       })}
       {!shown.length && <p className="empty">No tool matches “{query}”. Try another word.</p>}
     </div>
+    </>
   );
 }

@@ -68,7 +68,7 @@ test('each topic installs the one Kradexo app, opening on that topic', async ({ 
   await page.evaluate(() => navigator.serviceWorker.ready);
   const { installabilityErrors } = await session.send('Page.getInstallabilityErrors') as { installabilityErrors: { errorId: string }[] };
   expect(installabilityErrors.map(e => e.errorId).filter(e => e !== 'in-incognito')).toEqual([]);
-  await page.locator('.banner [data-install]').click();
+  await page.locator('.site-footer [data-install]').click();
   await expect(page.locator('dialog.install')).toBeVisible();
 });
 
@@ -172,14 +172,14 @@ test('tool sits right under the header; guides come after it', async ({ page }) 
   expect(await top('.shell')).toBeLessThan(140);
 });
 
-test('white text is readable on every topic hero', async ({ page }) => {
-  test.setTimeout(90000);
-  for (const topic of Object.keys(TOPIC_THEMES)) {
-    await page.goto(topic === 'home' ? '/home' : `/${topic}`);
-    const colours = await page.locator('.banner').evaluate(b => [...getComputedStyle(b).backgroundImage.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m => '#' + m.slice(1).map(n => Number(n).toString(16).padStart(2, '0')).join('')));
-    expect(colours.length, topic).toBeGreaterThanOrEqual(2);
-    for (const c of colours) expect(contrast(c, '#ffffff')!, `${topic} ${c}`).toBeGreaterThanOrEqual(4.5);
-    await expect(page.locator('.banner .lead')).toHaveCSS('color', 'rgb(255, 255, 255)');
+test('every list page has the same one-row header', async ({ page }) => {
+  test.setTimeout(150000);
+  await page.setViewportSize({ width: 1366, height: 700 });
+  const paths = ['/tools', '/blogs', '/games', ...Object.keys(TOPIC_THEMES).map(t => `/${t}`)];
+  for (const path of paths) {
+    const res = await page.goto(path);
+    if (res!.status() === 404) continue;
+    expect((await page.locator('.top').boundingBox())!.height, path).toBeLessThanOrEqual(70);
   }
 });
 

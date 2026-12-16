@@ -183,7 +183,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await page.locator('.group-chips .chip', { hasText: 'Outdoor' }).click();
       await expect(page.locator('a.card')).toHaveCount(6);
       await page.locator('.topic-chips .chip', { hasText: 'All' }).first().click();
-      await page.locator('.directory input').fill('paint');
+      await page.locator('.directory-top input').fill('paint');
       await expect(page.locator('a.card h3')).toHaveText(['Paint Calculator']);
     });
 

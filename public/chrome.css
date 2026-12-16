@@ -289,3 +289,13 @@ section.group:has(>.group-title){background:none;border:0;border-radius:0;box-sh
 .container.blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start;padding-top:12px;padding-bottom:24px}
 .blog-list>.group{margin:0}.blog-list .group-head h2{font-size:1rem;margin:0 0 6px}.blog-list .grid{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
 @media(max-width:640px){.top .container>.lead{display:none}.top .kind-tabs{margin-left:0;width:100%}.top .banner{flex-basis:0}}
+/* /tools, /blogs, /home: ek jaisi ek hi line */
+.top{padding:8px 0}
+.top .container{min-height:44px}
+.top .container>.lead,.top .banner .lead,.top .banner .badges{display:none}
+.top .banner{flex:0 0 auto;background:none;box-shadow:none;border-radius:0;padding:0;animation:none;color:var(--ink)}
+.top .banner h1{color:var(--ink);text-shadow:none;font-size:1.5rem}
+.top .kind-tabs{margin:0}
+.directory-top .search{flex:0 1 240px;min-width:160px;margin:0}.directory-top .search input{height:38px;font-size:.9rem}
+.directory-top .topic-chips{flex:1 1 0;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 0;scrollbar-width:thin}.directory-top .topic-chips .chip{flex:none}
+@media(max-width:640px){.top .banner h1{font-size:1.15rem}.directory-top .search{flex:1 1 0}.directory-top .topic-chips{flex-basis:100%}}

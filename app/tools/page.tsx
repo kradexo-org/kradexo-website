@@ -8,13 +8,11 @@ export const metadata: Metadata = pageMeta('All Tools', 'All free online tools f
 export default function Page() {
   return (
     <>
-      <section className="top"><div className="container">
+      <Directory head={<>
         <BackLink href="/" label="Home" />
         <Breadcrumbs trail={[{ name: 'Tools', href: '/tools' }]} />
         <h1>All tools</h1>
-        <p className="lead">Search, or pick a topic.</p>
-      </div></section>
-      <Directory />
+      </>} />
     </>
   );
 }
