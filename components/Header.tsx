@@ -21,7 +21,7 @@ export function Header() {
         </div>
       </details>
       <a className="navlink" href="/games">Games</a>
-      <a className="navlink" href="/guides">Guides</a>
+      <a className="navlink" href="/blogs">Blogs</a>
       <a className="navlink wide" href="/about">About</a></>}
       <button type="button" className="site-search" data-search aria-label="Search tools">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

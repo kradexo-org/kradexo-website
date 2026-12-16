@@ -33,7 +33,7 @@ for (const [width, height] of [[390, 844], [1280, 720]]) {
   test(`type cards are in the first screen at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/', { waitUntil: 'networkidle' });
-    for (const name of ['Tools', 'Games', 'Guides']) {
+    for (const name of ['Tools', 'Games', 'Blogs']) {
       const card = page.locator('.type-cards a', { hasText: new RegExp(`^${name}`) });
       await expect(card, name).toBeVisible();
       const box = await card.boundingBox();

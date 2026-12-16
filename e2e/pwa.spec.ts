@@ -109,7 +109,7 @@ test('home fits every width without sideways scroll, with no console errors', as
       return { overflow: document.documentElement.scrollWidth - wide, tiles };
     });
     expect(bad, `width ${width}`).toEqual({ overflow: 0, tiles: 0 });
-    for (const path of ['/tools', '/devotional', '/guides', '/games']) {
+    for (const path of ['/tools', '/devotional', '/blogs', '/games']) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} at ${width}`).toBe(0);
     }
@@ -161,7 +161,7 @@ test('heading and banner are fully visible as soon as the page paints', async ({
       return '';
     });
     expect(faded, path).toBe('');
-    if (path !== '/' && path !== '/money') await expect(page.locator('.banner .tool-art')).toBeVisible();
+    if (path !== '/' && path !== '/money') await expect(page.locator('.banner h1')).toBeVisible();
   }
 });
 
@@ -183,22 +183,14 @@ test('white text is readable on every topic hero', async ({ page }) => {
   }
 });
 
-test('drawings fit inside their banner at every width', async ({ page }) => {
+test('tool and game pages keep the title line slim, so the tool gets the screen', async ({ page }) => {
   test.setTimeout(150000);
   const paths = [...TOOL_META.map(m => `/${m[0]}/${m[1]}`), ...ITEMS.filter(i => i.topic === 'home').map(i => i.href), '/games/bagh-chal', '/games/nonogram'];
+  await page.setViewportSize({ width: 1366, height: 700 });
   for (const path of paths) {
     await page.goto(path);
-    for (const width of [320, 768, 901, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
-      const out = await page.locator('.banner').evaluate(b => {
-        const box = b.getBoundingClientRect(), i = b.querySelector('.tool-art')!.getBoundingClientRect();
-        const words = [...b.querySelectorAll('h1, .lead')].map(e => { const range = document.createRange(); range.selectNodeContents(e); return range.getBoundingClientRect(); });
-        return {
-          outside: i.left < box.left || i.right > box.right || i.top < box.top || i.bottom > box.bottom,
-          onText: innerWidth > 900 && words.some(w => w.left < i.right && w.right > i.left && w.top < i.bottom && w.bottom > i.top),
-        };
-      });
-      expect(out, `${path} at ${width}`).toEqual({ outside: false, onText: false });
-    }
+    const box = (await page.locator('.banner').boundingBox())!;
+    expect(box.height, path).toBeLessThanOrEqual(90);
+    expect(box.y + box.height, path).toBeLessThanOrEqual(170);
   }
 });

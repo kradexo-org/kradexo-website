@@ -61,7 +61,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page.locator('.topics-grid b')).toHaveText(['Games', ...TOPIC_NAMES]);
       await expect(page.locator('.view-type')).toBeHidden();
       await page.locator('.view-switch label', { hasText: 'By type' }).click();
-      await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Guides']);
+      await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Blogs']);
       await expect(page.locator('.view-topic')).toBeHidden();
       await page.locator('.view-switch label', { hasText: 'By topic' }).click();
       await expect(page.locator('#newest .tile')).toHaveCount(4);
@@ -126,9 +126,9 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page.locator('.site-header.focus')).toBeVisible();
       await expect(page.locator('.site-header .tools-menu')).toHaveCount(0);
       await expect(page.locator('form[data-calc]')).toBeInViewport();
-      // styles sach mein lage hain: back link pill, heading beech mein, icon box
+      // styles sach mein lage hain: back link pill, patli heading, icon box
       await expect(page.locator('a.back')).toHaveCSS('border-radius', '99px');
-      await expect(page.locator('.hd')).toHaveCSS('justify-content', 'center');
+      await expect(page.locator('.hd')).not.toHaveCSS('justify-content', 'center');
       const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(schema.join()).toContain('BreadcrumbList');
     });

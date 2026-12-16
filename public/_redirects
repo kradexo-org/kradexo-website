@@ -4,6 +4,7 @@
 /games/puzzle/nonogram /games/nonogram 301
 /tools/home /home 301
 /tools/home/:page /home/:page 301
+/guides /blogs 301
 /guides/:topic/:slug /:topic/:slug 301
 /tools/:topic/:slug /:topic/:slug 301
 /tools/:topic /:topic 301

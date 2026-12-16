@@ -21,7 +21,7 @@
       dialog = document.createElement('dialog');
       dialog.className = 'finder';
       dialog.setAttribute('aria-label', 'Search tools');
-      dialog.innerHTML = '<input type="search" placeholder="Search, e.g. concrete, jaap or puzzle" aria-label="Search tools"><div class="kinds" role="group" aria-label="Type">' + [['', 'All'], ['tool', 'Tools'], ['game', 'Games'], ['guide', 'Guides']].map(([k, n]) => `<button type="button" data-kind="${k}">${n}</button>`).join('') + '</div><ul></ul><div class="keys"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>';
+      dialog.innerHTML = '<input type="search" placeholder="Search, e.g. concrete, jaap or puzzle" aria-label="Search tools"><div class="kinds" role="group" aria-label="Type">' + [['', 'All'], ['tool', 'Tools'], ['game', 'Games'], ['guide', 'Blogs']].map(([k, n]) => `<button type="button" data-kind="${k}">${n}</button>`).join('') + '</div><ul></ul><div class="keys"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>';
       document.body.append(dialog);
       input = dialog.querySelector('input');
       list = dialog.querySelector('ul');

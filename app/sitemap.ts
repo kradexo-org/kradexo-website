@@ -8,5 +8,5 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const hubs = LIVE_TOPICS.filter(indexableTopic).map(t => TOPICS[t].href);
   const items = ENTRIES.filter(e => e.href.startsWith('/')).map(e => e.href);
-  return ['', '/tools', '/guides', '/games', '/about', '/contact', '/privacy', '/terms', ...hubs, ...items, ...formatterPages].map(p => ({ url: SITE.url + (p || '/') }));
+  return ['', '/tools', '/blogs', '/games', '/about', '/contact', '/privacy', '/terms', ...hubs, ...items, ...formatterPages].map(p => ({ url: SITE.url + (p || '/') }));
 }

@@ -17,7 +17,7 @@ test('every old address moves to the new one for good, keeping the query', async
     expect((await request.get(to)).status(), to).toBe(200);
   }
   expect((await request.get('/tools', { maxRedirects: 0 })).status()).toBe(200);
-  expect((await request.get('/guides', { maxRedirects: 0 })).status()).toBe(200);
+  expect((await request.get('/guides', { maxRedirects: 0 })).status()).toBe(301);
 });
 
 test('addresses are /<topic>/<slug>, unique, and never collide with fixed pages', () => {
@@ -35,11 +35,11 @@ test('list pages show one type from the whole site, and topic pages group by typ
   await page.goto('/games');
   await expect(page.locator('.group h2')).toHaveText(['Puzzle', 'Board']);
   await expect(page.locator('a.card')).toHaveCount(GAMES.length);
-  await page.goto('/guides');
+  await page.goto('/blogs');
   await expect(page.locator('a.card')).toHaveCount(3);
   await page.goto('/devotional');
-  await expect(page.locator('.kind-title')).toHaveText(['Tools', 'Guides']);
-  await expect(page.locator('.kind-tabs a')).toHaveText(['Tools', 'Guides']);
+  await expect(page.locator('.kind-title')).toHaveText(['Tools', 'Blogs']);
+  await expect(page.locator('.kind-tabs a')).toHaveText(['Tools', 'Blogs']);
   await page.goto('/money');
   await expect(page.locator('.kind-title')).toHaveText(['Tools']);
   await expect(page.locator('.kind-tabs')).toHaveCount(0);

@@ -34,7 +34,7 @@ export default function Home() {
   const TYPES = [
     { href: '/tools', name: 'Tools', icon: 'sigma', note: tools.filter(e => POPULAR.includes(e.slug)).slice(0, 3).map(e => e.name.replace(' Calculator', '')).join(', '), colours: tint('tools', 'developer') },
     { href: '/games', name: 'Games', icon: 'game', note: games.map(e => e.name).join(', '), colours: tint('games') },
-    { href: '/guides', name: 'Guides', icon: 'text', note: 'Aarti, Sooji halwa, Concrete slab', colours: tint('tools', 'kitchen') },
+    { href: '/blogs', name: 'Blogs', icon: 'text', note: 'Aarti, Sooji halwa, Concrete slab', colours: tint('tools', 'kitchen') },
   ];
   return (
     <>
@@ -46,15 +46,15 @@ export default function Home() {
         <div className="container">
           <span className="pill"><i aria-hidden="true" />Free tools · no sign-up</span>
           <h1>{['Free', 'online', 'tools', 'that'].map((w, i) => <span key={w} className="word" style={n(i)}>{`${w} `}</span>)}<span className="word grad">just work</span></h1>
-          <p className="lead">Calculators, converters, games and guides. What you type stays in your browser.</p>
+          <p className="lead">Calculators, converters, games and blogs. What you type stays in your browser.</p>
           <span className="search-ring">
             <button type="button" className="hero-search" data-search>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-              <span>Search tools, games and guides</span><kbd>Ctrl K</kbd>
+              <span>Search tools, games and blogs</span><kbd>Ctrl K</kbd>
             </button>
           </span>
           <div className="tabs-row" role="group" aria-label="Search by type">
-            {[['tool', 'Tools'], ['game', 'Games'], ['guide', 'Guides']].map(([k, label]) => <button key={k} type="button" className="chip" data-search={k}>{label}</button>)}
+            {[['tool', 'Tools'], ['game', 'Games'], ['guide', 'Blogs']].map(([k, label]) => <button key={k} type="button" className="chip" data-search={k}>{label}</button>)}
           </div>
           <ul className="type-cards" aria-label="What is on Kradexo">
             {TYPES.map(t => <li key={t.name}><a className="tile" href={t.href} style={t.colours}><span className="dot"><Icon name={t.icon} /></span><b>{t.name}</b><small className="pv">{t.note}</small></a></li>)}
@@ -82,7 +82,7 @@ export default function Home() {
             <legend className="vh">Type</legend>
             <label><input type="radio" name="vt" id="vt-tools" defaultChecked />Tools</label>
             <label><input type="radio" name="vt" id="vt-games" />Games</label>
-            <label><input type="radio" name="vt" id="vt-guides" />Guides</label>
+            <label><input type="radio" name="vt" id="vt-guides" />Blogs</label>
           </fieldset>
           <section className="block vt vt-tools">
             <Head title="Tools" href="/tools" label="All tools" />
@@ -94,7 +94,7 @@ export default function Home() {
             <ul className="tiles">{ENTRIES.filter(e => e.type === 'game').map(entryTile)}</ul>
           </section>
           <section className="block vt vt-guides">
-            <Head title="Guides" href="/guides" label="All guides" />
+            <Head title="Blogs" href="/blogs" label="All blogs" />
             <ul className="tiles">{guides.map(entryTile)}</ul>
           </section>
         </div>
@@ -111,7 +111,7 @@ export default function Home() {
       </section>
 
       <section className="container block" id="home-guides">
-        <Head title="Latest guides" href="/guides" label="All guides" />
+        <Head title="Latest blogs" href="/blogs" label="All blogs" />
         <ul className="tiles">{guides.map(entryTile)}</ul>
       </section>
 

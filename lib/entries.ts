@@ -12,7 +12,7 @@ export const ENTRIES: Entry[] = [
   ...GAMES,
 ];
 
-export const TYPE_NAMES: Record<Kind, string> = { tool: 'Tools', guide: 'Guides', game: 'Games', app: 'Apps', printable: 'Printables', reference: 'Reference', quiz: 'Quizzes' };
+export const TYPE_NAMES: Record<Kind, string> = { tool: 'Tools', guide: 'Blogs', game: 'Games', app: 'Apps', printable: 'Printables', reference: 'Reference', quiz: 'Quizzes' };
 
 // Topic page Google mein tabhi, jab usme kam se kam 3 apni (isi site wali) cheezein hon.
 export const indexableTopic = (topic: string) => ENTRIES.filter(e => e.topic === topic && e.href.startsWith('/')).length >= 3;
