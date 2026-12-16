@@ -31,18 +31,26 @@
     await ask.userChoice.catch(() => {});
     ask = null;
   }
+  const nameOf = async (href) => { try { return (await (await fetch(href)).json()).name; } catch { return ''; } };
   async function open() {
     if (manifestHref() === '/manifest.webmanifest') return installThis('Kradexo');
-    let name = 'this page';
-    try { name = (await (await fetch(manifestHref())).json()).name; } catch {}
-    show('Install app', '<p>Which app do you want on your device?</p>', [
-      ['Only ' + name.replace(/^Kradexo /, ''), () => installThis(name), true],
-      ['Full Kradexo (everything)', () => { location.href = '/?install=1'; }],
-    ]);
+    const name = (await nameOf(manifestHref())) || 'this page';
+    const buttons = [['Only ' + name.replace(/^Kradexo /, ''), () => installThis(name), true]];
+    // tool ya game page par: uski poori category ka app bhi (uska apna page khol kar)
+    const topic = location.pathname.split('/')[1];
+    if (manifestHref().includes('/tool-')) {
+      const category = await nameOf('/manifests/' + topic + '.webmanifest');
+      if (category) buttons.push(['All ' + category.replace(/^Kradexo /, '') + ' (category app)', () => { location.href = '/' + topic + '?install=1'; }]);
+    }
+    buttons.push(['Full Kradexo (everything)', () => { location.href = '/?install=1'; }]);
+    show('Install app', '<p>Which app do you want on your device?</p>', buttons);
   }
   document.addEventListener('click', (e) => { if (e.target.closest?.('[data-install]')) { e.preventDefault(); open(); } });
-  // "Full Kradexo" chunne ke baad home par: browser install ke liye ek tap maangta hai
-  if (location.pathname === '/' && new URLSearchParams(location.search).get('install') === '1') {
-    show('Install Kradexo', '<p>All tools, games and blogs in one app.</p>', [['Install Kradexo', () => installThis('Kradexo'), true]]);
+  // Category ya "Full Kradexo" chunne ke baad us page par: browser install ke liye ek tap maangta hai
+  if (new URLSearchParams(location.search).get('install') === '1') {
+    nameOf(manifestHref()).then((n) => {
+      const name = n || 'Kradexo';
+      show('Install ' + name, '<p>One more tap to add it to your device.</p>', [['Install ' + name, () => installThis(name), true]]);
+    });
   }
 })();

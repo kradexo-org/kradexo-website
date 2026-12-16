@@ -68,7 +68,16 @@ test('the full site, a category and a single tool are each installable as their 
   const { installabilityErrors } = await session.send('Page.getInstallabilityErrors') as { installabilityErrors: { errorId: string }[] };
   expect(installabilityErrors.map(e => e.errorId).filter(e => e !== 'in-incognito')).toEqual([]);
   await page.locator('.th-install').click();
-  await expect(page.locator('dialog.install button')).toHaveText(['Only Jaap Counter', 'Full Kradexo (everything)', 'Close']);
+  await expect(page.locator('dialog.install button')).toHaveText(['Only Jaap Counter', 'All Devotional & festivals (category app)', 'Full Kradexo (everything)', 'Close']);
+  await page.locator('dialog.install button', { hasText: 'category app' }).click();
+  await expect(page).toHaveURL('/devotional?install=1');
+  await expect(page.locator('dialog.install button').first()).toHaveText('Install Kradexo Devotional & festivals');
+  for (const path of ['/devotional/jaap-counter', '/home/concrete-calculator']) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await expect(page.locator('.tool-header > *').last(), path).toHaveClass(/th-install/);
+  }
+  await page.goto('/devotional/jaap-counter', { waitUntil: 'networkidle' });
+  await page.locator('.th-install').click();
   await page.locator('dialog.install button', { hasText: 'Full Kradexo' }).click();
   await expect(page).toHaveURL('/?install=1');
   await expect(page.locator('dialog.install button').first()).toHaveText('Install Kradexo');

@@ -91,13 +91,14 @@
     head.className = 'tool-header';
     head.innerHTML = `<a class="th-btn back" href="${game ? '/games' : '/tools'}" aria-label="${game ? 'All games' : 'All tools'}">←<span>${game ? 'All games' : 'All tools'}</span></a>
       <span class="th-icon"></span><div class="th-name"><small>by <a href="/">Kradexo</a></small></div><p class="th-tagline"></p>
-      <button type="button" class="th-btn th-install" data-install aria-label="Install app">⤓<span>Install</span></button><a class="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a><span class="th-badge" title="What you type stays in your browser">Private · Local</span>`;
+      <a class="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a><span class="th-badge" title="What you type stays in your browser">Private · Local</span>`;
     const icon = main.querySelector('.hd-icon svg');
     if (icon) head.querySelector('.th-icon').append(icon); else head.querySelector('.th-icon').textContent = '♟';
     head.querySelector('.th-name').prepend(h1);
     head.querySelector('.th-tagline').textContent = lead?.textContent ?? '';
     const theme = document.querySelector('.site-header details.theme');
     if (theme) { theme.querySelector('summary').textContent = '◐'; head.append(theme); }
+    head.insertAdjacentHTML('beforeend', '<button type="button" class="th-btn th-install" data-install aria-label="Install app">⤓<span>Install</span></button>');
     main.querySelector('a.back')?.remove();
     (main.querySelector('.banner') ?? lead)?.remove();
     main.querySelector('.hd')?.remove();
