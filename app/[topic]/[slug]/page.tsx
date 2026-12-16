@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = GUIDES.find(x => x.slug === slug);
   const item = ITEMS.find(i => i.slug === slug);
   const meta = g ? pageMeta(g.title, g.description, guidePath(g)) : pageMeta(item!.name, `${item!.description}. Free, no sign-up, works in your browser.`, item!.href);
-  return { ...meta, manifest: `/manifests/${topic}.webmanifest` };
+  return { ...meta, manifest: `/manifests/${g ? topic : `tool-${slug}`}.webmanifest` };
 }
 
 export default async function Page({ params }: Params) {

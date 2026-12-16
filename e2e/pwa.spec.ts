@@ -50,30 +50,32 @@ test('guides link to their tool and back', async ({ page }) => {
   await expect(page).toHaveURL('/devotional/om-jai-jagdish-hare-aarti');
 });
 
-test('each topic installs the one Kradexo app, opening on that topic', async ({ page }) => {
+test('the full site, a category and a single tool are each installable as their own app', async ({ page }) => {
   test.setTimeout(90_000);
   const session = await page.context().newCDPSession(page);
-  for (const [path, start, name] of [['/', '/?from=app', 'Kradexo'], ['/devotional', '/devotional?from=app', 'Kradexo Devotional & festivals'], ['/devotional/jaap-counter', '/devotional?from=app', 'Kradexo Devotional & festivals'], ['/home/concrete-calculator', '/home?from=app', 'Kradexo Home projects'], ['/games/bagh-chal', '/games?from=app', 'Kradexo Games'], ['/games/nonogram', '/games?from=app', 'Kradexo Games']]) {
+  for (const [path, id, name] of [['/', '/', 'Kradexo'], ['/devotional', '/devotional', 'Kradexo Devotional & festivals'], ['/devotional/jaap-counter', '/devotional/jaap-counter', 'Jaap Counter'], ['/home/concrete-calculator', '/home/concrete-calculator', 'Concrete Calculator'], ['/games', '/games', 'Kradexo Games'], ['/games/bagh-chal', '/games/bagh-chal', 'Bagh Chal'], ['/games/nonogram', '/games/nonogram', 'Nonogram'], ['/developer/json-formatter', '/developer/json-formatter', 'JSON Formatter']]) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('link[rel=manifest]'), path).toHaveCount(1);
     // Chrome khud manifest padhkar kya samajhta hai
     const seen = await session.send('Page.getAppManifest') as { data: string; errors: unknown[] };
     expect(seen.errors, path).toEqual([]);
     const manifest = JSON.parse(seen.data);
-    expect([manifest.id, manifest.scope, manifest.start_url, manifest.name], path).toEqual(['/', '/', start, name]);
+    expect([manifest.id, manifest.scope, manifest.start_url, manifest.name], path).toEqual([id, id, `${id}?from=app`, name]);
     for (const icon of manifest.icons) expect((await page.request.get(icon.src)).status()).toBe(200);
-    for (const s of manifest.shortcuts) expect((await page.request.get(s.url)).status()).toBe(200);
+    for (const s of manifest.shortcuts ?? []) expect((await page.request.get(s.url)).status()).toBe(200);
   }
-  await page.goto('/devotional');
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.goto('/devotional/jaap-counter', { waitUntil: 'networkidle' });
   const { installabilityErrors } = await session.send('Page.getInstallabilityErrors') as { installabilityErrors: { errorId: string }[] };
   expect(installabilityErrors.map(e => e.errorId).filter(e => e !== 'in-incognito')).toEqual([]);
-  await page.locator('.site-footer [data-install]').click();
-  await expect(page.locator('dialog.install')).toBeVisible();
+  await page.locator('.th-install').click();
+  await expect(page.locator('dialog.install button')).toHaveText(['Only Jaap Counter', 'Full Kradexo (everything)', 'Close']);
+  await page.locator('dialog.install button', { hasText: 'Full Kradexo' }).click();
+  await expect(page).toHaveURL('/?install=1');
+  await expect(page.locator('dialog.install button').first()).toHaveText('Install Kradexo');
 });
 
 test('if the app opens on home anyway, it goes to the installed topic once', async ({ page }) => {
-  await page.goto('/devotional/jaap-counter', { waitUntil: 'networkidle' });
+  await page.goto('/devotional', { waitUntil: 'networkidle' });
   await page.evaluate(() => dispatchEvent(new Event('appinstalled')));
   expect(await page.evaluate(() => localStorage.getItem('kx-app-topic'))).toBe('devotional');
   await page.goto('/?from=app');

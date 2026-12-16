@@ -32,7 +32,7 @@ function apply(file, th, topic, slug) {
     .replace(/<!--kx-theme-->[\s\S]*?<!--\/kx-theme-->/g, '')
     .replace(/<!--kx-art-->[\s\S]*?<!--\/kx-art-->/g, '')
     .replace(/<!--kx-manifest-->[\s\S]*?<!--\/kx-manifest-->/g, '')
-    .replace('</head>', () => `<!--kx-manifest--><link rel="manifest" href="/manifests/${topic}.webmanifest"><!--/kx-manifest-->${head}</head>`)
+    .replace('</head>', () => `<!--kx-manifest--><link rel="manifest" href="/manifests/tool-${slug}.webmanifest"><!--/kx-manifest-->${head}</head>`)
     .replace(/<body[^>]*>/, m => m + body)
     .replace(/<!--kx-tool--><script>[\s\S]*?<\/script><!--\/kx-tool-->|<script src="\/static-tool\.js"><\/script>/g, '')
     // inline, taaki header pehle paint se pehle ban jaye (alag file laane mein page khisakta tha)

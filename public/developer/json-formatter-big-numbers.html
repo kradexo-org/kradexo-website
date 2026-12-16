@@ -22,8 +22,8 @@
     <!-- Fonts load without holding up the first paint; the page shows system fonts until they arrive. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
-    <script type="module" crossorigin src="/jf/assets/index-Dm1Fnh6a.js"></script>
-    <link rel="stylesheet" crossorigin href="/jf/assets/index-DW1sABXD.css">
+    <script type="module" crossorigin src="/jf/assets/index-C_uWQvJW.js"></script>
+    <link rel="stylesheet" crossorigin href="/jf/assets/index-DdQ7A4fN.css">
       <title>JSON Formatter for Big Numbers — Keeps Every Digit | Kradexo</title>
     <meta name="description" content="Format JSON with 64-bit IDs and long numbers without losing a digit, where JSON.parse would round them. Runs in your browser; your JSON is never uploaded." />
     <meta property="og:title" content="JSON Formatter for Big Numbers — Keeps Every Digit | Kradexo" />
@@ -43,7 +43,7 @@
     <meta property="og:image:alt" content="Kradexo JSON Formatter" />
     <meta name="twitter:image" content="https://kradexo.com/jf/og-image.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Big Number JSON Formatter","url":"https://kradexo.com/developer/json-formatter-big-numbers","description":"Format JSON with 64-bit IDs and long numbers without losing a digit, where JSON.parse would round them. Runs in your browser; your JSON is never uploaded.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kradexo","url":"https://kradexo.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kradexo","item":"https://kradexo.com/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://kradexo.com/developer"},{"@type":"ListItem","position":3,"name":"JSON Formatter","item":"https://kradexo.com/developer/json-formatter"},{"@type":"ListItem","position":4,"name":"Big Number JSON Formatter","item":"https://kradexo.com/developer/json-formatter-big-numbers"}]}]}</script>
-  </head>
+  <link rel="manifest" href="/manifests/developer.webmanifest"><script src="/install.js" defer></script></head>
   <body>
     <div id="root"><div style="min-height:100vh"><h1>Format JSON without rounding big numbers</h1><p>JavaScript rounds integers above 9007199254740991, so many online formatters silently change long IDs. This formatter keeps every digit when you beautify, view or copy your JSON.</p></div><section id="tips"><h2>Tips &amp; tricks</h2><ul><li>Press Repair to fix trailing commas, single quotes and unquoted keys in one go.</li><li>In the Tree tab, search for a key or value, then copy its JSONPath to use in your code.</li><li>Add ?url= and a link to the address to load JSON from that link.</li><li>Ctrl or ⌘ + O opens a file, and Ctrl or ⌘ + Z undoes the last action.</li></ul></section><h2>How to use Big Number JSON Formatter</h2><ol><li>Paste JSON with long numbers, such as 64-bit database IDs, into the Raw tab.</li><li>Press Beautify. The digits stay exactly as you pasted them.</li><li>Open Tree to browse the data; long numbers are shown in full there too.</li><li>In your own JavaScript, read such values as strings or BigInt, because JSON.parse rounds them.</li></ol><h2>Example</h2><h3>Before</h3><pre>{&quot;orderId&quot;:12345678901234567890}</pre><h3>After</h3><pre>{
   &quot;orderId&quot;: 12345678901234567890

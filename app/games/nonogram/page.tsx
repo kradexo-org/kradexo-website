@@ -9,7 +9,7 @@ import { TIPS } from '@/lib/tips';
 const title = 'Nonogram: Free Online Picture Logic Puzzles';
 export const metadata: Metadata = {
   ...pageMeta(title, 'Play free nonogram (picross) puzzles in your browser. Use the row and column numbers to reveal a hidden picture. No sign-up.', '/games/nonogram'),
-  manifest: '/manifests/games.webmanifest',
+  manifest: '/manifests/tool-nonogram.webmanifest',
   title: { absolute: title },
 };
 
