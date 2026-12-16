@@ -30,16 +30,17 @@ for (const width of [390, 1280]) {
   });
 }
 
-// Tools, Games, Guides pehli screen par hi dikhne chahiye (scroll ke bina).
+// Quick links aur Popular cards pehli screen mein hi dikhne chahiye (scroll ke bina).
 for (const [width, height] of [[390, 844], [1280, 720]]) {
-  test(`type cards are in the first screen at ${width}x${height}`, async ({ page }) => {
+  test(`quick links and popular tools are in the first screen at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/', { waitUntil: 'networkidle' });
-    for (const name of ['Tools', 'Games', 'Blogs']) {
-      const card = page.locator('.type-cards a', { hasText: new RegExp(`^${name}`) });
-      await expect(card, name).toBeVisible();
-      const box = await card.boundingBox();
-      expect(box!.y + box!.height, `${name} bottom`).toBeLessThanOrEqual(height);
+    const chips = page.locator('.hero .quick a');
+    await expect(chips).toHaveCount(6);
+    for (const chip of await chips.all()) {
+      const box = await chip.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(height);
     }
+    expect((await page.locator('.popular .card').first().boundingBox())!.y).toBeLessThan(height);
   });
 }
