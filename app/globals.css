@@ -322,3 +322,20 @@ section.group:has(>.group-title){padding:4px 16px 18px;margin-top:22px;border-ra
 .views .tile small{align-self:start;color:var(--muted)}
 .views .tile .glyph{display:none}
 @media(max-width:600px){.views .view-topic .tile{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding:8px}.views .view-topic .tile .dot{width:32px;height:32px;border-radius:10px}.views .view-topic .tile b{font-size:.84rem}.views .view-topic .tile small{display:none}.views .view-topic .tile b{grid-row:1/3;align-self:center}}
+/* cards ka naya roop: upar icon, neeche naam aur do line jaankari */
+.tool-card.card{flex-direction:column;gap:12px;height:100%;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--to) 9%,var(--card)),var(--card) 55%)}
+.tool-card.card>span:last-child{display:flex;flex-direction:column;flex:1;min-width:0}
+.tool-card.card .icon.tinted{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--from),var(--to));box-shadow:0 8px 16px -8px var(--to)}
+.tool-card.card h3{margin:0;font-size:1.02rem;line-height:1.3}
+.tool-card.card p{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tool-card.card .label{position:absolute;top:16px;right:14px;max-width:calc(100% - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--to) 14%,var(--card));color:var(--ink);font-size:.68rem}
+.tool-card.card::after{content:"→";position:absolute;right:16px;bottom:12px;font-weight:700;color:var(--ink);opacity:0;transform:translateX(-6px);transition:.2s}
+a.tool-card.card:hover::after,a.tool-card.card:focus-visible::after{opacity:1;transform:none}
+.tool-card.card .ext{margin-top:8px}
+.views .view-topic .tile{position:relative;padding:14px;padding-right:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--to) 11%,var(--card)),var(--card) 65%);border-color:color-mix(in srgb,var(--to) 22%,var(--line))}
+.views .view-topic .tile::after{content:"›";position:absolute;right:11px;top:50%;translate:0 -52%;font-size:1.3rem;color:var(--muted);transition:.2s}
+.views .view-topic .tile:hover::after{color:var(--ink);translate:3px -52%}
+.views .view-topic .tile .dot{box-shadow:0 8px 14px -8px var(--to)}
+@media(max-width:600px){.views .view-topic .tile{padding:9px 20px 9px 9px}.views .view-topic .tile::after{right:7px}}
+/* phone par card chhota: icon baayein, label naam ke upar */
+@media(max-width:600px){.tool-card.card{flex-direction:row;padding:12px;gap:12px}.tool-card.card .label{position:static;align-self:flex-start;max-width:100%;margin-bottom:5px}.tool-card.card::after{opacity:.6;transform:none}.tool-card.card p{padding-right:14px}}
