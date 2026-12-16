@@ -32,6 +32,11 @@ export default function Home() {
   const tools = ENTRIES.filter(e => e.type === 'tool');
   const guides = ENTRIES.filter(e => e.type === 'guide');
   const games = ENTRIES.filter(e => e.type === 'game');
+  const TYPES = [
+    { href: '/tools', name: 'Tools', count: tools.length, icon: 'sigma', note: 'Calculators, more', colours: tint('tools', 'developer') },
+    { href: '/games', name: 'Games', count: games.length, icon: 'game', note: games.map(e => e.name).join(', '), colours: tint('games') },
+    { href: '/blogs', name: 'Blogs', count: guides.length, icon: 'text', note: 'How-to, aarti and recipes', colours: tint('tools', 'kitchen') },
+  ];
   return (
     <>
       <section className="hero">
@@ -48,6 +53,9 @@ export default function Home() {
               <span>Search tools, games and blogs</span><kbd>Ctrl K</kbd>
             </button>
           </span>
+          <ul className="summary" aria-label="What is on Kradexo">
+            {TYPES.map(t => <li key={t.name}><a href={t.href} style={t.colours}><span className="dot"><Icon name={t.icon} /></span><span><b>{t.count} {t.name}</b><small>{t.note}</small></span></a></li>)}
+          </ul>
           <ul className="quick" aria-label="Quick links">
             {QUICK.map(([slug, label]) => <li key={slug}><a className="chip" href={bySlug(slug).href}><Icon name={bySlug(slug).icon} />{label}</a></li>)}
           </ul>

@@ -37,6 +37,7 @@ for (const [width, height] of [[390, 844], [1280, 720]]) {
     await page.goto('/', { waitUntil: 'networkidle' });
     const chips = page.locator('.hero .quick a');
     await expect(chips).toHaveCount(6);
+    await expect(page.locator('.hero .summary a b')).toHaveText([/^\d+ Tools$/, /^\d+ Games$/, /^\d+ Blogs$/]);
     for (const chip of await chips.all()) {
       const box = await chip.boundingBox();
       expect(box!.y + box!.height).toBeLessThanOrEqual(height);

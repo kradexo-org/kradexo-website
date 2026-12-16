@@ -357,3 +357,11 @@ a.tool-card.card:hover::after,a.tool-card.card:focus-visible::after{opacity:1;tr
 .quick .chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);background:var(--card)}
 .quick .chip svg{width:16px;height:16px;color:var(--accent)}
 .quick .chip:hover{border-color:var(--cyan)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:14px auto 0;padding:0;list-style:none;text-align:left}
+.summary a{display:flex;align-items:center;gap:10px;height:100%;padding:9px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--to) 30%,var(--line));background:color-mix(in srgb,var(--to) 9%,var(--card));color:var(--ink);text-decoration:none;transition:.2s}
+.summary a:hover{border-color:var(--to);transform:translateY(-2px);text-decoration:none}
+.summary .dot{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--from),var(--to))}
+.summary .dot svg{width:18px;height:18px}
+.summary a>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.summary small{color:var(--muted);font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.summary{gap:6px}.summary a{flex-direction:column;gap:4px;padding:8px 4px;text-align:center}.summary b{font-size:.86rem}.summary small{display:none}}
