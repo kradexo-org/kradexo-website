@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { default: `Kradexo - ${SITE.tagline}`, template: '%s - Kradexo' },
   description: SITE.description,
   manifest: '/manifest.webmanifest',
-  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }, { url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
 };
 
 export const viewport = { themeColor: '#0a0f1c' };

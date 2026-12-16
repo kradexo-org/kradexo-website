@@ -12,7 +12,6 @@ const n = (i: number) => ({ '--i': i }) as CSSProperties;
 const tint = (section: string, topic?: string, group?: string) => groupColours(section, topic, group) as CSSProperties;
 const POPULAR = ['concrete', 'paint', 'board-and-batten', 'json-formatter', 'jaap-counter', 'bagh-chal', 'sooji-halwa-recipe', 'sip-calculator'];
 // Naya item jodo to yahan upar likho.
-const QUICK = [['concrete', 'Concrete'], ['json-formatter', 'JSON'], ['sip-calculator', 'SIP'], ['paint', 'Paint'], ['jaap-counter', 'Jaap'], ['bagh-chal', 'Bagh Chal']];
 const NEWEST = ['om-jai-jagdish-hare-aarti', 'nonogram', 'password-generator', 'spin-wheel'];
 const FLOATING = ['slab', 'braces', 'diya', 'rupee', 'leaf', 'game'];
 const bySlug = (slug: string) => ENTRIES.find(e => e.slug === slug)!;
@@ -55,9 +54,6 @@ export default function Home() {
           </span>
           <ul className="summary" aria-label="What is on Kradexo">
             {TYPES.map(t => <li key={t.name}><a href={t.href} style={t.colours}><span className="dot"><Icon name={t.icon} /></span><span><b>{t.count} {t.name}</b><small>{t.note}</small></span></a></li>)}
-          </ul>
-          <ul className="quick" aria-label="Quick links">
-            {QUICK.map(([slug, label]) => <li key={slug}><a className="chip" href={bySlug(slug).href}><Icon name={bySlug(slug).icon} />{label}</a></li>)}
           </ul>
         </div>
       </section>
