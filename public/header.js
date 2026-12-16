@@ -16,7 +16,9 @@
     kind = k;
     dialog.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === k)));
   }
-  async function open(start = '') {
+  // Games ya Blogs page par search usi type se shuru ho
+  const here = () => ({ '/tools': 'tool', '/games': 'game', '/blogs': 'guide' })[location.pathname.replace(/\/$/, '')] ?? '';
+  async function open(start = here()) {
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'finder';
@@ -103,7 +105,7 @@
     const set = e.target.closest('[data-theme-set]');
     if (set) { const menu = set.closest('details'); menu.open = false; choose(set.dataset.themeSet, menu); }
     const finder = e.target.closest('[data-search]');
-    if (finder) open(finder.dataset.search);
+    if (finder) open(['tool', 'game', 'guide'].includes(finder.dataset.search) ? finder.dataset.search : here());
     document.querySelectorAll('.site-bar > details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
   document.addEventListener('keydown', (e) => {

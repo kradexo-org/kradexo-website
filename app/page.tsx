@@ -53,9 +53,6 @@ export default function Home() {
               <span>Search tools, games and blogs</span><kbd>Ctrl K</kbd>
             </button>
           </span>
-          <div className="tabs-row" role="group" aria-label="Search by type">
-            {[['tool', 'Tools'], ['game', 'Games'], ['guide', 'Blogs']].map(([k, label]) => <button key={k} type="button" className="chip" data-search={k}>{label}</button>)}
-          </div>
           <ul className="type-cards" aria-label="What is on Kradexo">
             {TYPES.map(t => <li key={t.name}><a className="tile" href={t.href} style={t.colours}><span className="dot"><Icon name={t.icon} /></span><b>{t.name}</b><small className="pv">{t.note}</small></a></li>)}
           </ul>

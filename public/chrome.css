@@ -304,3 +304,5 @@ section.group:has(>.group-title){background:none;border:0;border-radius:0;box-sh
 .top .kind-tabs{flex-wrap:wrap;overflow:visible}
 .directory-top .pick select{font:inherit;font-size:.9rem;font-weight:600;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* home par search ek hi: hero wala */
+body:has(.hero-search) .site-header .site-search{display:none}

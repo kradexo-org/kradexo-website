@@ -72,15 +72,21 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
 
-    test('hero search tabs filter by type', async ({ page }) => {
+    test('home has one search, and Games/Blogs pages search their own type', async ({ page }) => {
       await page.goto('/');
-      await page.locator('.tabs-row button', { hasText: 'Games' }).click();
+      await expect(page.locator('.site-header .site-search')).toBeHidden();
+      await expect(page.locator('[data-search]:visible')).toHaveCount(1);
+      await page.locator('.hero-search').click();
+      await page.locator('dialog.finder [data-kind=game]').click();
       await expect(page.locator('dialog.finder li a')).toHaveCount(2);
-      await page.locator('dialog.finder [data-kind=guide]').click();
-      await expect(page.locator('dialog.finder li a')).toHaveCount(3);
       await page.locator('dialog.finder [data-kind=tool]').click();
       await page.locator('dialog.finder input').fill('jaap');
       await expect(page.locator('dialog.finder li a')).toHaveCount(1);
+      for (const [path, kind] of [['/games', 'game'], ['/blogs', 'guide']]) {
+        await page.goto(path);
+        await page.locator('.site-header [data-search]').click();
+        await expect(page.locator(`dialog.finder [data-kind=${kind}]`)).toHaveAttribute('aria-pressed', 'true');
+      }
     });
 
     test('Tools menu lists every live topic and opens one', async ({ page }) => {
