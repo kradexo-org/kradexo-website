@@ -5,6 +5,7 @@ import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Themed } from '@/components/Themed';
 import { Banner } from '@/components/Banner';
 import { Shelves, slugId } from '@/components/Shelves';
+import { JumpSelect } from '@/components/JumpSelect';
 import { GAME_SHELVES } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function Page() {
         <Banner section="games" scene3d><h1>Games</h1><p className="lead">Free games that run in your browser. More are on the way.</p>
           <ul className="badges"><li className="act"><button type="button" data-install>Install app</button></li></ul>
         </Banner>
-        <nav className="chips kind-tabs" aria-label="Shelves">{shelves.map(g => <a key={g} className="chip" href={`#${slugId(g)}`}>{g}</a>)}</nav>
+        <JumpSelect label="Game type" all="All games" options={shelves.map(g => ({ name: g, href: slugId(g) }))} />
       </div></section>
       <div className="container">
         <Shelves section="games" entries={games} />

@@ -5,6 +5,7 @@ import { LIVE_TOPICS } from '@/lib/site';
 import { groupColours } from '@/lib/themes';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Themed } from '@/components/Themed';
+import { JumpSelect } from '@/components/JumpSelect';
 import { EntryCard } from '@/components/EntryCard';
 
 export const metadata = pageMeta('Blogs', 'Short, practical blogs from Kradexo that go with our free tools: home projects, kitchen and devotional.', '/blogs');
@@ -20,7 +21,7 @@ export default function Page() {
         <Breadcrumbs trail={[{ name: 'Blogs', href: '/blogs' }]} />
         <h1>Blogs</h1>
         <p className="lead">Short, practical reading that goes with our tools.</p>
-        <nav className="chips kind-tabs" aria-label="Topic">{topics.map(t => <a key={t} className="chip" href={`#${t}`}>{topicOf(t).name}</a>)}</nav>
+        <JumpSelect label="Topic" all="All topics" options={topics.map(t => ({ name: topicOf(t).name, href: t }))} />
       </div></section>
       <div className="container blog-list">
         {topics.map(t => (

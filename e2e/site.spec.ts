@@ -56,6 +56,23 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       }
     });
 
+    test('home switches between a topic view and a type view', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('.view-type')).toBeHidden();
+      await page.locator('.view-switch label', { hasText: 'By type' }).click();
+      await expect(page.locator('.view-type h2')).toHaveText(['Tools', 'Games', 'Blogs']);
+      await expect(page.locator('.view-topic')).toBeHidden();
+    });
+
+    test('games and blogs jump to a section from the same kind of dropdown as tools', async ({ page }) => {
+      await page.goto('/games');
+      await page.locator('.top select').selectOption({ label: 'Board' });
+      await expect(page).toHaveURL(/#board$/);
+      await page.goto('/blogs');
+      await page.locator('.top select').selectOption({ label: 'Kitchen & recipes' });
+      await expect(page).toHaveURL(/#kitchen$/);
+    });
+
     test('home shows topics right away, and the header menus all work the same way', async ({ page }) => {
       await page.goto('/');
       await expect(page.locator('.topics-grid b')).toHaveText(['Games', ...TOPIC_NAMES]);

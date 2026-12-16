@@ -60,6 +60,12 @@ export default function Home() {
       </section>
 
       <div className="views container">
+        <fieldset className="view-switch">
+          <legend className="vh">Browse</legend>
+          <label><input type="radio" name="view" id="view-topic" defaultChecked />By topic</label>
+          <label><input type="radio" name="view" id="view-type" />By type</label>
+        </fieldset>
+
         <section className="view view-topic block">
           <h2>Pick a topic</h2>
           <ul className="tiles topics-grid">
@@ -68,6 +74,27 @@ export default function Home() {
           </ul>
         </section>
 
+        <div className="view view-type">
+          <fieldset className="type-tabs">
+            <legend className="vh">Type</legend>
+            <label><input type="radio" name="vt" id="vt-tools" defaultChecked />Tools</label>
+            <label><input type="radio" name="vt" id="vt-games" />Games</label>
+            <label><input type="radio" name="vt" id="vt-guides" />Blogs</label>
+          </fieldset>
+          <section className="block vt vt-tools">
+            <Head title="Tools" href="/tools" label="All tools" />
+            <ul className="chips group-links">{LIVE_TOPICS.map(t => <li key={t}><a className="chip" href={TOPICS[t].href}>{TOPICS[t].name}</a></li>)}</ul>
+            <div className="grid">{tools.filter(e => POPULAR.includes(e.slug)).map(e => <EntryCard key={e.href} entry={e} />)}</div>
+          </section>
+          <section className="block vt vt-games">
+            <Head title="Games" href="/games" label="All games" />
+            <ul className="tiles">{ENTRIES.filter(e => e.type === 'game').map(entryTile)}</ul>
+          </section>
+          <section className="block vt vt-guides">
+            <Head title="Blogs" href="/blogs" label="All blogs" />
+            <ul className="tiles">{guides.map(entryTile)}</ul>
+          </section>
+        </div>
       </div>
 
       <section className="container block">
