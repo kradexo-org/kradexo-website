@@ -14,18 +14,15 @@ function ImageConvert({ from, to }: { from: Kind; to: Kind }) {
   const [busy, setBusy] = useState('');
   const run = useRef(0);
   const made = useRef<Out[]>([]);
+  const queue = useRef(Promise.resolve());
 
-  const convert = async (list: FileList | null) => {
-    if (!list?.length) return;
-    const id = ++run.current;
-    const picked = Array.from(list).slice(0, MAX);
-    made.current.forEach(f => URL.revokeObjectURL(f.url));
-    made.current = [];
-    setFiles([]);
-    setNote('');
+  // Har baar chuni hui files pehle wali list mein judti hain
+  const addBatch = async (list: File[], id: number) => {
+    const picked = list.slice(0, MAX - made.current.length);
     const failed: string[] = [];
-    const used = new Set<string>();
+    const used = new Set(made.current.map(f => f.name.toLowerCase()));
     for (const [i, file] of picked.entries()) {
+      if (id !== run.current) return;
       setBusy(`Converting ${i + 1} of ${picked.length}…`);
       try {
         const image = await createImageBitmap(file);
@@ -49,12 +46,28 @@ function ImageConvert({ from, to }: { from: Kind; to: Kind }) {
         failed.push(file.name);
       }
     }
-    if (id !== run.current) return;
     setBusy('');
     setNote([
       failed.length ? `Could not read ${failed.join(', ')}. Is it a ${from} image?` : '',
-      list.length > MAX ? `Only the first ${MAX} files were converted.` : '',
+      list.length > picked.length ? `The list holds ${MAX} files. Clear it to add more.` : '',
     ].filter(Boolean).join(' '));
+  };
+
+  const convert = (list: FileList | null) => {
+    const picked = Array.from(list ?? []); // input khaali karne se pehle copy
+    if (!picked.length) return;
+    const id = run.current;
+    setNote('');
+    queue.current = queue.current.then(() => addBatch(picked, id));
+  };
+
+  const clear = () => {
+    run.current++;
+    made.current.forEach(f => URL.revokeObjectURL(f.url));
+    made.current = [];
+    setFiles([]);
+    setNote('');
+    setBusy('');
   };
 
   const downloadAll = async () => {
@@ -70,9 +83,11 @@ function ImageConvert({ from, to }: { from: Kind; to: Kind }) {
     <div className="tool-box">
       <label className="drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); convert(e.dataTransfer.files); }}>
         Choose or drop {from} images (one or up to {MAX})
-        <input type="file" accept={from === 'JPG' ? 'image/jpeg' : 'image/png'} multiple onChange={e => convert(e.target.files)} />
+        <input type="file" accept={from === 'JPG' ? 'image/jpeg' : 'image/png'} multiple onChange={e => { convert(e.target.files); e.target.value = ''; }} />
+        <small>Select several together with Ctrl or Shift (long press on a phone), or add more in another go.</small>
       </label>
       {files.length > 1 && !busy && <button type="button" className="tap" onClick={downloadAll}>Download all<small>{files.length} files in one ZIP</small></button>}
+      {files.length > 0 && <button type="button" className="chip" onClick={clear}>Clear list ({files.length})</button>}
       <div className="result" role="status" aria-live="polite">
         {busy && <p className="hint">{busy}</p>}
         {note && <p className="hint">{note}</p>}

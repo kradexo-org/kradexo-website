@@ -56,6 +56,10 @@ test('converter, counter, wheel and title checker work in the page', async ({ pa
   const bytes = require('fs').readFileSync(await zipped.path());
   expect(bytes.subarray(0, 4).toString('latin1')).toBe('PK\x03\x04');
   expect(bytes.readUInt16LE(bytes.length - 12)).toBe(2);
+  await page.locator('input[type=file]').setInputFiles({ name: 'more.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByRole('link', { name: 'Download JPG' })).toHaveCount(3);
+  await page.getByRole('button', { name: /Clear list/ }).click();
+  await expect(page.getByRole('link', { name: 'Download JPG' })).toHaveCount(0);
 
   await page.goto('/devotional/jaap-counter');
   await page.locator('.tap').click();
