@@ -26,6 +26,7 @@ export const ILLUS: Record<string, string> = {
   'password-generator': `<g class="w">${d('M34 46V32a16 16 0 0 1 32 0v14')}${r(24, 46, 52, 40, 'f')}</g>${t(32, 72, '✱✱✱', 14, 'k')}`,
   'percentage-calculator': `<g class="s">${c(50, 50, 34, 'd')}</g>${t(34, 64, '%', 40, 'b')}`,
   'jpg-to-png-converter': `${r(8, 22, 38, 46, 'f')}${t(14, 52, 'JPG', 13)}${r(54, 36, 38, 46)}${t(60, 66, 'PNG', 13)}<g class="b">${d('M46 30h18l-7-7m7 7l-7 7')}</g>`,
+  'png-to-jpg-converter': `${r(8, 22, 38, 46, 'f')}${t(14, 52, 'PNG', 13)}${r(54, 36, 38, 46)}${t(60, 66, 'JPG', 13)}<g class="b">${d('M46 30h18l-7-7m7 7l-7 7')}</g>`,
   'cgpa-to-percentage-calculator': `<g class="b">${d('M50 22L10 40l40 18 40-18z', 'f')}${d('M28 50v18c12 10 32 10 44 0V50')}</g>${d('M90 40v24', 'd')}${t(34, 96, '9.5', 16)}`,
   'jaap-counter': `<g class="s">${ring(18, 36, 4)}</g>${d('M32 58q18 16 36 0z', 'f')}<g class="w">${d('M50 30c10 12 10 24 0 24s-10-12 0-24z', 'f k')}</g>`,
   'number-to-words-indian': `${t(16, 40, '₹ 1,25,000', 16)}<g class="b">${d('M50 46v14m-7-7l7 7 7-7')}</g>${d('M14 72h72', 'd')}${d('M20 84h54', 'd')}`,

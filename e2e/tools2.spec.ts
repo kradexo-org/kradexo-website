@@ -47,6 +47,16 @@ test('converter, counter, wheel and title checker work in the page', async ({ pa
   await page.locator('input[type=file]').setInputFiles({ name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpg, 'base64') });
   await expect(page.getByRole('link', { name: 'Download PNG' })).toHaveAttribute('download', 'photo.png');
 
+  await page.goto('/files/png-to-jpg-converter');
+  const png = Buffer.from(await page.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 8; c.getContext('2d')!.fillRect(0, 0, 4, 4); return c.toDataURL('image/png').split(',')[1]; }), 'base64');
+  await page.locator('input[type=file]').setInputFiles(['shot.png', 'shot.png'].map(name => ({ name, mimeType: 'image/png', buffer: png })));
+  await expect(page.getByRole('link', { name: 'Download JPG' })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'Download JPG' }).nth(1)).toHaveAttribute('download', 'shot-2.jpg');
+  const [zipped] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Download all/ }).click()]);
+  const bytes = require('fs').readFileSync(await zipped.path());
+  expect(bytes.subarray(0, 4).toString('latin1')).toBe('PK\x03\x04');
+  expect(bytes.readUInt16LE(bytes.length - 12)).toBe(2);
+
   await page.goto('/devotional/jaap-counter');
   await page.locator('.tap').click();
   await page.locator('.tap').click();

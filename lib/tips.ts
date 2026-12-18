@@ -106,6 +106,11 @@ export const TIPS: Record<string, string[]> = {
     'PNG files are bigger for photos. Use PNG for screenshots, logos and anything with sharp edges or transparency.',
     'Keep the original JPG. If a form needs a small file, the JPG is usually the better choice.',
   ],
+  'png-to-jpg-converter': [
+    'JPG has no transparency, so see-through areas of a PNG become white.',
+    'JPG makes photos much smaller. For screenshots with small text, logos and line art, PNG stays sharper.',
+    'Converting many files? Use Download all to get them in one ZIP. Keep your PNG originals.',
+  ],
   'cgpa-to-percentage-calculator': [
     'The rule differs by board and university. CBSE multiplies CGPA by 9.5, but many universities have their own formula.',
     'For an admission or a job form, use the formula printed on your marksheet or in the notice, not a general one.',
