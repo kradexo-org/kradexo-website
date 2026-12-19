@@ -60,6 +60,21 @@ export const ARTICLES: Record<string, Article> = {
     ],
     sources: [['ICMR-NIN Dietary Guidelines for Indians', 'https://nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf']],
   },
+  'markdown-previewer': {
+    lead: 'Write Markdown and see it rendered as you type. Export it as HTML or PDF, or save the .md file. Nothing leaves your device.',
+    how: [
+      'Type or paste Markdown on the left. The preview on the right follows as you type and scrolls with you. Switch to Write or Preview to give one side the whole width.',
+      'It supports GitHub-flavoured Markdown: tables, task lists, strikethrough, autolinks and fenced code blocks with colours for common languages. A code block marked mermaid becomes a diagram.',
+      'Use the buttons or Ctrl/⌘ + B, I and K for bold, italic and links. Open a .md file or drop one on the editor. Your draft is saved in this browser as you type.',
+      'Save the .md file, export a standalone HTML page, copy the HTML, or print to PDF. Pick the GitHub, Plain or Dark style first; exports keep it.',
+    ],
+    faq: [
+      ['Is my text uploaded?', 'No. Rendering, saving and exporting all happen in your browser.'],
+      ['Is pasted HTML safe?', 'Scripts, event handlers and javascript: links are removed before the preview shows.'],
+      ['Why does my diagram show an error?', 'The mermaid code has a mistake. Check the first line, such as graph LR or sequenceDiagram.'],
+      ['How do I get a PDF?', 'Press Export PDF and choose Save as PDF in the print window.'],
+    ],
+  },
   'password-generator': {
     lead: 'Choose a length and what to include. A new password is made on your device.',
     how: [

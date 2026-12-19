@@ -320,9 +320,9 @@ test('every nonogram has exactly one solution', () => {
 
 test('thin pages stay out of Google, and the home page shows no small counts', async ({ page }) => {
   const paths = await sitemapPaths(page);
-  expect(paths).not.toContain('/developer');
-  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/bagh-chal', '/games/nonogram', '/home']));
-  await page.goto('/developer');
+  expect(paths).not.toContain('/files');
+  expect(paths).toEqual(expect.arrayContaining(['/games', '/games/bagh-chal', '/games/nonogram', '/home', '/developer']));
+  await page.goto('/files');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await page.goto('/games/nonogram');
   await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
