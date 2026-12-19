@@ -73,6 +73,8 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'spin-wheel': { motifs: ['star', 'balloon', 'dice'], anim: 'drift', glyphs: '★ ? ● ▲', scene: 'orbit' },
   'multiplication-table': { motifs: ['blocks', 'balloon', 'star', 'sigma'], glyphs: '× 2 = 9' },
   'password-generator': { motifs: ['lock'], anim: 'drift' },
+  'qr-code-generator': { anim: 'drift', glyphs: '▦ ▪ ◼ ▫' },
+  'qr-code-scanner': { anim: 'drift', glyphs: '▦ ◎ ▪ ⌖' },
   'recipe-scaler': { motifs: ['pot', 'flame'] },
 };
 

@@ -60,6 +60,35 @@ export const ARTICLES: Record<string, Article> = {
     ],
     sources: [['ICMR-NIN Dietary Guidelines for Indians', 'https://nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf']],
   },
+  'qr-code-generator': {
+    lead: 'Make a QR code for a link, Wi-Fi, contact, email, SMS or phone number. Change colours, add a logo and download PNG, SVG or PDF. Nothing is uploaded.',
+    how: [
+      'Pick what the code should do and fill in the form. The code updates as you type, and a scan test reads it back so you know it works before you print it.',
+      'Error correction lets a damaged or partly covered code still scan: L is the smallest, H survives about 30% damage and is needed under a logo. The quiet zone is the plain border scanners need; keep at least 4 modules.',
+      'Download PNG for screens and chat, SVG for print and design tools, or PDF for a print shop. Copy the image or share it straight from your phone.',
+      'For many codes, switch to Batch and paste a list or open a CSV: content first, an optional file name second. You get every code in one ZIP.',
+    ],
+    faq: [
+      ['Do these QR codes expire?', 'No. The content is inside the code itself, with no tracking link, so it works for as long as the link or details do.'],
+      ['Is my Wi-Fi password sent anywhere?', 'No. Codes are made in your browser, and passwords are never kept in Recent codes.'],
+      ['Why does the scan test fail?', 'The colours are too close, the logo is too big, or the level is too low. Use dark on light, a smaller logo, or level H.'],
+      ['How big should I print it?', 'At least 2 cm wide. For posters, make it about a tenth of the scanning distance.'],
+    ],
+  },
+  'qr-code-scanner': {
+    lead: 'Scan a QR code with your camera, or read one from a photo or screenshot. It works in the browser with no app, and nothing is uploaded.',
+    how: [
+      'Press Scan with camera and allow camera access. Hold the code steady in the frame; it is read as soon as it is sharp. On a computer, upload, drop or paste a picture instead.',
+      'The tool shows what kind of code it is. Links, Wi-Fi networks, contact cards, email, SMS and phone codes are split into their parts, so you can copy a Wi-Fi password or check a link before opening it.',
+      'Your browser\'s own reader is used when it has one, with a built-in reader as backup, so it works on most phones and computers.',
+    ],
+    faq: [
+      ['Is it safe to scan unknown codes?', 'Reading a code is safe; opening it may not be. Check the address shown before you open a link.'],
+      ['Why is no code found?', 'The picture is blurred, too small, or cuts off the border. Move closer and keep the whole code in view.'],
+      ['Does it read barcodes?', 'It reads QR codes only.'],
+      ['Are photos uploaded?', 'No. Camera frames and images are read on your device.'],
+    ],
+  },
   'password-generator': {
     lead: 'Choose a length and what to include. A new password is made on your device.',
     how: [
