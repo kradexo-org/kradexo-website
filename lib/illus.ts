@@ -23,6 +23,7 @@ export const ILLUS: Record<string, string> = {
   'remove-line-breaks': `${d('M14 26h60', 'd')}${d('M14 40h46', 'd')}${d('M14 54h64', 'd')}<g class="b">${d('M80 62v10H30l10-8m-10 8l10 8')}</g>`,
   'sip-calculator': `${r(12, 66, 14, 18, 'f g')}${r(32, 54, 14, 30, 'f g', 0.3)}${r(52, 40, 14, 44, 'f g', 0.6)}${r(72, 22, 14, 62, 'f g', 0.9)}${d('M14 52L40 38l18 6L84 10m-14 0h14v14', 'd')}`,
   'water-intake-calculator': `${d('M28 24l8 62h28l8-62z')}${d('M33 54q9-7 17 0t17 0l-4 30H37z', 'f k')}<g class="b">${d('M50 6c6 9 8 12 8 16a8 8 0 0 1-16 0c0-4 2-7 8-16z', 'f')}</g>`,
+  'aes-encryption-decryption': `<g class="w">${d('M38 44V34a12 12 0 0 1 24 0v10')}${r(30, 44, 40, 32, 'f')}</g>${t(8, 30, '01', 12, 'k')}${t(76, 30, '10', 12, 'k')}${t(14, 92, 'AES', 14)}${d('M58 88h28l-6-6m6 6l-6 6', 'd')}`,
   'password-generator': `<g class="w">${d('M34 46V32a16 16 0 0 1 32 0v14')}${r(24, 46, 52, 40, 'f')}</g>${t(32, 72, '✱✱✱', 14, 'k')}`,
   'percentage-calculator': `<g class="s">${c(50, 50, 34, 'd')}</g>${t(34, 64, '%', 40, 'b')}`,
   'jpg-to-png-converter': `${r(8, 22, 38, 46, 'f')}${t(14, 52, 'JPG', 13)}${r(54, 36, 38, 46)}${t(60, 66, 'PNG', 13)}<g class="b">${d('M46 30h18l-7-7m7 7l-7 7')}</g>`,

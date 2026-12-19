@@ -3,6 +3,7 @@
 export type ToolMeta = [topic: string, slug: string, group: string, name: string, description: string, words: string];
 
 export const TOOL_META: ToolMeta[] = [
+  ['developer', 'aes-encryption-decryption', 'Encode', 'AES Encryption & Decryption', 'Encrypt and decrypt text or files with AES: GCM, CBC, CTR, ECB, 128 to 256-bit keys', 'aes-256 aes-128 gcm cbc cipher encrypt decrypt iv key crypto'],
   ['developer', 'unix-timestamp-converter', 'Convert', 'Unix Timestamp Converter', 'Turn a Unix timestamp into a readable date and back', 'epoch time date'],
   ['text', 'remove-line-breaks', 'Clean up', 'Remove Line Breaks', 'Join broken lines from PDFs and emails into clean paragraphs', 'newline paragraph pdf copy'],
   ['money', 'sip-calculator', 'Invest', 'SIP Calculator', 'Estimate what a monthly SIP in rupees can grow to', 'mutual fund investment return'],

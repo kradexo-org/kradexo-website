@@ -210,6 +210,29 @@ body:has(.game-page) .tools-menu,body:has(.game-page) .navlink{display:none}
 .result dt{color:var(--muted)}
 .result dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
 .out{margin-bottom:10px}
+.aes .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.aes-gap{flex:1}
+.aes-secret{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.aes-secret-head,.aes-secret-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.aes-secret-head label{font-weight:600;font-size:.9rem;color:var(--muted)}
+.aes .aes-secret textarea{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;letter-spacing:.02em;resize:none;min-height:0;word-break:break-all;field-sizing:content}
+.aes .aes-secret textarea::placeholder{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.aes .aes-secret textarea:disabled{opacity:.6;cursor:not-allowed}
+.aes-secret-foot .chip{white-space:nowrap}
+.aes-seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.aes-seg button{font:inherit;font-size:.8rem;font-weight:600;padding:3px 12px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}
+.aes-seg button:hover{color:var(--ink)}
+.aes-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.aes .fields small{font-weight:400;color:var(--muted)}
+.aes .aes-warn{color:#b45309}
+.aes .aes-ok{color:#15803d}
+[data-theme=dark] .aes .aes-ok{color:#4ade80}
+[data-theme=dark] .aes .aes-warn{color:#fbbf24}
+.aes-drop{margin-top:14px}
+.aes-after{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aes-after .hint{flex-basis:100%;margin:4px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.aes .tap:disabled{opacity:.6;cursor:wait}
+.aes input:disabled{opacity:.5}
 .out pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px;padding:12px;border-radius:10px;border:1px dashed var(--line);font:inherit;max-height:340px;overflow:auto}
 .topics .panel-topic.home{grid-column:1/-1}
 @media(max-width:640px){.topic-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.topic-chips .chip{white-space:nowrap}}
