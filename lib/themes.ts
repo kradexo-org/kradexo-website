@@ -74,6 +74,7 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'multiplication-table': { motifs: ['blocks', 'balloon', 'star', 'sigma'], glyphs: '× 2 = 9' },
   'password-generator': { motifs: ['lock'], anim: 'drift' },
   'markdown-previewer': { anim: 'drift', glyphs: '# * > `' },
+  'aes-encryption-decryption': { motifs: ['lock'], anim: 'drift', glyphs: '0 1 ⚿ #' },
   'recipe-scaler': { motifs: ['pot', 'flame'] },
 };
 
