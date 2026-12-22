@@ -183,3 +183,16 @@ test.describe('vrat pages and rashi calculator', () => {
     await expect(page.locator('.rs .result')).toContainText('मेष राशि');
   });
 });
+
+test('naam rashi: Ram is Tula, Hindi and English names work', async ({ page }) => {
+  await page.goto('/devotional/naam-rashi');
+  await page.locator('#t-name').fill('Ram');
+  await expect(page.locator('.nr .result')).toContainText('तुला राशि');
+  await expect(page.locator('.nr .result')).toContainText('चित्रा');
+  await page.locator('#t-name').fill('राहुल');
+  await expect(page.locator('.nr .result')).toContainText('तुला राशि');
+  await page.locator('#t-name').fill('Meera');
+  await expect(page.locator('.nr .result')).toContainText('सिंह राशि');
+  await page.locator('#t-name').fill('Arjun');
+  await expect(page.locator('.nr .result')).toContainText('कृत्तिका');
+});

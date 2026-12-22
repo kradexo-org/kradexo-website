@@ -165,6 +165,21 @@ export const ARTICLES: Record<string, Article> = {
       ['संकष्टी का व्रत कब खोलते हैं?', 'संकष्टी का व्रत चंद्रोदय के बाद खोला जाता है। अपने शहर का चंद्रोदय आज का पंचांग पेज पर देखें।'],
     ],
   },
+  'naam-rashi': {
+    lead: 'नाम के पहले अक्षर से राशि और नक्षत्र पद जानें, और उसी आवाज़ के बच्चों के नाम देखें। Find the rashi of a name from its first letter.',
+    how: [
+      'ऊपर नाम हिंदी या English में लिखें। पेज उसकी पहली आवाज़ पहचानकर बताता है कि वह किस नक्षत्र के किस पद में आती है और उससे कौन सी राशि बनती है। Type a name, or pick the first sound from the list.',
+      'In the traditional method, the 27 nakshatras each have four padas, and every pada has one sound. That is 108 sounds in all, and each rashi covers nine of them. So the first sound of a name tells the rashi, without any birth chart.',
+      'If you are choosing a name for a baby, pick the sound from the Rashi Calculator result, which uses the time of birth, and then look at the names listed here for that sound. This page is for names and sounds. It does not predict anything.',
+    ],
+    faq: [
+      ['नाम राशि और जन्म राशि में क्या फर्क है?', 'जन्म राशि जन्म के समय चंद्रमा की स्थिति से तय होती है। नाम राशि नाम के पहले अक्षर से निकाली जाती है, और दोनों अलग हो सकती हैं।'],
+      ['What is the rashi of the name Ram?', 'Ram starts with the sound Raa, which is in Chitra nakshatra, pada 3, and gives Tula rashi.'],
+      ['बच्चे का नाम किस अक्षर से रखें?', 'बच्चे की जन्म कुंडली के नक्षत्र पद से जो अक्षर आता है, वह राशि कैलकुलेटर पर मिलता है। उसी अक्षर के नाम यहां सूची में हैं।'],
+      ['Are all the sounds covered?', 'All 108 sounds are in the table. A few are rare, so the page asks you to choose from your family tradition for them.'],
+      ['नाम आ से शुरू हो तो क्या करें?', 'पारंपरिक 108 आवाज़ों की सूची में आ नहीं है। ऐसे नाम के लिए सूची से अपने परिवार या पंडित की बताई आवाज़ चुनें।'],
+    ],
+  },
   'rashi-calculator': {
     lead: 'जन्म की तारीख और समय से चंद्र राशि, नक्षत्र, पद और नाम का पहला अक्षर निकालें। Find your Moon sign, nakshatra, pada and name letter from your birth date and time.',
     how: [

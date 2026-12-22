@@ -72,6 +72,7 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'ekadashi-dates': { motifs: ['diya', 'lotus', 'om'], anim: 'rise', glyphs: 'ॐ एकादशी ✿' },
   'purnima-amavasya-dates': { motifs: ['diya', 'mandala'], anim: 'drift', glyphs: '☾ ● ○ ॐ' },
   'pradosh-sankashti-dates': { motifs: ['bell', 'diya', 'om'], anim: 'drift', glyphs: 'ॐ त्रिशूल ☾' },
+  'naam-rashi': { motifs: ['lotus', 'om', 'mandala'], anim: 'rise', glyphs: 'ॐ नाम ✿' },
   'rashi-calculator': { motifs: ['mandala', 'om', 'lotus'], anim: 'rise', glyphs: '♈ ☾ ॐ ✦' },
   'hindu-calendar': { motifs: ['diya', 'lotus', 'mandala'], anim: 'rise', glyphs: 'ॐ ☾ ✿ 🪔' },
   'aaj-ka-panchang': { motifs: ['diya', 'lotus', 'om'], anim: 'rise', glyphs: 'ॐ ☾ ☀ ✿' },

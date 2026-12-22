@@ -10,6 +10,7 @@ import { PanchangTool } from './PanchangTool';
 import { HinduCalendar } from './HinduCalendar';
 import { VratList } from './VratList';
 import { RashiTool } from './RashiTool';
+import { NaamRashiTool } from './NaamRashiTool';
 
 // Jin tools ko apna alag UI chahiye; baaki lib/tools/forms se bante hain.
 const CUSTOM: Record<string, () => React.ReactNode> = {
@@ -18,6 +19,7 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'hindu-calendar': HinduCalendar,
   'ekadashi-dates': () => <VratList variant="ekadashi" />, 'purnima-amavasya-dates': () => <VratList variant="purnima" />, 'pradosh-sankashti-dates': () => <VratList variant="pradosh" />,
   'rashi-calculator': RashiTool,
+  'naam-rashi': NaamRashiTool,
   'aaj-ka-panchang': () => <PanchangTool variant="today" />, 'rahu-kaal-today': () => <PanchangTool variant="rahu" />, 'choghadiya-today': () => <PanchangTool variant="chog" />,
 };
 

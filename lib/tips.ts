@@ -158,6 +158,12 @@ export const TIPS: Record<string, string[]> = {
     'A Pradosh on Monday is Soma Pradosh and on Saturday is Shani Pradosh. The weekday changes the name of the vrat.',
     'Masik Shivaratri comes every month on Krishna Chaturdashi. Maha Shivaratri is the one in Phalguna.',
   ],
+  'naam-rashi': [
+    'Type the name in Hindi or English. For English, a name like Rahul or Meera gives the sound, and the page shows the rashi of that sound.',
+    'When a letter has more than one sound, such as T or D, all choices are shown. Pick the one that matches how the name is spoken.',
+    'The name rashi is different from the birth rashi. Your Moon sign from the time of birth is on the Rashi Calculator page.',
+    'The baby names listed are common and traditional ones for that sound. Check the meaning with your family before you finalise.',
+  ],
   'rashi-calculator': [
     'Use the time on the birth certificate in Indian Standard Time. A few minutes can change the pada, and the Moon changes rashi about every two and a half days.',
     'If the time is unknown, the page tells you whether the Moon changes rashi that day and at what time, so you know if the answer is certain.',
