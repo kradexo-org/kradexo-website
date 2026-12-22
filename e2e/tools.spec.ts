@@ -62,3 +62,15 @@ test('typing in a tool changes its result', async ({ page }) => {
   await page.locator('#t-years').fill('2');
   await expect(page.locator('.result dd').first()).toHaveText('₹24,000');
 });
+
+test('Unix Timestamp Converter opens on the current time', async ({ page }) => {
+  const before = Math.floor(Date.now() / 1000);
+  await page.goto('/developer/unix-timestamp-converter');
+  const stamp = page.locator('#t-stamp');
+  await expect(stamp).not.toHaveValue('1800000000');
+  const shown = Number(await stamp.inputValue());
+  expect(shown).toBeGreaterThanOrEqual(before);
+  expect(shown).toBeLessThanOrEqual(Math.floor(Date.now() / 1000));
+  await expect(page.locator('.result dt').first()).toHaveText('UTC');
+  await expect(page.locator('.result dd').nth(2)).toHaveText(new Date(shown * 1000).toISOString());
+});

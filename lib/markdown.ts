@@ -162,3 +162,62 @@ export function apply(kind: string, value: string, start: number, end: number): 
     default: return { value, start, end };
   }
 }
+
+export type Snap = { value: string; caret: number };
+
+/**
+ * Undo and redo for the editor. The browser's own undo is lost whenever React sets the text
+ * (toolbar buttons, Tab, opening a file), so every change goes through here instead.
+ * Typing within a short pause is grouped into one step, like a normal text editor.
+ */
+export class History {
+  private past: Snap[] = [];
+  private future: Snap[] = [];
+  private lastType = 0;
+  constructor(private limit = 200, private window = 1000) {}
+
+  /** Call with the text as it was before a change. */
+  record(before: string, after: string, kind: 'type' | 'edit', now = Date.now()) {
+    if (before === after) return;
+    // Each word (with its trailing space) is one step, like a text editor; a pause or paste also starts a new one
+    const c = caretAt(before, after);
+    const newWord = after.length > before.length && /\S/.test(after[c - 1] ?? '') && /\s/.test(after[c - 2] ?? '');
+    const burst = kind === 'type' && now - this.lastType < this.window && Math.abs(after.length - before.length) === 1 && !newWord;
+    if (!burst || !this.past.length) {
+      this.past.push({ value: before, caret: caretAt(after, before) });
+      if (this.past.length > this.limit) this.past.shift();
+    }
+    this.lastType = kind === 'type' ? now : 0;
+    this.future = [];
+  }
+
+  undo(current: string): Snap | null {
+    const prev = this.past.pop();
+    if (!prev) return null;
+    this.future.push({ value: current, caret: caretAt(prev.value, current) });
+    this.lastType = 0;
+    return prev;
+  }
+
+  redo(current: string): Snap | null {
+    const next = this.future.pop();
+    if (!next) return null;
+    this.past.push({ value: current, caret: caretAt(next.value, current) });
+    this.lastType = 0;
+    return next;
+  }
+
+  get canUndo() { return this.past.length > 0; }
+  get canRedo() { return this.future.length > 0; }
+  reset() { this.past = []; this.future = []; this.lastType = 0; }
+}
+
+/** Where the caret belongs in `to` after a change from `from`: the end of the part that differs. */
+export function caretAt(from: string, to: string): number {
+  let p = 0;
+  const max = Math.min(from.length, to.length);
+  while (p < max && from[p] === to[p]) p++;
+  let s = 0;
+  while (s < max - p && from[from.length - 1 - s] === to[to.length - 1 - s]) s++;
+  return to.length - s;
+}

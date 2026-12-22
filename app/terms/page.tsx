@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
-export const metadata: Metadata = pageMeta('Terms of Use', 'Terms of use for kradexo.com and Kradexo tools.', '/terms');
+export const metadata: Metadata = pageMeta('Terms of Use', 'Terms of use for kradexo.com and the free Kradexo tools, including what the results are for and what we do not promise.', '/terms');
 export default function Page() {
   return (<div className="container prose"><BackLink href="/" label="Home" />
 <Breadcrumbs trail={[{ name: 'Terms of Use', href: '/terms' }]} />

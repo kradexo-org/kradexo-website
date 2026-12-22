@@ -7,12 +7,22 @@ import { QrScanner } from './QrScanner';
 import { MarkdownTool } from './MarkdownTool';
 import { AesTool } from './AesTool';
 import { RegexTool } from './RegexTool';
+import { PanchangTool } from './PanchangTool';
+import { HinduCalendar } from './HinduCalendar';
+import { VratList } from './VratList';
+import { RashiTool } from './RashiTool';
+import { NaamRashiTool } from './NaamRashiTool';
 
 // Jin tools ko apna alag UI chahiye; baaki lib/tools/forms se bante hain.
 const CUSTOM: Record<string, () => React.ReactNode> = {
   'jaap-counter': JaapCounter, 'jpg-to-png-converter': JpgToPng, 'png-to-jpg-converter': PngToJpg, 'spin-wheel': SpinWheel,
   'qr-code-generator': QrGenerator, 'qr-code-scanner': QrScanner, 'markdown-previewer': MarkdownTool, 'aes-encryption-decryption': AesTool,
   'regex-tester': RegexTool,
+  'hindu-calendar': HinduCalendar,
+  'ekadashi-dates': () => <VratList variant="ekadashi" />, 'purnima-amavasya-dates': () => <VratList variant="purnima" />, 'pradosh-sankashti-dates': () => <VratList variant="pradosh" />,
+  'rashi-calculator': RashiTool,
+  'naam-rashi': NaamRashiTool,
+  'aaj-ka-panchang': () => <PanchangTool variant="today" />, 'rahu-kaal-today': () => <PanchangTool variant="rahu" />, 'choghadiya-today': () => <PanchangTool variant="chog" />,
 };
 
 export function ToolBody({ slug }: { slug: string }) {

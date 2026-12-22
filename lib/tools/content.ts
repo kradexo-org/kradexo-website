@@ -133,6 +133,138 @@ export const ARTICLES: Record<string, Article> = {
       ['How big a file can I encrypt?', 'Up to 200 MB, read into memory on your device.'],
     ],
   },
+  'ekadashi-dates': {
+    lead: '2026 और 2027 की सभी एकादशी व्रत की तारीखें, नाम और पक्ष के साथ। Every Ekadashi vrat date for 2026 and 2027 in one list.',
+    how: [
+      'एकादशी हर पक्ष की ग्यारहवीं तिथि है, इसलिए महीने में दो बार आती है। सूची में हर तारीख के साथ वार, एकादशी का नाम और शुक्ल या कृष्ण पक्ष दिया है। The next Ekadashi is highlighted when you open the page.',
+      'Ekadashi is kept as a fast and broken on Dwadashi the next morning after sunrise. The date shown here is the day on which the vrat is observed in the common North India panchang, and it can differ from the day the tithi begins.',
+      'The list for each year is on this page, so you can plan travel and fasting well ahead. Below it there is a short note for the Vaishnava sampradaya, who keep a few of these Ekadashi on the following day.',
+    ],
+    faq: [
+      ['2026 में निर्जला एकादशी कब है?', 'निर्जला एकादशी 2026 में 25 जून को है। 2027 में यह 14 जून को पड़ती है।'],
+      ['When is Devutthana Ekadashi?', 'Devutthana Ekadashi is on 20 November 2026 and on 10 November 2027. Vaishnava families keep it on 21 November 2026.'],
+      ['मोक्षदा एकादशी कब है?', 'मोक्षदा एकादशी 20 दिसंबर 2026 को है, उसी दिन गीता जयंती भी है। 2027 में यह 9 दिसंबर को है।'],
+      ['Why do some years have more than 24 Ekadashi?', 'A year with an adhika month has two extra Ekadashi, called Padmini and Parama. 2026 has them, on 27 May and 11 June.'],
+      ['पारण कब करना चाहिए?', 'पारण द्वादशी तिथि में सूर्योदय के बाद किया जाता है। अपने शहर का सटीक समय आज का पंचांग पेज पर देखें।'],
+    ],
+  },
+  'purnima-amavasya-dates': {
+    lead: '2026 और 2027 की सभी पूर्णिमा और अमावस्या की तारीखें, उस दिन के त्योहार के साथ। Every Purnima and Amavasya date for 2026 and 2027.',
+    how: [
+      'पूर्णिमा पूरे चंद्रमा की रात है और अमावस्या बिना चंद्रमा की। दोनों की तारीखें अलग-अलग सूची में हैं, और अगर उसी दिन कोई त्योहार है तो वह तारीख के नीचे लिखा है। Purnima and Amavasya each have their own list for both years.',
+      'Both tithis can begin the evening before and end the next afternoon, so the observed date is the day on which the tithi is considered, as in the common North India panchang. For a puja at a fixed hour, check the start and end time in the calendar tool.',
+      'Use the lists to plan Satyanarayan katha, a holy dip, shraddha, or a monthly fast. A Monday Amavasya is called Somvati Amavasya, and the Amavasya of Pitru Paksha is Sarva Pitru Amavasya.',
+    ],
+    faq: [
+      ['गुरु पूर्णिमा कब है?', 'गुरु पूर्णिमा 29 जुलाई 2026 को है। 2027 में यह 18 जुलाई को है।'],
+      ['When is Sharad Purnima?', 'Sharad Purnima is on 25 October 2026 and on 14 October 2027.'],
+      ['दिवाली की अमावस्या कब है?', 'दिवाली 8 नवंबर 2026 को है, जो कार्तिक की अमावस्या है। उससे अगली अमावस्या 9 नवंबर को पड़ती है, इसलिए दोनों तारीखें सूची में हैं।'],
+      ['Which is Sarva Pitru Amavasya?', 'Sarva Pitru Amavasya, the last day of Pitru Paksha, is on 10 October 2026 and on 29 September 2027.'],
+      ['Is Purnima the same as Poornima?', 'Yes, both spellings mean the full moon day. The list is the same.'],
+    ],
+  },
+  'pradosh-sankashti-dates': {
+    lead: 'प्रदोष व्रत, संकष्टी चतुर्थी और मासिक शिवरात्रि की 2026 और 2027 की तारीखें। Pradosh, Sankashti Chaturthi and Masik Shivaratri dates for 2026 and 2027.',
+    how: [
+      'प्रदोष व्रत शिव जी का व्रत है, जो त्रयोदशी की संध्या में रखा जाता है। संकष्टी चतुर्थी गणेश जी की है और कृष्ण पक्ष की चतुर्थी पर आती है। Each vrat has its own list, with the weekday and the name.',
+      'The name of a Pradosh changes with the weekday: Soma Pradosh on Monday, Bhauma on Tuesday, Shani on Saturday, and so on. Sankashti Chaturthi has a different name in each month, and the vrat is broken after moonrise.',
+      'Masik Shivaratri comes on Krishna Chaturdashi each month, and the one in Phalguna is Maha Shivaratri. Pradosh depends on the evening twilight, so its date can differ from the tithi at sunrise.',
+    ],
+    faq: [
+      ['महाशिवरात्रि 2026 में कब है?', 'महाशिवरात्रि 15 फ़रवरी 2026 को है। 2027 में यह 6 मार्च को है।'],
+      ['When is Karwa Chauth?', 'Karwa Chauth is on 29 October 2026 and on 18 October 2027. It falls on the same day as the Sankashti Chaturthi of that month.'],
+      ['सोम प्रदोष का क्या महत्व है?', 'सोमवार को पड़ने वाला प्रदोष सोम प्रदोष कहलाता है और शिव पूजा के लिए खास माना जाता है। सूची में हर प्रदोष का वार लिखा है।'],
+      ['How many Pradosh are there in a year?', 'There are about 24 to 26 in a year, two in each lunar month. The list shows 25 in 2026 and 25 in 2027.'],
+      ['संकष्टी का व्रत कब खोलते हैं?', 'संकष्टी का व्रत चंद्रोदय के बाद खोला जाता है। अपने शहर का चंद्रोदय आज का पंचांग पेज पर देखें।'],
+    ],
+  },
+  'naam-rashi': {
+    lead: 'नाम के पहले अक्षर से राशि और नक्षत्र पद जानें, और उसी आवाज़ के बच्चों के नाम देखें। Find the rashi of a name from its first letter.',
+    how: [
+      'ऊपर नाम हिंदी या English में लिखें। पेज उसकी पहली आवाज़ पहचानकर बताता है कि वह किस नक्षत्र के किस पद में आती है और उससे कौन सी राशि बनती है। Type a name, or pick the first sound from the list.',
+      'In the traditional method, the 27 nakshatras each have four padas, and every pada has one sound. That is 108 sounds in all, and each rashi covers nine of them. So the first sound of a name tells the rashi, without any birth chart.',
+      'If you are choosing a name for a baby, pick the sound from the Rashi Calculator result, which uses the time of birth, and then look at the names listed here for that sound. This page is for names and sounds. It does not predict anything.',
+    ],
+    faq: [
+      ['नाम राशि और जन्म राशि में क्या फर्क है?', 'जन्म राशि जन्म के समय चंद्रमा की स्थिति से तय होती है। नाम राशि नाम के पहले अक्षर से निकाली जाती है, और दोनों अलग हो सकती हैं।'],
+      ['What is the rashi of the name Ram?', 'Ram starts with the sound Raa, which is in Chitra nakshatra, pada 3, and gives Tula rashi.'],
+      ['बच्चे का नाम किस अक्षर से रखें?', 'बच्चे की जन्म कुंडली के नक्षत्र पद से जो अक्षर आता है, वह राशि कैलकुलेटर पर मिलता है। उसी अक्षर के नाम यहां सूची में हैं।'],
+      ['Are all the sounds covered?', 'All 108 sounds are in the table. A few are rare, so the page asks you to choose from your family tradition for them.'],
+      ['नाम आ से शुरू हो तो क्या करें?', 'पारंपरिक 108 आवाज़ों की सूची में आ नहीं है। ऐसे नाम के लिए सूची से अपने परिवार या पंडित की बताई आवाज़ चुनें।'],
+    ],
+  },
+  'rashi-calculator': {
+    lead: 'जन्म की तारीख और समय से चंद्र राशि, नक्षत्र, पद और नाम का पहला अक्षर निकालें। Find your Moon sign, nakshatra, pada and name letter from your birth date and time.',
+    how: [
+      'जन्म की तारीख और भारतीय समय डालें। पेज उस समय चंद्रमा की असली स्थिति निकालकर बताता है कि वह किस राशि और किस नक्षत्र में था। Enter your date and time of birth in Indian Standard Time.',
+      'The zodiac is divided into twelve rashis of 30 degrees and 27 nakshatras of 13 degrees 20 minutes. Each nakshatra has four padas, and each pada has a name letter. The Moon sign is the rashi in which the Moon stood at birth, which is what Hindu astrology calls your rashi.',
+      'The Moon changes rashi about every two and a half days, so the time matters. If you do not know it, the page shows whether the Moon changes rashi on that date and at what time. The calculation is Vedic, with the Lahiri ayanamsa, so it can differ from your Western Sun sign.',
+    ],
+    faq: [
+      ['मेरी राशि कैसे पता करें?', 'अपनी जन्म की तारीख और समय डालें। ऊपर चंद्र राशि दिखेगी, और सूर्य राशि भी अलग से दी है।'],
+      ['What is the difference between Moon sign and Sun sign?', 'The Moon sign is the rashi of the Moon at birth and is used for the name and horoscope in India. The Sun sign is the one in a Western newspaper, and the Vedic Sun sign is usually a month different.'],
+      ['नाम का पहला अक्षर कैसे तय होता है?', 'जन्म नक्षत्र के पद से। हर नक्षत्र के चार पद हैं और हर पद का एक अक्षर है, जो पेज पर दिखता है।'],
+      ['Is the result a prediction?', 'No. It only gives the position of the Moon from astronomy. How to use it in a name or a horoscope is for your pandit and your family tradition.'],
+      ['क्या विदेश में जन्म पर यह चलेगा?', 'हां, पर समय भारतीय मानक समय में बदलकर डालें, क्योंकि गणना इसी समय पर आधारित है।'],
+    ],
+  },
+  'hindu-calendar': {
+    lead: 'हिंदू कैलेंडर 2026 और 2027: हर दिन की तिथि, त्योहार और व्रत, और किसी भी तारीख पर क्लिक करके पंचांग। A Hindu calendar of tithis, festivals and vrat days with Rahu Kaal and Choghadiya for each day.',
+    how: [
+      'साल और महीना चुनें, फिर ग्रिड में किसी भी तारीख पर क्लिक करें। उस दिन का हिंदू महीना, पक्ष, तिथि, नक्षत्र और त्योहार या व्रत खुल जाते हैं। An orange dot marks a festival and a green dot marks a vrat such as Ekadashi, Pradosh, Sankashti, Purnima or Amavasya.',
+      'Under the date there are three tabs: Panchang with sunrise, sunset, Abhijit and Brahma Muhurta, Rahu Kaal with Gulika and Yamaganda, and the day and night Choghadiya table. Choose your city once and every time follows it.',
+      'Dates follow the common North India panchang and can move by a day in another region, so confirm a vrat with your family tradition.',
+    ],
+    faq: [
+      ['दिवाली 2026 कब है?', 'दिवाली 2026 में 8 नवंबर को है। धनतेरस 6 नवंबर और गोवर्धन पूजा 10 नवंबर को है।'],
+      ['When is Holi in 2026 and 2027?', 'Holika Dahan is on 3 March 2026 and Holi on 4 March 2026. In 2027 Holika Dahan is on 21 March and Holi on 22 March.'],
+      ['महाशिवरात्रि और दशहरा कब हैं?', 'महाशिवरात्रि 15 फ़रवरी 2026 और 6 मार्च 2027 को है। दशहरा 20 अक्टूबर 2026 और 9 अक्टूबर 2027 को है।'],
+      ['Why does the Hindu month name differ from another calendar?', 'North India counts a month from Purnima to Purnima, while South and West India count from Amavasya to Amavasya. This page shows the North Indian name.'],
+      ['Why is a festival sometimes a day apart in my city?', 'Many festivals depend on the tithi at a certain hour, such as evening or midnight, and cities differ by minutes.'],
+    ],
+  },
+  'aaj-ka-panchang': {
+    lead: 'आज की तिथि, नक्षत्र, सूर्योदय और राहु काल अपने शहर के हिसाब से देखें। See today\'s tithi, nakshatra, sunrise and auspicious times for your city.',
+    how: [
+      'पंचांग रोज़ का हिंदू कैलेंडर है। यह पेज तिथि, वार और नक्षत्र के साथ सूर्योदय, सूर्यास्त, चंद्रोदय और दिन के शुभ और अशुभ समय एक जगह दिखाता है। Choose your city first, because every time here is counted from your local sunrise.',
+      'A tithi is the angle between the Moon and the Sun, one tithi for every 12 degrees. The Moon\'s speed keeps changing, so a tithi can last from about 19 to 26 hours. The tithi running at sunrise names the day, and its start and end time are shown below it.',
+      'Change the date to look ahead, for example the night before a festival. Times are in IST and come from the real positions of the Sun and the Moon, so they may differ from another panchang by about a minute.',
+    ],
+    faq: [
+      ['तिथि और नक्षत्र कैसे गिने गए हैं?', 'सूर्य और चंद्रमा की असली स्थिति से, और नक्षत्र लाहिड़ी अयनांश से। सूर्योदय पर जो तिथि और नक्षत्र चल रहा हो, वही उस दिन का माना जाता है।'],
+      ['Why does another site show a different tithi?', 'It may use another city or name the day by a tithi at a different hour. Festival dates also follow extra rules and regional customs, so confirm a vrat date with your family tradition.'],
+      ['Is my location used?', 'No. You pick a city from the list, and the choice is saved only on your device.'],
+      ['Which cities are covered?', 'Twenty large Indian cities for now. Choose the nearest one; places close by differ by only a few minutes.'],
+    ],
+  },
+  'rahu-kaal-today': {
+    lead: 'राहु काल, गुलिक और यमगण्ड का समय अपने शहर और तारीख के हिसाब से देखें। Find Rahu Kaal, Gulika and Yamaganda for your city.',
+    how: [
+      'राहु काल दिन का आठवाँ हिस्सा है। सूर्योदय से सूर्यास्त तक के समय को आठ बराबर भागों में बाँटा जाता है, और हर वार का एक भाग राहु काल माना जाता है। Rahu Kaal is one of eight equal parts of the daylight, and which part depends on the weekday.',
+      'Daylight is longer in summer and shorter in winter, so the window moves and changes length through the year. A fixed slot such as "4:30 to 6 pm on Sunday" is only a rough guide. This page uses the real sunrise and sunset of your city.',
+      'Many families avoid starting new work, a journey or a purchase during this window and wait until it passes. Work already under way can continue. Gulika and Yamaganda are counted the same way from other parts of the day, and are shown for those who follow them.',
+    ],
+    faq: [
+      ['राहु काल कब आता है?', 'हर दिन एक बार, दिन के समय में। रविवार को यह शाम की ओर और सोमवार को सुबह के क़रीब आता है।'],
+      ['Does it change with the city?', 'Yes. Sunrise and sunset differ by city, so the window shifts by several minutes between Mumbai, Delhi and Kolkata.'],
+      ['Is Rahu Kaal the same as Rahu Kalam?', 'Yes, it is the same period. South India usually says Rahu Kalam and gives it great importance.'],
+      ['Must I follow it every time?', 'This page only gives the time. How strictly to follow it is a matter of family tradition and your own judgement.'],
+    ],
+  },
+  'choghadiya-today': {
+    lead: 'दिन और रात की चौघड़िया तालिका देखें और शुभ समय चुनें। See which Choghadiya is running now and which ones are good.',
+    how: [
+      'चौघड़िया में दिन और रात को आठ-आठ बराबर भागों में बाँटा जाता है। हर भाग करीब डेढ़ घंटे का होता है और उसका एक नाम है: अमृत, शुभ, लाभ, चर, उद्वेग, रोग या काल। Choghadiya splits the day and the night into eight parts each.',
+      'Amrit, Shubh and Labh are considered good for starting something. Chal is neutral and suits travel. Udveg, Rog and Kaal are usually avoided for a new beginning. The first part of the day depends on the weekday, and the night follows its own order.',
+      'Choose your city and date. The day table runs from your city\'s sunrise to sunset, and the night table from sunset to the next sunrise. On today\'s date the running period is highlighted and refreshes every half minute.',
+    ],
+    faq: [
+      ['चौघड़िया का मतलब क्या है?', 'चौघड़िया का अर्थ है चार घड़ी का समय। एक घड़ी करीब 24 मिनट की होती है, इसलिए हर भाग करीब डेढ़ घंटे का होता है।'],
+      ['Why do the times differ from my calendar?', 'The parts are counted from the real sunrise and sunset of the city, which can differ by a minute or two between sources.'],
+      ['Can I use it for a wedding or griha pravesh?', 'Choghadiya is mostly used for travel and small tasks. For a wedding, griha pravesh or another big ceremony, ask your pandit for a full muhurat.'],
+      ['Do I need the night table?', 'Yes, if you start or travel after sunset. The night names run in a different order from the day.'],
+    ],
+  },
   'password-generator': {
     lead: 'Choose a length and what to include. A new password is made on your device.',
     how: [

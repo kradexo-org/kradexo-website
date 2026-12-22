@@ -1,0 +1,5 @@
+#!/bin/sh
+# Push se pehle: build, SEO jaanch aur Lighthouse. Koi fail ho to push ruk jata hai.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "Push se pehle SEO aur Lighthouse jaanch chal rahi hai..."
+npm run prepush || { echo "Jaanch fail hui, push roka gaya. Upar ki dikkatein theek karo."; exit 1; }
