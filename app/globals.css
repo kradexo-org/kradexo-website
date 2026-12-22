@@ -543,3 +543,5 @@ a.tool-card.card:hover::after,a.tool-card.card:focus-visible::after{opacity:1;tr
 .pn:not(.hc) .result{min-height:560px}
 .prose a{text-decoration:underline}
 .crumbs a{display:inline-block;padding:4px 2px}
+.md-sep{width:1px;align-self:stretch;margin:4px 4px;background:var(--line)}
+.md-undo,.md-redo{font-size:1.05rem}

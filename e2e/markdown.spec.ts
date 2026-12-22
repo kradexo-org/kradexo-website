@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { apply, slugify, stats, titleOf } from '../lib/markdown';
+import { apply, caretAt, History, slugify, stats, titleOf } from '../lib/markdown';
 
 test('word count ignores markup and code; reading time rounds up to a minute', () => {
   expect(stats('')).toEqual({ words: 0, chars: 0, minutes: 0 });
@@ -66,4 +66,57 @@ test('live preview: GFM, highlighting, mermaid, safe HTML, autosave and exports'
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   await expect(input).toBeHidden();
   await expect(page.getByRole('button', { name: 'Bold' })).toBeDisabled();
+});
+
+test('history groups a typing burst, splits on spaces and pauses, and redo is cleared by a new edit', () => {
+  const h = new History(200, 1000);
+  h.record('', 'h', 'type', 0); h.record('h', 'hi', 'type', 100);
+  h.record('hi', 'hi ', 'type', 200); h.record('hi ', 'hi t', 'type', 300);
+  h.record('hi t', 'hi th', 'type', 5000);
+  expect(h.undo('hi th')).toEqual({ value: 'hi t', caret: 4 });
+  expect(h.undo('hi t')).toEqual({ value: 'hi ', caret: 3 });
+  expect(h.undo('hi ')).toEqual({ value: '', caret: 0 });
+  expect(h.undo('')).toBeNull();
+  expect(h.redo('')?.value).toBe('hi ');
+  h.record('hi ', '**hi** ', 'edit');
+  expect(h.canRedo).toBe(false);
+  expect(h.undo('**hi** ')?.value).toBe('hi ');
+  expect(caretAt('abc', 'aXbc')).toBe(2);
+});
+
+test('undo and redo with buttons and keyboard, including toolbar edits and Clear', async ({ page }) => {
+  await page.goto('/developer/markdown-previewer');
+  await page.evaluate(() => localStorage.removeItem('kx-md-draft'));
+  await page.reload();
+  const input = page.locator('#md-input');
+  const undo = page.getByRole('button', { name: 'Undo' });
+  const redo = page.getByRole('button', { name: 'Redo' });
+  await expect(undo).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await input.pressSequentially('hello world');
+  await input.press('ControlOrMeta+a');
+  await page.getByRole('button', { name: 'Bold' }).click();
+  await expect(input).toHaveValue('**hello world**');
+
+  await input.press('ControlOrMeta+z');
+  await expect(input).toHaveValue('hello world');
+  await input.press('ControlOrMeta+z');
+  await expect(input).toHaveValue('hello ');
+  await input.press('ControlOrMeta+Shift+z');
+  await expect(input).toHaveValue('hello world');
+  await redo.click();
+  await expect(input).toHaveValue('**hello world**');
+  await expect(redo).toBeDisabled();
+
+  // Clear is undoable, all the way back to the sample
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(input).toHaveValue('');
+  await undo.click();
+  await expect(input).toHaveValue('**hello world**');
+  for (let i = 0; i < 4; i++) await undo.click();
+  await expect(input).toHaveValue(/^## Project notes/);
+  await expect(undo).toBeDisabled();
+  await input.press('Control+y');
+  await expect(input).toHaveValue('');
 });
