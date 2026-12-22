@@ -10,7 +10,12 @@ export function ToolForm({ slug }: { slug: string }) {
   const [result, setResult] = useState<ReturnType<typeof form.run> | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    // Values like the current time can only be known in the browser, not when the page is built
+    const live = form.fields.filter(f => f.now);
+    if (live.length) setValues(old => ({ ...old, ...Object.fromEntries(live.map(f => [f.id, f.now!()])) }));
+    setReady(true);
+  }, [form]);
   useEffect(() => { if (ready) { setResult(form.run(values)); setCopied(false); } }, [ready, values, round, form]);
 
   const set = (id: string, v: string) => setValues(old => ({ ...old, [id]: v }));

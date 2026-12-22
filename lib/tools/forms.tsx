@@ -11,6 +11,8 @@ export type Field = {
   min?: number;
   max?: number;
   step?: string;
+  /** Filled in the browser when the page opens, for values like the current time. `def` is only the pre-rendered placeholder. */
+  now?: () => string;
 };
 export type Result = { rows?: [string, string][]; text?: string; preview?: ReactNode };
 export type Form = { fields: Field[]; run: (v: Record<string, string>) => Result | string; again?: string };
@@ -23,7 +25,7 @@ const ASK = 'Fill in all the boxes with numbers of zero or more.';
 export const FORMS: Record<string, Form> = {
   'unix-timestamp-converter': {
     fields: [
-      { id: 'stamp', label: 'Unix timestamp', type: 'text', def: '1800000000' },
+      { id: 'stamp', label: 'Unix timestamp', type: 'text', def: '1800000000', now: () => String(Math.floor(Date.now() / 1000)) },
       { id: 'date', label: 'Or a date and time (your local time)', type: 'datetime-local' },
     ],
     run: v => {
