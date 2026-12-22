@@ -11,10 +11,24 @@
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   };
+  // Icon buttons: tooltip (data-tip) mein naam; flash wahi tooltip badal kar dikhata hai
   const flash = (button, text) => {
+    if (button.classList.contains('tb-icon')) {
+      const was = button.dataset.label ?? (button.dataset.label = button.dataset.tip);
+      button.dataset.tip = text; button.classList.add('tb-flash');
+      setTimeout(() => { button.dataset.tip = was; button.classList.remove('tb-flash'); }, 1800);
+      return;
+    }
     const was = button.dataset.label ?? (button.dataset.label = button.textContent);
     button.textContent = text;
     setTimeout(() => { button.textContent = was; }, 1800);
+  };
+  const svg = (d) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICONS = {
+    Reset: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+    Share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
+    'Copy result': svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+    Install: svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
   };
   const copy = (button, text, done) => navigator.clipboard?.writeText(text).then(() => flash(button, done), () => flash(button, 'Could not copy'));
 
@@ -66,7 +80,10 @@
 
     const end = make('span', { className: 'tb-end' });
     bar.append(end);
-    const button = (label, run) => { const b = make('button', { type: 'button', textContent: label }); b.addEventListener('click', () => run(b)); end.append(b); return b; };
+    const button = (label, run) => {
+      const b = make('button', { type: 'button', className: 'tb-icon', innerHTML: ICONS[label] });
+      b.dataset.tip = label; b.setAttribute('aria-label', label);
+      b.addEventListener('click', () => run(b)); end.append(b); return b; };
     if (defaults.size) button('Reset', () => { apply((k) => defaults.get(k)); try { localStorage.removeItem(key); } catch {} });
     button('Share', async (b) => {
       const url = new URL(location.pathname, location.origin);
@@ -82,7 +99,7 @@
     else if (result) button('Copy result', (b) => copy(b, result.innerText.replace(/\n(Copy|Copied)$/, ''), 'Copied'));
 
     // Install patti mein sabse aakhir mein (kaam install.js karta hai)
-    button('⤓ Install', () => {}).dataset.install = '';
+    button('Install', () => {}).dataset.install = '';
 
     // Phone par: result screen se bahar ho to neeche ek chhoti patti
     if (!result) return;

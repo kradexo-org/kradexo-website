@@ -75,6 +75,8 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'password-generator': { motifs: ['lock'], anim: 'drift' },
   'qr-code-generator': { anim: 'drift', glyphs: '▦ ▪ ◼ ▫' },
   'qr-code-scanner': { anim: 'drift', glyphs: '▦ ◎ ▪ ⌖' },
+  'markdown-previewer': { anim: 'drift', glyphs: '# * > `' },
+  'aes-encryption-decryption': { motifs: ['lock'], anim: 'drift', glyphs: '0 1 ⚿ #' },
   'recipe-scaler': { motifs: ['pot', 'flame'] },
 };
 

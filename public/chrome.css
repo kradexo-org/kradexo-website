@@ -206,6 +206,11 @@ body:has(.tool-header,[data-calc],svg#board) .site-header,body:has(.tool-header)
 .tool-bar button:hover{color:var(--ink);border-color:var(--line)}
 .tool-bar button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
 .tool-bar .tb-end{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tool-bar button.tb-icon{position:relative;width:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.tool-bar button.tb-icon::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:50%;transform:translateX(50%);background:var(--ink);color:var(--card);font-size:.75rem;font-weight:600;white-space:nowrap;padding:4px 8px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}
+.tool-bar button.tb-icon:hover::after,.tool-bar button.tb-icon:focus-visible::after,.tool-bar button.tb-flash::after{opacity:1}
+.tool-bar .tb-end>button.tb-icon:last-child::after{right:0;transform:none}
+.tool-bar button.tb-flash{color:var(--accent)}
 main:has(.tool-bar) .actions:empty{display:none}
 @media print{.tool-bar{display:none}}
 /* tool ki patti, inputs aur result ek hi panel (JSON Formatter jaisa) */
@@ -241,7 +246,7 @@ main #board{max-width:min(600px,calc(100vh - 200px));min-width:min(100%,300px)}
 main #game .stats{margin-top:6px}main #game #status{margin:2px 0 6px}
 @media(max-width:640px){main #game{padding:6px}main #game .controls{gap:4px}main #game .controls button,main #game .controls select{font-size:.8rem;min-height:36px;padding:4px 7px}}
 /* phone par tool ki patti ek hi line, baaki side mein khisake */
-@media(max-width:760px){main .tool .tool-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}main .tool .tool-bar button{flex:none;white-space:nowrap;padding:0 10px}main .tool .tool-bar .tb-end{flex:none;flex-wrap:nowrap}}
+@media(max-width:760px){main .tool .tool-bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:none}main .tool .tool-bar button{flex:none;white-space:nowrap;padding:0 10px}main .tool .tool-bar .tb-end{flex:none;flex-wrap:nowrap}}
 /* category aur list pages: patla header, content turant */
 .top{padding:10px 0 8px}
 .top .back{float:left;margin:6px 12px 0 0}
