@@ -104,6 +104,19 @@ export const ARTICLES: Record<string, Article> = {
       ['How do I get a PDF?', 'Press Export PDF and choose Save as PDF in the print window.'],
     ],
   },
+  'regex-tester': {
+    lead: 'Test a regular expression against your text and see every match highlighted as you type, with groups, replace, split and a plain-English explanation. Works for JavaScript, Java and Android, and PCRE.',
+    how: [
+      'Pick the flavour, type the pattern and tick the flags: g for every match, i to ignore case, m for line anchors, s so the dot matches new lines. Matches light up in the text and are listed with their position and their named and numbered groups.',
+      'Switch to Replace to preview a substitution, or Split to see the pieces. Tick Test each line separately to check a list of inputs, and add sample tabs to try the same pattern on different texts.',
+      'Java and PCRE syntax such as (?i), (?P<name>), \\A and [[:alpha:]] is converted to run in your browser, and anything that behaves differently is flagged. Save patterns you use often, then copy ready code for JavaScript, Kotlin, Java, Python or PHP.',
+    ],
+    faq: [
+      ['Does Java mode run a real Java engine?', 'No. It converts Java syntax to JavaScript, which matches for everyday patterns. Possessive quantifiers and atomic groups are approximated and flagged.'],
+      ['Why does my pattern stop with a time-out?', 'It backtracks too much, usually from nested repeats like (a+)+. Make the repeated part more specific.'],
+      ['Where are saved patterns kept?', 'In this browser only. Nothing is uploaded, and a shared link keeps the pattern after the # sign, which is never sent to a server.'],
+    ],
+  },
   'aes-encryption-decryption': {
     lead: 'Encrypt or decrypt text and files with AES. Pick the mode, key size and IV; nothing leaves your device.',
     how: [

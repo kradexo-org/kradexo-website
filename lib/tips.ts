@@ -108,6 +108,12 @@ export const TIPS: Record<string, string[]> = {
     'Start a code block with ```mermaid to draw a flowchart or sequence diagram.',
     'Export PDF opens the print window: choose "Save as PDF" as the printer.',
   ],
+  'regex-tester': [
+    'Turn on g to find every match; without it only the first one counts.',
+    'Name your groups with (?<name>…) and use $<name> in Replace. It reads better than $1.',
+    'Nested repeats like (a+)+ can hang on long text. The tester stops after 1.5 seconds and tells you.',
+    'For Android, pick Java / Android and copy the Kotlin code: backslashes are escaped for you.',
+  ],
   'aes-encryption-decryption': [
     'Use GCM with a 256-bit key unless another system forces something else.',
     'Never encrypt two messages with the same key and IV. Leave the IV empty and a fresh one is made each time.',
