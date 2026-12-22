@@ -87,6 +87,8 @@ export const ARTICLES: Record<string, Article> = {
       ['Why is no code found?', 'The picture is blurred, too small, or cuts off the border. Move closer and keep the whole code in view.'],
       ['Does it read barcodes?', 'It reads QR codes only.'],
       ['Are photos uploaded?', 'No. Camera frames and images are read on your device.'],
+    ],
+  },
   'markdown-previewer': {
     lead: 'Write Markdown and see it rendered as you type. Export it as HTML or PDF, or save the .md file. Nothing leaves your device.',
     how: [
@@ -100,6 +102,8 @@ export const ARTICLES: Record<string, Article> = {
       ['Is pasted HTML safe?', 'Scripts, event handlers and javascript: links are removed before the preview shows.'],
       ['Why does my diagram show an error?', 'The mermaid code has a mistake. Check the first line, such as graph LR or sequenceDiagram.'],
       ['How do I get a PDF?', 'Press Export PDF and choose Save as PDF in the print window.'],
+    ],
+  },
   'aes-encryption-decryption': {
     lead: 'Encrypt or decrypt text and files with AES. Pick the mode, key size and IV; nothing leaves your device.',
     how: [
