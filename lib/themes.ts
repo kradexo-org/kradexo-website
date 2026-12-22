@@ -76,6 +76,7 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'qr-code-generator': { anim: 'drift', glyphs: '▦ ▪ ◼ ▫' },
   'qr-code-scanner': { anim: 'drift', glyphs: '▦ ◎ ▪ ⌖' },
   'markdown-previewer': { anim: 'drift', glyphs: '# * > `' },
+  'regex-tester': { anim: 'drift', glyphs: '.* \\d ^ $' },
   'aes-encryption-decryption': { motifs: ['lock'], anim: 'drift', glyphs: '0 1 ⚿ #' },
   'recipe-scaler': { motifs: ['pot', 'flame'] },
 };

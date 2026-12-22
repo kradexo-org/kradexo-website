@@ -6,11 +6,13 @@ import { QrGenerator } from './QrGenerator';
 import { QrScanner } from './QrScanner';
 import { MarkdownTool } from './MarkdownTool';
 import { AesTool } from './AesTool';
+import { RegexTool } from './RegexTool';
 
 // Jin tools ko apna alag UI chahiye; baaki lib/tools/forms se bante hain.
 const CUSTOM: Record<string, () => React.ReactNode> = {
   'jaap-counter': JaapCounter, 'jpg-to-png-converter': JpgToPng, 'png-to-jpg-converter': PngToJpg, 'spin-wheel': SpinWheel,
   'qr-code-generator': QrGenerator, 'qr-code-scanner': QrScanner, 'markdown-previewer': MarkdownTool, 'aes-encryption-decryption': AesTool,
+  'regex-tester': RegexTool,
 };
 
 export function ToolBody({ slug }: { slug: string }) {
