@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
 import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { SITE } from '@/lib/site';
-export const metadata: Metadata = pageMeta('Privacy Policy', 'How Kradexo handles your data, cookies and advertising.', '/privacy');
+export const metadata: Metadata = pageMeta('Privacy Policy', 'How Kradexo handles your data, cookies and advertising. The tools run in your browser and your input is not uploaded.', '/privacy');
 export default function Page() {
   return (<div className="container prose"><BackLink href="/" label="Home" />
 <Breadcrumbs trail={[{ name: 'Privacy Policy', href: '/privacy' }]} />

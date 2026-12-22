@@ -120,6 +120,63 @@ export const ARTICLES: Record<string, Article> = {
       ['How big a file can I encrypt?', 'Up to 200 MB, read into memory on your device.'],
     ],
   },
+  'hindu-calendar': {
+    lead: 'हिंदू कैलेंडर 2026 और 2027: हर दिन की तिथि, त्योहार और व्रत, और किसी भी तारीख पर क्लिक करके पंचांग। A Hindu calendar of tithis, festivals and vrat days with Rahu Kaal and Choghadiya for each day.',
+    how: [
+      'साल और महीना चुनें, फिर ग्रिड में किसी भी तारीख पर क्लिक करें। उस दिन का हिंदू महीना, पक्ष, तिथि, नक्षत्र और त्योहार या व्रत खुल जाते हैं। An orange dot marks a festival and a green dot marks a vrat such as Ekadashi, Pradosh, Sankashti, Purnima or Amavasya.',
+      'Under the date there are three tabs: Panchang with sunrise, sunset, Abhijit and Brahma Muhurta, Rahu Kaal with Gulika and Yamaganda, and the day and night Choghadiya table. Choose your city once and every time follows it.',
+      'Dates follow the common North India panchang and can move by a day in another region, so confirm a vrat with your family tradition.',
+    ],
+    faq: [
+      ['दिवाली 2026 कब है?', 'दिवाली 2026 में 8 नवंबर को है। धनतेरस 6 नवंबर और गोवर्धन पूजा 10 नवंबर को है।'],
+      ['When is Holi in 2026 and 2027?', 'Holika Dahan is on 3 March 2026 and Holi on 4 March 2026. In 2027 Holika Dahan is on 21 March and Holi on 22 March.'],
+      ['महाशिवरात्रि और दशहरा कब हैं?', 'महाशिवरात्रि 15 फ़रवरी 2026 और 6 मार्च 2027 को है। दशहरा 20 अक्टूबर 2026 और 9 अक्टूबर 2027 को है।'],
+      ['Why does the Hindu month name differ from another calendar?', 'North India counts a month from Purnima to Purnima, while South and West India count from Amavasya to Amavasya. This page shows the North Indian name.'],
+      ['Why is a festival sometimes a day apart in my city?', 'Many festivals depend on the tithi at a certain hour, such as evening or midnight, and cities differ by minutes.'],
+    ],
+  },
+  'aaj-ka-panchang': {
+    lead: 'आज की तिथि, नक्षत्र, सूर्योदय और राहु काल अपने शहर के हिसाब से देखें। See today\'s tithi, nakshatra, sunrise and auspicious times for your city.',
+    how: [
+      'पंचांग रोज़ का हिंदू कैलेंडर है। यह पेज तिथि, वार और नक्षत्र के साथ सूर्योदय, सूर्यास्त, चंद्रोदय और दिन के शुभ और अशुभ समय एक जगह दिखाता है। Choose your city first, because every time here is counted from your local sunrise.',
+      'A tithi is the angle between the Moon and the Sun, one tithi for every 12 degrees. The Moon\'s speed keeps changing, so a tithi can last from about 19 to 26 hours. The tithi running at sunrise names the day, and its start and end time are shown below it.',
+      'Change the date to look ahead, for example the night before a festival. Times are in IST and come from the real positions of the Sun and the Moon, so they may differ from another panchang by about a minute.',
+    ],
+    faq: [
+      ['तिथि और नक्षत्र कैसे गिने गए हैं?', 'सूर्य और चंद्रमा की असली स्थिति से, और नक्षत्र लाहिड़ी अयनांश से। सूर्योदय पर जो तिथि और नक्षत्र चल रहा हो, वही उस दिन का माना जाता है।'],
+      ['Why does another site show a different tithi?', 'It may use another city or name the day by a tithi at a different hour. Festival dates also follow extra rules and regional customs, so confirm a vrat date with your family tradition.'],
+      ['Is my location used?', 'No. You pick a city from the list, and the choice is saved only on your device.'],
+      ['Which cities are covered?', 'Twenty large Indian cities for now. Choose the nearest one; places close by differ by only a few minutes.'],
+    ],
+  },
+  'rahu-kaal-today': {
+    lead: 'राहु काल, गुलिक और यमगण्ड का समय अपने शहर और तारीख के हिसाब से देखें। Find Rahu Kaal, Gulika and Yamaganda for your city.',
+    how: [
+      'राहु काल दिन का आठवाँ हिस्सा है। सूर्योदय से सूर्यास्त तक के समय को आठ बराबर भागों में बाँटा जाता है, और हर वार का एक भाग राहु काल माना जाता है। Rahu Kaal is one of eight equal parts of the daylight, and which part depends on the weekday.',
+      'Daylight is longer in summer and shorter in winter, so the window moves and changes length through the year. A fixed slot such as "4:30 to 6 pm on Sunday" is only a rough guide. This page uses the real sunrise and sunset of your city.',
+      'Many families avoid starting new work, a journey or a purchase during this window and wait until it passes. Work already under way can continue. Gulika and Yamaganda are counted the same way from other parts of the day, and are shown for those who follow them.',
+    ],
+    faq: [
+      ['राहु काल कब आता है?', 'हर दिन एक बार, दिन के समय में। रविवार को यह शाम की ओर और सोमवार को सुबह के क़रीब आता है।'],
+      ['Does it change with the city?', 'Yes. Sunrise and sunset differ by city, so the window shifts by several minutes between Mumbai, Delhi and Kolkata.'],
+      ['Is Rahu Kaal the same as Rahu Kalam?', 'Yes, it is the same period. South India usually says Rahu Kalam and gives it great importance.'],
+      ['Must I follow it every time?', 'This page only gives the time. How strictly to follow it is a matter of family tradition and your own judgement.'],
+    ],
+  },
+  'choghadiya-today': {
+    lead: 'दिन और रात की चौघड़िया तालिका देखें और शुभ समय चुनें। See which Choghadiya is running now and which ones are good.',
+    how: [
+      'चौघड़िया में दिन और रात को आठ-आठ बराबर भागों में बाँटा जाता है। हर भाग करीब डेढ़ घंटे का होता है और उसका एक नाम है: अमृत, शुभ, लाभ, चर, उद्वेग, रोग या काल। Choghadiya splits the day and the night into eight parts each.',
+      'Amrit, Shubh and Labh are considered good for starting something. Chal is neutral and suits travel. Udveg, Rog and Kaal are usually avoided for a new beginning. The first part of the day depends on the weekday, and the night follows its own order.',
+      'Choose your city and date. The day table runs from your city\'s sunrise to sunset, and the night table from sunset to the next sunrise. On today\'s date the running period is highlighted and refreshes every half minute.',
+    ],
+    faq: [
+      ['चौघड़िया का मतलब क्या है?', 'चौघड़िया का अर्थ है चार घड़ी का समय। एक घड़ी करीब 24 मिनट की होती है, इसलिए हर भाग करीब डेढ़ घंटे का होता है।'],
+      ['Why do the times differ from my calendar?', 'The parts are counted from the real sunrise and sunset of the city, which can differ by a minute or two between sources.'],
+      ['Can I use it for a wedding or griha pravesh?', 'Choghadiya is mostly used for travel and small tasks. For a wedding, griha pravesh or another big ceremony, ask your pandit for a full muhurat.'],
+      ['Do I need the night table?', 'Yes, if you start or travel after sunset. The night names run in a different order from the day.'],
+    ],
+  },
   'password-generator': {
     lead: 'Choose a length and what to include. A new password is made on your device.',
     how: [

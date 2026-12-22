@@ -1,4 +1,4 @@
-import { ITEMS, TOPICS, type Item, type Topic } from '@/lib/site';
+import { ITEMS, SITE, TOPICS, type Item, type Topic } from '@/lib/site';
 import { ARTICLES } from '@/lib/tools/content';
 import { TIPS } from '@/lib/tips';
 import { Breadcrumbs } from './Layout';
@@ -26,8 +26,14 @@ export function ToolPage({ item }: { item: Item }) {
   const article = ARTICLES[item.slug];
   const same = ITEMS.filter(i => i.topic === item.topic);
   const others = OTHERS.filter(s => s !== item.slug).map(s => ITEMS.find(i => i.slug === s)!).filter(i => i.topic !== item.topic).slice(0, 5);
+  // Google ke liye: tool ka WebApplication aur sawal-jawab ka FAQPage structured data
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: item.name, description: item.description, url: SITE.url + item.href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Kradexo', url: SITE.url } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: article.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
   return (
     <div className="tool-page container">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Themed topic={item.topic} group={item.group} slug={item.slug} />
       <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} />
       <Breadcrumbs trail={[{ name: topic.name, href: topic.href }, { name: item.group }, { name: item.name, href: item.href }]} />

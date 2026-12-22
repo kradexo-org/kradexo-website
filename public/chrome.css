@@ -28,8 +28,8 @@
 .site-footer{position:relative;background:var(--bg2);color:var(--muted);margin-top:64px;padding:40px 0 24px;font-size:.93rem;border-top:1px solid var(--line)}
 .site-footer::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--orange),transparent)}
 .site-foot{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
-.site-footer h4{margin:0 0 8px;color:var(--ink);font-size:.9rem}
-.site-footer a{display:block;color:var(--muted);padding:3px 0}.site-footer a:hover{color:var(--accent)}
+.site-footer h4,.site-footer h3{margin:0 0 8px;color:var(--ink);font-size:.9rem}
+.site-footer a{display:block;color:var(--muted);padding:6px 0}.site-footer a:hover{color:var(--accent)}
 .site-cols{display:flex;flex-wrap:wrap;gap:48px}
 .site-footer p{margin:8px 0 0;max-width:300px}
 .site-copy{max-width:1080px;margin:24px auto 0;padding:16px 16px 0;border-top:1px solid var(--line);font-size:.85rem}

@@ -140,6 +140,30 @@ export const TIPS: Record<string, string[]> = {
     'For an admission or a job form, use the formula printed on your marksheet or in the notice, not a general one.',
     'If both a percentage and a CGPA are asked for, write the one in your official document and attach the conversion rule.',
   ],
+  'hindu-calendar': [
+    'Tap any date to see its full panchang, Rahu Kaal and Choghadiya on the same page, without changing screens.',
+    'The orange dot marks a festival and the green dot marks a vrat such as Ekadashi, Pradosh, Sankashti, Purnima or Amavasya.',
+    'The Hindu month shown above the grid follows the North Indian purnimanta count. South and West India count a month from new moon to new moon, so the name can differ.',
+    'Pick your own city. A date can fall a day earlier or later in another state, so check your family tradition for a vrat.',
+  ],
+  'aaj-ka-panchang': [
+    'Pick your own city. Sunrise differs by city, and tithi and nakshatra are counted from local sunrise.',
+    'A tithi can begin or end at any hour. The page shows its start and end time so you can see when it changes.',
+    'For a vrat, also check the parana time given in your family tradition. Practices differ between regions and sampradayas.',
+    'Use the date box to look ahead, for example the night before a festival.',
+  ],
+  'rahu-kaal-today': [
+    'Rahu Kaal is one eighth of the daylight, so it moves with the sunrise and sunset of your city and the season.',
+    'Many families avoid starting a new task, travel or a purchase in this window. A task already under way can carry on.',
+    'The same weekday gives the same slot in the eight parts of the day, so the table for the next 7 days is easy to learn.',
+    'Gulika and Yamaganda are shown next to it because some traditions note them as well.',
+  ],
+  'choghadiya-today': [
+    'Amrit, Shubh and Labh are the good periods. Chal is neutral. Udveg, Rog and Kaal are best avoided for a new start.',
+    'The day table runs from sunrise to sunset and the night table from sunset to the next sunrise, each in eight parts.',
+    'If you are on the page today, the current period is highlighted and updates every half minute.',
+    'Choghadiya is mostly used for travel and small tasks. For a wedding or griha pravesh, ask your pandit for a full muhurat.',
+  ],
   'jaap-counter': [
     'One mala has 108 beads, so 108 taps is one mala. Many people decide the number of malas for the day before they start.',
     'Keep a fixed time and a fixed number each day. A small, steady jaap is easier to keep than a large one now and then.',

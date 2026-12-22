@@ -45,6 +45,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
 
     test('every page except home has a visible back link that works', async ({ page }) => {
+      test.setTimeout(180_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
       test.setTimeout(120_000);
       for (const path of (await sitemapPaths(page)).filter(p => p !== '/')) {
         await page.goto(path);
@@ -119,6 +120,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
 
     test('outside links are only our own subdomain tools, and cards say so', async ({ page }) => {
+      test.setTimeout(120_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
       for (const path of await sitemapPaths(page)) {
         await page.goto(path);
         const outside = await page.locator('a[href^="http"]').evaluateAll(a => a.map(x => x.getAttribute('href')));

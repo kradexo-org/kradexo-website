@@ -11,12 +11,12 @@ export function Footer() {
     <footer className="site-footer"><div className="site-foot">
       <div><a className="site-logo" href="/"><LogoMark size={30} /><span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
       <div className="site-cols">
-        <div><h4>Tools</h4>{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
-        <div><h4>More</h4><a href="/games">Games</a><a href="/blogs">Blogs</a><button type="button" className="linklike" data-install>Install app</button></div>
-        <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
-        <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+        <div><h3>Tools</h3>{topics.map(t => <a key={t.name} href={t.href}>{t.name}</a>)}<a href="/tools">All tools</a></div>
+        <div><h3>More</h3><a href="/games">Games</a><a href="/blogs">Blogs</a><button type="button" className="linklike" data-install>Install app</button></div>
+        <div><h3>Company</h3><a href="/about">About</a><a href="/contact">Contact</a></div>
+        <div><h3>Legal</h3><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
         {social.length > 0 && (
-          <div><h4>Follow</h4>{social.map(([k, v]) => <a key={k} href={v} rel="noopener me" target="_blank" style={{textTransform:'capitalize'}}>{k}</a>)}</div>
+          <div><h3>Follow</h3>{social.map(([k, v]) => <a key={k} href={v} rel="noopener me" target="_blank" style={{textTransform:'capitalize'}}>{k}</a>)}</div>
         )}
       </div>
     </div><div className="site-copy">&copy; 2026 Kradexo</div></footer>
