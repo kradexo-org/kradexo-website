@@ -90,6 +90,11 @@ export const TIPS: Record<string, string[]> = {
     'Food, tea and fruit also count toward your water. Do not try to drink it all in the evening.',
     'If you have kidney or heart problems, follow your doctor and not a calculator.',
   ],
+  'markdown-previewer': [
+    'Your text is saved in this browser as you type, so a closed tab or reload does not lose it.',
+    'Use Ctrl or ⌘ with B, I or K for bold, italic and a link.',
+    'Start a code block with ```mermaid to draw a flowchart or sequence diagram.',
+    'Export PDF opens the print window: choose "Save as PDF" as the printer.',
   'aes-encryption-decryption': [
     'Use GCM with a 256-bit key unless another system forces something else.',
     'Never encrypt two messages with the same key and IV. Leave the IV empty and a fresh one is made each time.',
