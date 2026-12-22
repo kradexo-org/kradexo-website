@@ -66,6 +66,10 @@ export function MarkdownTool() {
   const fileInput = useRef<HTMLInputElement>(null);
   const syncing = useRef<'editor' | 'preview' | null>(null);
   const noteTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hist = useRef(new M.History());
+  const [, setTick] = useState(0);
+  const srcRef = useRef(src);
+  srcRef.current = src;
 
   // DOMPurify needs the browser, so the page renders after it loads
   const html = useMemo(() => (ready ? M.render(src) : ''), [src, ready]);
@@ -125,17 +129,38 @@ export function MarkdownTool() {
     requestAnimationFrame(() => { syncing.current = null; });
   };
 
+  // Every change goes through here so it can be undone
+  const change = (next: string, kind: 'type' | 'edit' = 'edit') => {
+    hist.current.record(srcRef.current, next, kind);
+    srcRef.current = next;
+    setSrc(next);
+    setTick(t => t + 1);
+  };
+  const step = (dir: 'undo' | 'redo') => {
+    const snap = dir === 'undo' ? hist.current.undo(srcRef.current) : hist.current.redo(srcRef.current);
+    if (!snap) return;
+    srcRef.current = snap.value;
+    setSrc(snap.value);
+    setTick(t => t + 1);
+    const el = editor.current;
+    if (el && view !== 'preview') requestAnimationFrame(() => { el.focus(); el.setSelectionRange(snap.caret, snap.caret); });
+  };
+
   const act = (kind: string) => {
     const el = editor.current;
     if (!el) return;
     const e = M.apply(kind, el.value, el.selectionStart, el.selectionEnd);
-    setSrc(e.value);
+    change(e.value);
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(e.start, e.end); });
   };
 
   const keys = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const el = e.currentTarget;
     if ((e.metaKey || e.ctrlKey) && !e.altKey) {
+      const k = e.key.toLowerCase();
+      // Ctrl/⌘+Z undoes; Ctrl/⌘+Shift+Z and Ctrl+Y redo
+      if (k === 'z') { e.preventDefault(); step(e.shiftKey ? 'redo' : 'undo'); return; }
+      if (k === 'y' && !e.metaKey) { e.preventDefault(); step('redo'); return; }
       const hit = TOOLS.find(t => t[3] === e.key.toLowerCase());
       if (hit) { e.preventDefault(); act(hit[0]); return; }
     }
@@ -143,7 +168,7 @@ export function MarkdownTool() {
     if (e.key === 'Tab' && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
       const { selectionStart: s, selectionEnd: en, value } = el;
-      setSrc(value.slice(0, s) + '  ' + value.slice(en));
+      change(value.slice(0, s) + '  ' + value.slice(en));
       requestAnimationFrame(() => el.setSelectionRange(s + 2, s + 2));
     }
   };
@@ -152,7 +177,7 @@ export function MarkdownTool() {
     if (!f) return;
     if (f.size > MAX_FILE) { say('Files up to 5 MB open here; this one is larger.'); return; }
     if (!/\.(md|markdown|mdown|mkd|txt)$/i.test(f.name) && f.type && !f.type.startsWith('text/')) { say('That does not look like a Markdown or text file.'); return; }
-    setSrc(await f.text());
+    change(await f.text());
     say(`Opened ${f.name}`);
   };
 
@@ -178,7 +203,7 @@ export function MarkdownTool() {
     document.body.append(frame);
     say('Choose "Save as PDF" in the print window.');
   };
-  const clear = () => { setSrc(''); editor.current?.focus(); };
+  const clear = () => { change(''); editor.current?.focus(); say('Cleared. Press Ctrl/⌘ + Z to undo.'); };
 
   const drop = (e: React.DragEvent) => { e.preventDefault(); open(e.dataTransfer.files[0]); };
 
@@ -199,6 +224,11 @@ export function MarkdownTool() {
       </div>
 
       <div className="md-format" role="toolbar" aria-label="Formatting">
+        <button type="button" className="md-btn md-undo" title="Undo (Ctrl/⌘ + Z)" aria-label="Undo" disabled={!hist.current.canUndo}
+          onMouseDown={e => e.preventDefault()} onClick={() => step('undo')}>↶</button>
+        <button type="button" className="md-btn md-redo" title="Redo (Ctrl/⌘ + Shift + Z)" aria-label="Redo" disabled={!hist.current.canRedo}
+          onMouseDown={e => e.preventDefault()} onClick={() => step('redo')}>↷</button>
+        <span className="md-sep" aria-hidden="true" />
         {TOOLS.map(([kind, label, icon, key]) => (
           <button key={kind} type="button" className={`md-btn md-${kind}`} title={key ? `${label} (Ctrl/⌘ + ${key.toUpperCase()})` : label} aria-label={label}
             disabled={view === 'preview'} onMouseDown={e => e.preventDefault()} onClick={() => act(kind)}>{icon}</button>
@@ -209,7 +239,7 @@ export function MarkdownTool() {
         <div className="md-pane md-edit" hidden={view === 'preview'} onDragOver={e => e.preventDefault()} onDrop={drop}>
           <label htmlFor="md-input" className="sr-only">Markdown</label>
           <textarea id="md-input" ref={editor} value={src} spellCheck autoCapitalize="sentences" placeholder="Type or paste Markdown, or drop a .md file here"
-            onChange={e => setSrc(e.target.value)} onKeyDown={keys} onScroll={() => sync('editor')} />
+            onChange={e => change(e.target.value, 'type')} onKeyDown={keys} onScroll={() => sync('editor')} />
         </div>
         <div className="md-pane md-view" hidden={view === 'write'}>
           <div id="md-preview" ref={preview} className={`result md-body md-${theme}`} aria-label="Preview" aria-live="off" tabIndex={0}
@@ -232,7 +262,7 @@ export function MarkdownTool() {
         <button type="button" className="chip" onClick={printPdf} disabled={!src}>Export PDF</button>
         <button type="button" className="chip" onClick={copyHtml} disabled={!src}>Copy HTML</button>
         <span className="md-gap" />
-        <button type="button" className="chip" onClick={() => setSrc(SAMPLE)}>Sample</button>
+        <button type="button" className="chip" onClick={() => change(SAMPLE)}>Sample</button>
         <button type="button" className="chip" onClick={clear} disabled={!src}>Clear</button>
       </div>
     </div>
