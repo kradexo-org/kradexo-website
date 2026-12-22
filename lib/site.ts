@@ -1,4 +1,5 @@
 import { TOOL_META } from './tools/meta';
+import { TOOL_ICONS } from './tools/icons';
 
 export const SITE = {
   name: 'Kradexo',
@@ -101,7 +102,7 @@ export const ITEMS: Item[] = [
   },
   // Chhote tools: lib/tools/meta.ts
   ...TOOL_META.map(([topic, slug, group, name, description, words]): Item => ({
-    slug, type: 'tool', topic: topic as Topic, group, name, description, href: `/${topic}/${slug}`, icon: TOPICS[topic as Topic].icon, words,
+    slug, type: 'tool', topic: topic as Topic, group, name, description, href: `/${topic}/${slug}`, icon: TOOL_ICONS[slug] ?? TOPICS[topic as Topic].icon, words,
   })),
 ];
 // Wahi topics jinme kuch hai.
