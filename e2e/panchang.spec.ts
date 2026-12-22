@@ -150,3 +150,36 @@ test('hindu calendar: click a day, see festival and the Rahu Kaal and Choghadiya
   await expect(page.locator('.hc-list')).toContainText('धनतेरस');
   expect(errors).toEqual([]);
 });
+
+test.describe('vrat pages and rashi calculator', () => {
+  test('Ekadashi list has the known dates', async ({ page }) => {
+    await page.goto('/devotional/ekadashi-dates');
+    const t = await page.locator('.vr').innerText();
+    for (const s of ['25 जून 2026', '20 दिसंबर 2026', '14 जून 2027', '10 नवंबर 2027']) expect(t).toContain(s);
+    expect(await page.locator('.vr tbody tr').count()).toBe(49);
+  });
+  test('Purnima and Amavasya lists', async ({ page }) => {
+    await page.goto('/devotional/purnima-amavasya-dates');
+    const t = await page.locator('.vr').innerText();
+    for (const s of ['29 जुलाई 2026', '10 अक्टूबर 2026', '18 जुलाई 2027']) expect(t).toContain(s);
+  });
+  test('Pradosh and Sankashti lists', async ({ page }) => {
+    await page.goto('/devotional/pradosh-sankashti-dates');
+    const t = await page.locator('.vr').innerText();
+    expect(t).toContain('प्रदोष');
+    expect(t).toContain('संकष्टी');
+    expect(await page.locator('.vr tbody tr').count()).toBeGreaterThan(60);
+  });
+  test('rashi: known birth gives the right Moon sign', async ({ page }) => {
+    await page.goto('/devotional/rashi-calculator');
+    await page.locator('#t-date').fill('2026-12-22');
+    await page.locator('#t-time').fill('07:10');
+    await expect(page.locator('.rs .result')).toContainText('वृषभ राशि');
+    await expect(page.locator('.rs .result')).toContainText('कृत्तिका');
+    await page.locator('#t-date').fill('2027-02-14');
+    await page.locator('#t-time').fill('12:00');
+    await expect(page.locator('.rs .result')).toContainText('वृषभ राशि');
+    await page.locator('#t-time').fill('10:00');
+    await expect(page.locator('.rs .result')).toContainText('मेष राशि');
+  });
+});

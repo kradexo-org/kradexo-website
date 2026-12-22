@@ -195,3 +195,47 @@ export function dayLite(c: City, y: number, m: number, d: number) {
   const tithi = tithiAt(sunrise);
   return { sunrise, tithi, month: hinduMonth(sunrise, tithi.paksha === 'Krishna') };
 }
+
+// ---- Rashi (janm kundli ka seedha hissa): chandra rashi, nakshatra, pada aur naam ka pehla akshar ----
+export const RASHIS = ['Mesha', 'Vrishabha', 'Mithuna', 'Karka', 'Simha', 'Kanya', 'Tula', 'Vrishchika', 'Dhanu', 'Makara', 'Kumbha', 'Meena'];
+export const RASHIS_HI = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुंभ', 'मीन'];
+export const RASHIS_WEST = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+const RASHI_LORDS = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
+const RASHI_LORDS_HI = ['मंगल', 'शुक्र', 'बुध', 'चंद्र', 'सूर्य', 'बुध', 'शुक्र', 'मंगल', 'गुरु', 'शनि', 'शनि', 'गुरु'];
+const NAK_LORDS = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury'];
+const NAK_LORDS_HI = ['केतु', 'शुक्र', 'सूर्य', 'चंद्र', 'मंगल', 'राहु', 'गुरु', 'शनि', 'बुध'];
+// Har nakshatra ke chaar pada ke naam ke shuruaati akshar
+export const NAAM_AKSHAR = [
+  ['चू', 'चे', 'चो', 'ला'], ['ली', 'लू', 'ले', 'लो'], ['अ', 'ई', 'उ', 'ए'], ['ओ', 'वा', 'वी', 'वू'], ['वे', 'वो', 'का', 'की'], ['कू', 'घ', 'ङ', 'छ'],
+  ['के', 'को', 'हा', 'ही'], ['हू', 'हे', 'हो', 'डा'], ['डी', 'डू', 'डे', 'डो'], ['मा', 'मी', 'मू', 'मे'], ['मो', 'टा', 'टी', 'टू'], ['टे', 'टो', 'पा', 'पी'],
+  ['पू', 'ष', 'ण', 'ठ'], ['पे', 'पो', 'रा', 'री'], ['रू', 'रे', 'रो', 'ता'], ['ती', 'तू', 'ते', 'तो'], ['ना', 'नी', 'नू', 'ने'], ['नो', 'या', 'यी', 'यू'],
+  ['ये', 'यो', 'भा', 'भी'], ['भू', 'धा', 'फा', 'ढा'], ['भे', 'भो', 'जा', 'जी'], ['खी', 'खू', 'खे', 'खो'], ['गा', 'गी', 'गू', 'गे'], ['गो', 'सा', 'सी', 'सू'],
+  ['से', 'सो', 'दा', 'दी'], ['दू', 'थ', 'झ', 'ञ'], ['दे', 'दो', 'चा', 'ची'],
+];
+
+// Janm ke samay (IST) par chandra aur surya ki sthiti. Time zone: IST (UTC+5:30).
+export function birthRashi(y: number, m: number, d: number, hh: number, mm: number) {
+  const at = Date.UTC(y, m - 1, d, hh, mm) - IST_MS;
+  const t = new Date(at);
+  const moon = moonSidereal(t);
+  const sun = norm(A.SunPosition(t).elon - ayanamsa(t));
+  const rashi = Math.floor(moon / 30);
+  const nak = Math.floor(moon / NAK);
+  const pada = Math.floor((moon - nak * NAK) / (NAK / 4)) + 1;
+  const tithi = tithiAt(at);
+  return {
+    at, moon, rashi, rashiName: RASHIS[rashi], rashiHi: RASHIS_HI[rashi], rashiWest: RASHIS_WEST[rashi], rashiLord: RASHI_LORDS[rashi], rashiLordHi: RASHI_LORDS_HI[rashi],
+    nakshatra: nak, nakshatraName: NAKSHATRAS[nak], nakshatraHi: NAKSHATRAS_HI[nak], pada, nakLord: NAK_LORDS[nak % 9], nakLordHi: NAK_LORDS_HI[nak % 9],
+    akshar: NAAM_AKSHAR[nak][pada - 1], aksharAll: NAAM_AKSHAR[nak],
+    sunRashi: Math.floor(sun / 30), degInRashi: moon - rashi * 30, tithi,
+  };
+}
+// Chandra kab agli rashi mein jata hai (jaanch ke liye)
+export function moonRashiChange(from: number) {
+  const r0 = Math.floor(moonSidereal(new Date(from)) / 30);
+  let t = from;
+  while (Math.floor(moonSidereal(new Date(t)) / 30) === r0) t += 10 * MIN;
+  let lo = t - 10 * MIN, hi = t;
+  while (hi - lo > 1000) { const mid = (lo + hi) / 2; if (Math.floor(moonSidereal(new Date(mid)) / 30) === r0) lo = mid; else hi = mid; }
+  return Math.round(hi);
+}

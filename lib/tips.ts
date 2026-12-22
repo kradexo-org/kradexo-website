@@ -140,6 +140,30 @@ export const TIPS: Record<string, string[]> = {
     'For an admission or a job form, use the formula printed on your marksheet or in the notice, not a general one.',
     'If both a percentage and a CGPA are asked for, write the one in your official document and attach the conversion rule.',
   ],
+  'ekadashi-dates': [
+    'Smarta and Vaishnava families can keep the vrat on different days. The note under the list gives the Vaishnava date where it differs.',
+    'Fast on Ekadashi and break it on Dwadashi after sunrise. The parana window is inside Dwadashi tithi, so check the exact time for your city in the Aaj ka Panchang tool.',
+    'Nirjala, Devshayani, Devutthana and Mokshada are the best known. Use the highlighted row to see the next one.',
+    'If you keep every Ekadashi, note the count: a year has 24, and an adhika month adds two.',
+  ],
+  'purnima-amavasya-dates': [
+    'The date shown is the day the tithi is observed. The tithi can start the evening before, so check the start and end time in the calendar before a puja.',
+    'Amavasya on Monday is Somvati Amavasya, and the Amavasya of Ashwina in Pitru Paksha is Sarva Pitru Amavasya. The festival is written under the date.',
+    'Purnima is a common day for Satyanarayan katha, a holy dip and charity, but customs differ by family and region.',
+    'The list has both Purnima and Amavasya, so you can plan a whole lunar cycle in one place.',
+  ],
+  'pradosh-sankashti-dates': [
+    'Pradosh vrat falls on the day when Trayodashi is present in the evening twilight, so it can differ from the sunrise tithi.',
+    'Sankashti Chaturthi is kept for Ganesha and is broken after moonrise. Check moonrise for your city in the Aaj ka Panchang tool.',
+    'A Pradosh on Monday is Soma Pradosh and on Saturday is Shani Pradosh. The weekday changes the name of the vrat.',
+    'Masik Shivaratri comes every month on Krishna Chaturdashi. Maha Shivaratri is the one in Phalguna.',
+  ],
+  'rashi-calculator': [
+    'Use the time on the birth certificate in Indian Standard Time. A few minutes can change the pada, and the Moon changes rashi about every two and a half days.',
+    'If the time is unknown, the page tells you whether the Moon changes rashi that day and at what time, so you know if the answer is certain.',
+    'This is the Vedic Moon sign, not the Western Sun sign. A person born in mid-April is Aries in the West, while the Vedic Moon sign can be any of the twelve.',
+    'The name letter comes from the pada of the nakshatra. Many families choose a name that starts with it, but you are free to follow your own tradition.',
+  ],
   'hindu-calendar': [
     'Tap any date to see its full panchang, Rahu Kaal and Choghadiya on the same page, without changing screens.',
     'The orange dot marks a festival and the green dot marks a vrat such as Ekadashi, Pradosh, Sankashti, Purnima or Amavasya.',

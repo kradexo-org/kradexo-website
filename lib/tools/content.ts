@@ -120,6 +120,66 @@ export const ARTICLES: Record<string, Article> = {
       ['How big a file can I encrypt?', 'Up to 200 MB, read into memory on your device.'],
     ],
   },
+  'ekadashi-dates': {
+    lead: '2026 और 2027 की सभी एकादशी व्रत की तारीखें, नाम और पक्ष के साथ। Every Ekadashi vrat date for 2026 and 2027 in one list.',
+    how: [
+      'एकादशी हर पक्ष की ग्यारहवीं तिथि है, इसलिए महीने में दो बार आती है। सूची में हर तारीख के साथ वार, एकादशी का नाम और शुक्ल या कृष्ण पक्ष दिया है। The next Ekadashi is highlighted when you open the page.',
+      'Ekadashi is kept as a fast and broken on Dwadashi the next morning after sunrise. The date shown here is the day on which the vrat is observed in the common North India panchang, and it can differ from the day the tithi begins.',
+      'The list for each year is on this page, so you can plan travel and fasting well ahead. Below it there is a short note for the Vaishnava sampradaya, who keep a few of these Ekadashi on the following day.',
+    ],
+    faq: [
+      ['2026 में निर्जला एकादशी कब है?', 'निर्जला एकादशी 2026 में 25 जून को है। 2027 में यह 14 जून को पड़ती है।'],
+      ['When is Devutthana Ekadashi?', 'Devutthana Ekadashi is on 20 November 2026 and on 10 November 2027. Vaishnava families keep it on 21 November 2026.'],
+      ['मोक्षदा एकादशी कब है?', 'मोक्षदा एकादशी 20 दिसंबर 2026 को है, उसी दिन गीता जयंती भी है। 2027 में यह 9 दिसंबर को है।'],
+      ['Why do some years have more than 24 Ekadashi?', 'A year with an adhika month has two extra Ekadashi, called Padmini and Parama. 2026 has them, on 27 May and 11 June.'],
+      ['पारण कब करना चाहिए?', 'पारण द्वादशी तिथि में सूर्योदय के बाद किया जाता है। अपने शहर का सटीक समय आज का पंचांग पेज पर देखें।'],
+    ],
+  },
+  'purnima-amavasya-dates': {
+    lead: '2026 और 2027 की सभी पूर्णिमा और अमावस्या की तारीखें, उस दिन के त्योहार के साथ। Every Purnima and Amavasya date for 2026 and 2027.',
+    how: [
+      'पूर्णिमा पूरे चंद्रमा की रात है और अमावस्या बिना चंद्रमा की। दोनों की तारीखें अलग-अलग सूची में हैं, और अगर उसी दिन कोई त्योहार है तो वह तारीख के नीचे लिखा है। Purnima and Amavasya each have their own list for both years.',
+      'Both tithis can begin the evening before and end the next afternoon, so the observed date is the day on which the tithi is considered, as in the common North India panchang. For a puja at a fixed hour, check the start and end time in the calendar tool.',
+      'Use the lists to plan Satyanarayan katha, a holy dip, shraddha, or a monthly fast. A Monday Amavasya is called Somvati Amavasya, and the Amavasya of Pitru Paksha is Sarva Pitru Amavasya.',
+    ],
+    faq: [
+      ['गुरु पूर्णिमा कब है?', 'गुरु पूर्णिमा 29 जुलाई 2026 को है। 2027 में यह 18 जुलाई को है।'],
+      ['When is Sharad Purnima?', 'Sharad Purnima is on 25 October 2026 and on 14 October 2027.'],
+      ['दिवाली की अमावस्या कब है?', 'दिवाली 8 नवंबर 2026 को है, जो कार्तिक की अमावस्या है। उससे अगली अमावस्या 9 नवंबर को पड़ती है, इसलिए दोनों तारीखें सूची में हैं।'],
+      ['Which is Sarva Pitru Amavasya?', 'Sarva Pitru Amavasya, the last day of Pitru Paksha, is on 10 October 2026 and on 29 September 2027.'],
+      ['Is Purnima the same as Poornima?', 'Yes, both spellings mean the full moon day. The list is the same.'],
+    ],
+  },
+  'pradosh-sankashti-dates': {
+    lead: 'प्रदोष व्रत, संकष्टी चतुर्थी और मासिक शिवरात्रि की 2026 और 2027 की तारीखें। Pradosh, Sankashti Chaturthi and Masik Shivaratri dates for 2026 and 2027.',
+    how: [
+      'प्रदोष व्रत शिव जी का व्रत है, जो त्रयोदशी की संध्या में रखा जाता है। संकष्टी चतुर्थी गणेश जी की है और कृष्ण पक्ष की चतुर्थी पर आती है। Each vrat has its own list, with the weekday and the name.',
+      'The name of a Pradosh changes with the weekday: Soma Pradosh on Monday, Bhauma on Tuesday, Shani on Saturday, and so on. Sankashti Chaturthi has a different name in each month, and the vrat is broken after moonrise.',
+      'Masik Shivaratri comes on Krishna Chaturdashi each month, and the one in Phalguna is Maha Shivaratri. Pradosh depends on the evening twilight, so its date can differ from the tithi at sunrise.',
+    ],
+    faq: [
+      ['महाशिवरात्रि 2026 में कब है?', 'महाशिवरात्रि 15 फ़रवरी 2026 को है। 2027 में यह 6 मार्च को है।'],
+      ['When is Karwa Chauth?', 'Karwa Chauth is on 29 October 2026 and on 18 October 2027. It falls on the same day as the Sankashti Chaturthi of that month.'],
+      ['सोम प्रदोष का क्या महत्व है?', 'सोमवार को पड़ने वाला प्रदोष सोम प्रदोष कहलाता है और शिव पूजा के लिए खास माना जाता है। सूची में हर प्रदोष का वार लिखा है।'],
+      ['How many Pradosh are there in a year?', 'There are about 24 to 26 in a year, two in each lunar month. The list shows 25 in 2026 and 25 in 2027.'],
+      ['संकष्टी का व्रत कब खोलते हैं?', 'संकष्टी का व्रत चंद्रोदय के बाद खोला जाता है। अपने शहर का चंद्रोदय आज का पंचांग पेज पर देखें।'],
+    ],
+  },
+  'rashi-calculator': {
+    lead: 'जन्म की तारीख और समय से चंद्र राशि, नक्षत्र, पद और नाम का पहला अक्षर निकालें। Find your Moon sign, nakshatra, pada and name letter from your birth date and time.',
+    how: [
+      'जन्म की तारीख और भारतीय समय डालें। पेज उस समय चंद्रमा की असली स्थिति निकालकर बताता है कि वह किस राशि और किस नक्षत्र में था। Enter your date and time of birth in Indian Standard Time.',
+      'The zodiac is divided into twelve rashis of 30 degrees and 27 nakshatras of 13 degrees 20 minutes. Each nakshatra has four padas, and each pada has a name letter. The Moon sign is the rashi in which the Moon stood at birth, which is what Hindu astrology calls your rashi.',
+      'The Moon changes rashi about every two and a half days, so the time matters. If you do not know it, the page shows whether the Moon changes rashi on that date and at what time. The calculation is Vedic, with the Lahiri ayanamsa, so it can differ from your Western Sun sign.',
+    ],
+    faq: [
+      ['मेरी राशि कैसे पता करें?', 'अपनी जन्म की तारीख और समय डालें। ऊपर चंद्र राशि दिखेगी, और सूर्य राशि भी अलग से दी है।'],
+      ['What is the difference between Moon sign and Sun sign?', 'The Moon sign is the rashi of the Moon at birth and is used for the name and horoscope in India. The Sun sign is the one in a Western newspaper, and the Vedic Sun sign is usually a month different.'],
+      ['नाम का पहला अक्षर कैसे तय होता है?', 'जन्म नक्षत्र के पद से। हर नक्षत्र के चार पद हैं और हर पद का एक अक्षर है, जो पेज पर दिखता है।'],
+      ['Is the result a prediction?', 'No. It only gives the position of the Moon from astronomy. How to use it in a name or a horoscope is for your pandit and your family tradition.'],
+      ['क्या विदेश में जन्म पर यह चलेगा?', 'हां, पर समय भारतीय मानक समय में बदलकर डालें, क्योंकि गणना इसी समय पर आधारित है।'],
+    ],
+  },
   'hindu-calendar': {
     lead: 'हिंदू कैलेंडर 2026 और 2027: हर दिन की तिथि, त्योहार और व्रत, और किसी भी तारीख पर क्लिक करके पंचांग। A Hindu calendar of tithis, festivals and vrat days with Rahu Kaal and Choghadiya for each day.',
     how: [
