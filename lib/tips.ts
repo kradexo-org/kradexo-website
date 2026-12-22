@@ -90,6 +90,12 @@ export const TIPS: Record<string, string[]> = {
     'Food, tea and fruit also count toward your water. Do not try to drink it all in the evening.',
     'If you have kidney or heart problems, follow your doctor and not a calculator.',
   ],
+  'aes-encryption-decryption': [
+    'Use GCM with a 256-bit key unless another system forces something else.',
+    'Never encrypt two messages with the same key and IV. Leave the IV empty and a fresh one is made each time.',
+    'Tick "IV at the start" and you only have to keep the key: the IV travels with the data.',
+    'Press "Send to Decrypt" to check a result straight away with the same settings.',
+  ],
   'password-generator': [
     'Length matters more than symbols. A long random password of 16 or more characters is far harder to guess than a short one with symbols.',
     'Use a different password for every account, and keep them in a password manager rather than a note.',

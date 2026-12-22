@@ -60,6 +60,22 @@ export const ARTICLES: Record<string, Article> = {
     ],
     sources: [['ICMR-NIN Dietary Guidelines for Indians', 'https://nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf']],
   },
+  'aes-encryption-decryption': {
+    lead: 'Encrypt or decrypt text and files with AES. Pick the mode, key size and IV; nothing leaves your device.',
+    how: [
+      'AES uses one secret key to lock and unlock data. The key must be exactly 16, 24 or 32 bytes for AES-128, AES-192 or AES-256. Type it as text, hex or Base64, or press Generate key.',
+      'Choose GCM for anything new. It adds a 16-byte tag, so a wrong key or changed data is caught instead of giving garbage. CBC and CTR hide the text but cannot detect changes. ECB is only for matching old systems: equal input blocks give equal output.',
+      'Every mode except ECB needs an IV: 12 bytes for GCM, 16 for CBC and CTR. It need not be secret, but must be new for each message under the same key. Leave it empty and a random one is made. Save it, or tick "IV at the start" to carry it in front of the output.',
+      'The output matches Java (AES/GCM/NoPadding, AES/CBC/PKCS5Padding), Node.js, Python and OpenSSL with the same key and IV. Text and files never leave your browser.',
+    ],
+    faq: [
+      ['Is it safe to paste a real key here?', 'Everything runs on your device and nothing is sent. It keeps working offline once loaded. Still, prefer test keys.'],
+      ['Why "wrong key, wrong IV, or the data was changed"?', 'The GCM tag check failed. Check the key and its encoding, the IV, whether the IV is at the start, and Base64 versus hex.'],
+      ['PKCS5 or PKCS7 padding?', 'For AES they are the same. NoPadding needs input in whole 16-byte blocks.'],
+      ['Can I use a password as the key?', 'A 16 or 32-character password as UTF-8 works, but short passwords are easy to guess. Prefer a generated key.'],
+      ['How big a file can I encrypt?', 'Up to 200 MB, read into memory on your device.'],
+    ],
+  },
   'password-generator': {
     lead: 'Choose a length and what to include. A new password is made on your device.',
     how: [
