@@ -90,6 +90,17 @@ export const TIPS: Record<string, string[]> = {
     'Food, tea and fruit also count toward your water. Do not try to drink it all in the evening.',
     'If you have kidney or heart problems, follow your doctor and not a calculator.',
   ],
+  'qr-code-generator': [
+    'Print it at least 2 cm wide, and bigger if people scan from far away. A good rule: width = scan distance ÷ 10.',
+    'Keep the quiet zone of 4 modules around the code, and keep dark code on a light background.',
+    'With a logo, use error correction H and check that the scan test still passes.',
+    'Test the printed code with two different phones before you print hundreds.',
+  ],
+  'qr-code-scanner': [
+    'Hold the phone 15 to 30 cm away and let the whole code, with its white border, fit in the frame.',
+    'A screenshot works too: paste it with Ctrl or ⌘ + V.',
+    'Check a link before opening it. Stickers over real QR codes are a common scam.',
+    'For a Wi-Fi code you can copy the password even if your phone does not join automatically.',
   'markdown-previewer': [
     'Your text is saved in this browser as you type, so a closed tab or reload does not lose it.',
     'Use Ctrl or ⌘ with B, I or K for bold, italic and a link.',

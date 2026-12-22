@@ -17,6 +17,8 @@ export const TOOL_META: ToolMeta[] = [
   ['devotional', 'jaap-counter', 'Mantra & jaap', 'Jaap Counter', 'Tap to count mantra jaap, 108 beads to a mala', 'mala mantra naam japa जाप'],
   ['india', 'number-to-words-indian', 'Govt forms', 'Number to Words (Indian)', 'Write amounts in lakh and crore, in English and Hindi', 'rupees cheque lakh crore hindi'],
   ['kids', 'multiplication-table', 'Maths', 'Multiplication Table Maker', 'Make and print times tables (pahade) for any number', 'pahada table print'],
+  ['business', 'qr-code-generator', 'QR & labels', 'QR Code Generator', 'Make QR codes for links, Wi-Fi, contacts, email, SMS and phone; add colours and a logo, export PNG, SVG or PDF', 'qr code maker wifi vcard batch csv logo png svg pdf'],
+  ['business', 'qr-code-scanner', 'QR & labels', 'QR Code Scanner', 'Read a QR code with your camera or from a photo or screenshot', 'qr reader scan decode camera image wifi'],
   ['business', 'profit-margin-calculator', 'Profit & pricing', 'Profit Margin Calculator', 'Profit, margin and markup from cost and selling price', 'markup price shop'],
   ['creator', 'youtube-title-length-checker', 'YouTube', 'YouTube Title Length Checker', 'Count your title and preview where it may be cut off', 'video title seo'],
   ['property', 'bigha-to-acre-converter', 'Bigha/acre/gaj', 'Bigha to Acre Converter', 'Convert bigha to acre, hectare and gaj for your area', 'land zameen guntha'],
