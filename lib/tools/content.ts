@@ -60,6 +60,90 @@ export const ARTICLES: Record<string, Article> = {
     ],
     sources: [['ICMR-NIN Dietary Guidelines for Indians', 'https://nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf']],
   },
+  'image-to-base64': {
+    lead: 'Turn an image into Base64 for HTML, CSS, Markdown or JSON, or paste Base64 to get the image back. Nothing is uploaded.',
+    how: [
+      'Choose, drop or paste an image. You get the Base64 code straight away, with ready-made snippets for an HTML img tag, a CSS background, Markdown and JSON. Copy the one you need or download it as a text file.',
+      'Base64 writes the bytes of a file as plain letters and digits, so an image can live inside HTML, CSS, an email or a JSON request instead of a separate file. The text is about a third bigger than the image, which is why it suits icons and small logos, not photos.',
+      'To go the other way, switch to Base64 to Image and paste a data URL, a plain Base64 string or even a whole img tag. The tool reads the real image type from the bytes, shows a preview and lets you download the file.',
+    ],
+    faq: [
+      ['Is my image uploaded?', 'No. It is read and converted in your browser, so private screenshots never leave your device.'],
+      ['When should I inline an image?', 'For small icons and logos under about 10 KB, inlining saves a request. Larger images load faster as normal files that the browser can cache.'],
+      ['Why does decoding fail?', 'The string is cut short, has extra characters, or is not an image. Copy the whole value, including any = at the end.'],
+      ['Does it work with SVG?', 'Yes, in both directions, including URL-encoded SVG data URLs.'],
+    ],
+  },
+  'color-picker': {
+    lead: 'Pick a colour and get its HEX, RGB, HSL, HSV and CMYK codes, with lighter and darker shades and colours that go with it.',
+    how: [
+      'Click the big swatch to choose a colour, or type or paste a code into any box: a HEX value, rgb(), hsl(), HSV, CMYK or a CSS name such as tomato. Every other box updates at once, and each has its own Copy button.',
+      'Pick from screen takes a colour from anywhere on your display, in Chrome and Edge on a computer. In any browser, Pick from an image lets you open a photo, logo or screenshot and click the exact pixel, with a zoom view to aim.',
+      'Below the codes you see the closest colour name, how well white and black text read on it, ten lighter and darker shades, and matching sets such as complementary and triadic. Click any swatch to use it. Your recent colours are kept in this browser.',
+    ],
+    faq: [
+      ['Why does CMYK print differently?', 'Screens mix light and printers mix ink. Treat CMYK here as a starting point and ask your printer for a proof.'],
+      ['What do AA and AAA mean?', 'They are WCAG contrast levels. AA needs 4.5 to 1 for normal text, AAA needs 7 to 1.'],
+      ['Why is Pick from screen missing?', 'Only Chromium browsers on a computer offer it. Use Pick from an image instead.'],
+      ['Is my image uploaded?', 'No. It is drawn in your browser and never leaves your device.'],
+    ],
+  },
+  'merge-pdf': {
+    lead: 'Join several PDF files into one, in the order you choose. It works in your browser, so your documents are never uploaded.',
+    how: [
+      'Choose or drop your PDFs. Each one shows its first page, its page count and its size. Drag them into the order you want, or use the arrow buttons, and remove any you added by mistake.',
+      'To use only part of a file, type its pages in the Pages box, such as 1-3, 5 or 8-, which means page 8 to the end. Leave it empty to keep every page. You can also add a single PDF and pick pages from it.',
+      'Press Merge and download the new file. Pages are copied as they are, so text stays sharp and searchable, and links and fonts are kept.',
+    ],
+    faq: [
+      ['Are my files uploaded?', 'No. Everything happens in your browser, which makes it safe for contracts, statements and ID documents.'],
+      ['Is there a limit?', 'Up to 50 files and 200 MB in total. Very large files depend on your device memory.'],
+      ['Why is one file refused?', 'It is password-protected or damaged. Open it, save or print it as a new PDF without a password, and add that copy.'],
+      ['Does merging lower the quality?', 'No. Pages are copied without being redrawn or compressed.'],
+    ],
+  },
+  'split-pdf': {
+    lead: 'Pull pages out of a PDF, or split it into several files by range, one per page or every few pages. Nothing is uploaded.',
+    how: [
+      'Open a PDF and you see every page as a thumbnail. Choose how to split it. Extract pages makes one new PDF from the pages you click or type, which is also an easy way to drop pages you do not need.',
+      'Split by ranges makes one file for each range you type, such as 1-3, 4-6, 7- for three files. Every page gives each page its own file, and Every N pages cuts the document into equal parts, such as chapters of 10 pages.',
+      'Each page shows which new file it goes into, so you can check before you press the button. One result downloads as a PDF; several come together in a ZIP, numbered in order.',
+    ],
+    faq: [
+      ['Is my PDF uploaded?', 'No. The pages are copied in your browser, so private documents stay on your device.'],
+      ['Does splitting reduce quality?', 'No. Pages are copied exactly, with their text, images and links.'],
+      ['What does 8- mean?', 'Page 8 to the last page. A range like -3 means pages 1 to 3.'],
+      ['Why is my file refused?', 'It is password-protected or damaged. Save a copy without the password and open that.'],
+    ],
+  },
+  'pdf-to-image': {
+    lead: 'Turn the pages of a PDF into PNG or JPG images, at screen or print resolution. Your file is never uploaded.',
+    how: [
+      'Open a PDF and choose PNG or JPG, the resolution and which pages to convert. PNG keeps text and lines crisp. JPG makes much smaller files and suits scanned pages and photos; set its quality with the slider.',
+      'Resolution decides the size in pixels: 72 DPI for chat and quick previews, 150 DPI for sharp images on screens, 300 DPI for printing. An A4 page at 150 DPI is about 1240 by 1754 pixels.',
+      'Press Convert. Pages are drawn one by one, with a progress bar and a Cancel button for long documents. Download a single page, or all of them together in one ZIP, named by page number.',
+    ],
+    faq: [
+      ['Is my PDF uploaded?', 'No. The pages are drawn in your browser, so the document never leaves your device.'],
+      ['Why do some fonts look different?', 'A few PDFs use fonts the browser cannot read exactly. Text is still drawn, with the closest match.'],
+      ['Why is the image big?', 'PNG at 300 DPI is large. Use JPG, or 150 DPI, for smaller files.'],
+      ['Can I convert one page only?', 'Yes. Type its number in the Pages box, such as 3, or a range such as 2-4.'],
+    ],
+  },
+  'gradient-generator': {
+    lead: 'Make a CSS gradient by eye, then copy the CSS or Tailwind classes, or download it as a PNG or SVG image.',
+    how: [
+      'Choose linear, radial or conic. For linear, drag the dial, type an angle or press an arrow. For radial and conic, move the centre with the sliders; radial can be an ellipse or a circle.',
+      'Colours sit on the bar under the preview. Click the bar to add a colour where you click, drag a marker to move it, or type an exact hex code and position in the list. You can use up to ten colours. Reverse flips the order, and Random or a preset gives you a starting point.',
+      'The CSS updates as you work, with a plain colour first as a fallback, and Tailwind CSS v4 classes sit below it. Download a PNG at any size up to 8000 pixels for slides, wallpapers or social posts, or an SVG that stays sharp at any size. Copy link saves the exact gradient.',
+    ],
+    faq: [
+      ['Why can I not download SVG for conic?', 'SVG has no conic gradients. Use the PNG download instead.'],
+      ['Do gradients work in every browser?', 'Linear and radial work everywhere. Conic works in all current browsers.'],
+      ['How do I make a hard edge?', 'Put two colours at the same position, such as 50% and 50%.'],
+      ['Is anything uploaded?', 'No. The gradient and the images are made in your browser.'],
+    ],
+  },
   'qr-code-generator': {
     lead: 'Make a QR code for a link, Wi-Fi, contact, email, SMS or phone number. Change colours, add a logo and download PNG, SVG or PDF. Nothing is uploaded.',
     how: [

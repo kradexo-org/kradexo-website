@@ -10,8 +10,7 @@ test('tools in the same category never share an icon', () => {
     expect(new Set(icons).size, `${topic}: ${icons.join(', ')}`).toBe(icons.length);
   }
   const slugs = new Set(TOOL_META.map(t => t[1]));
-  // Only tools still waiting to merge may be listed without being live
-  expect(Object.keys(TOOL_ICONS).filter(s => !slugs.has(s) && s !== 'regex-tester')).toEqual([]);
+  expect(Object.keys(TOOL_ICONS).filter(s => !slugs.has(s))).toEqual([]);
 });
 
 test('every tool card draws its icon', async ({ page }) => {

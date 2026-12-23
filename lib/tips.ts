@@ -90,6 +90,42 @@ export const TIPS: Record<string, string[]> = {
     'Food, tea and fruit also count toward your water. Do not try to drink it all in the evening.',
     'If you have kidney or heart problems, follow your doctor and not a calculator.',
   ],
+  'image-to-base64': [
+    'Inline only small images such as icons and logos. Above about 10 KB a normal file is usually faster.',
+    'For SVG icons in CSS, the data URL works in background-image and mask-image.',
+    'Paste a screenshot straight in with Ctrl or ⌘ + V.',
+    'To check a Base64 string from an API, switch to Base64 to Image and paste it.',
+  ],
+  'color-picker': [
+    'Paste a colour in any format, even rgb(30, 58, 138) or hsl(220, 64%, 33%), into its box.',
+    'Use Copy link to send someone the exact colour.',
+    'For buttons with white text, pick a shade that shows AA or better with white.',
+    'Take a screenshot of a website, then use Pick from an image to grab its brand colour.',
+  ],
+  'merge-pdf': [
+    'Name the result after the first file, then rename it when you save.',
+    'Use the Pages box to drop cover pages or blank pages while you merge.',
+    'On a phone, use the arrow buttons to reorder files.',
+    'To scan several pages into one PDF, scan each, then merge them here.',
+  ],
+  'split-pdf': [
+    'To delete pages, use Extract pages and keep everything except them.',
+    'Odd and Even help when a scanner put front and back sides in one file.',
+    'Type 8- for page 8 to the end.',
+    'Several results come in one ZIP, numbered so they stay in order.',
+  ],
+  'pdf-to-image': [
+    'Use JPG for scanned documents and PNG for text, charts and diagrams.',
+    'For WhatsApp or email, 150 DPI JPG at 80% quality is plenty.',
+    'For printing, choose 300 DPI.',
+    'Type a page number in Pages to convert just that page.',
+  ],
+  'gradient-generator': [
+    'Two colours at the same position give a sharp stripe instead of a blend.',
+    'Gradients between colours of similar lightness look smoother.',
+    'Add a third colour in the middle to stop a muddy grey band.',
+    'Use Copy link to save a gradient you like.',
+  ],
   'qr-code-generator': [
     'Print it at least 2 cm wide, and bigger if people scan from far away. A good rule: width = scan distance ÷ 10.',
     'Keep the quiet zone of 4 modules around the code, and keep dark code on a light background.',
