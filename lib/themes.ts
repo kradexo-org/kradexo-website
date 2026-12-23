@@ -88,6 +88,8 @@ export const TOOL_THEMES: Record<string, Partial<Theme>> = {
   'split-pdf': { anim: 'drift', glyphs: '✂ ▤ ⇵ ▥' },
   'pdf-to-image': { anim: 'drift', glyphs: '▤ ▣ ⇢ ◪' },
   'gradient-generator': { anim: 'drift', glyphs: '◐ ◑ ◒ ◓' },
+  'pdf-to-word': { anim: 'drift', glyphs: '▤ W ⇢ ¶' },
+  'word-to-pdf': { anim: 'drift', glyphs: 'W ⇢ ▤ ✓' },
   'qr-code-generator': { anim: 'drift', glyphs: '▦ ▪ ◼ ▫' },
   'qr-code-scanner': { anim: 'drift', glyphs: '▦ ◎ ▪ ⌖' },
   'markdown-previewer': { anim: 'drift', glyphs: '# * > `' },

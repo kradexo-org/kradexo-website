@@ -1,4 +1,6 @@
 import { ToolForm } from './ToolForm';
+import { WordToPdf } from './WordToPdf';
+import { PdfToWord } from './PdfToWord';
 import { GradientGenerator } from './GradientGenerator';
 import { PdfToImage } from './PdfToImage';
 import { SplitPdf } from './SplitPdf';
@@ -24,6 +26,8 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'jaap-counter': JaapCounter, 'jpg-to-png-converter': JpgToPng, 'png-to-jpg-converter': PngToJpg, 'spin-wheel': SpinWheel,
   'qr-code-generator': QrGenerator, 'qr-code-scanner': QrScanner, 'markdown-previewer': MarkdownTool, 'aes-encryption-decryption': AesTool,
   'regex-tester': RegexTool,
+  'word-to-pdf': WordToPdf,
+  'pdf-to-word': PdfToWord,
   'gradient-generator': GradientGenerator,
   'pdf-to-image': PdfToImage,
   'split-pdf': SplitPdf,

@@ -126,6 +126,18 @@ export const TIPS: Record<string, string[]> = {
     'Add a third colour in the middle to stop a muddy grey band.',
     'Use Copy link to save a gradient you like.',
   ],
+  'pdf-to-word': [
+    'Use Editable text for letters and reports, and Exact look for forms and designs.',
+    'After converting, check headings and page breaks in Word before you send the file.',
+    'If a PDF is password-protected, open it, print it to a new PDF without the password, and convert that.',
+    'For a scanned document, Exact look keeps every page as it was.',
+  ],
+  'word-to-pdf': [
+    'Choose Save as PDF for documents you will send or print: the text stays selectable.',
+    'In the print window, turn off headers and footers added by the browser if you see a date or web address.',
+    'If fonts look wrong, open the file in Word and embed fonts before saving it.',
+    'Old .doc files need saving as .docx first.',
+  ],
   'qr-code-generator': [
     'Print it at least 2 cm wide, and bigger if people scan from far away. A good rule: width = scan distance ÷ 10.',
     'Keep the quiet zone of 4 modules around the code, and keep dark code on a light background.',

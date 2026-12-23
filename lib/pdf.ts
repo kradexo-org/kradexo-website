@@ -27,7 +27,7 @@ export async function open(data: Uint8Array, name: string): Promise<PDFDocumentP
   const m = await pdfjs();
   const port = new Worker(new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url), { type: 'module' });
   try {
-    const doc = await m.getDocument({ data: data.slice(), worker: m.PDFWorker.create({ port }) }).promise;
+    const doc = await m.getDocument({ data: data.slice(), worker: m.PDFWorker.create({ port }), fontExtraProperties: true }).promise;
     workers.set(doc, port);
     return doc;
   } catch (e) { port.terminate(); throw friendly(e, name); }

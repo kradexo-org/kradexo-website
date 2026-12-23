@@ -784,3 +784,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .gg-preset:hover{border-color:var(--accent)}
 @media(max-width:560px){.gg-preview{height:170px}.gg .gg-list input.gg-hex{width:96px}.gg .gg-list .gg-pos input{width:66px}}
 @media(max-width:560px){.cp-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}.cp-row label{grid-column:1/-1}}
+.p2w-p{margin:0 0 8px}
+.w2p-preview{border:1px solid var(--line);border-radius:12px;background:#8883;max-height:75vh;overflow:auto;padding:12px 0}
+.w2p-preview .docx-wrapper{background:transparent!important;padding:0!important}
+.w2p-preview .docx-wrapper>section.docx{margin:0 auto 12px!important;box-shadow:0 2px 10px #0003!important}
