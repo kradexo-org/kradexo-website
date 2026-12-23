@@ -12,6 +12,10 @@ export const TOOL_META: ToolMeta[] = [
   ['health', 'water-intake-calculator', 'Diet & water', 'Water Intake Calculator', 'A rough daily water target from weight and activity', 'paani hydration'],
   ['security', 'password-generator', 'Passwords', 'Password Generator', 'Strong random passwords made on your own device', 'random secure'],
   ['math', 'percentage-calculator', 'Percent', 'Percentage Calculator', 'Percent of a number, what percent, and percent change', 'percent change increase'],
+  ['files', 'image-to-base64', 'Image', 'Image to Base64', 'Turn an image into a Base64 data URL for HTML, CSS or JSON, or a Base64 string back into an image', 'base64 encode decode data uri url inline img css png jpg svg'],
+  ['files', 'merge-pdf', 'PDF', 'Merge PDF', 'Join several PDF files into one, in the order you choose, without uploading them', 'combine join pdf files pages together one document'],
+  ['files', 'split-pdf', 'PDF', 'Split PDF', 'Pull pages out of a PDF or split it into several files by range, page or every N pages', 'extract pages separate divide pdf cut remove pages'],
+  ['files', 'pdf-to-image', 'PDF', 'PDF to Image', 'Turn PDF pages into PNG or JPG images at 72, 150 or 300 DPI, without uploading the file', 'pdf to jpg pdf to png convert pages pictures export dpi'],
   ['files', 'jpg-to-png-converter', 'Image', 'JPG to PNG Converter', 'Convert one or many JPG photos to PNG without uploading them', 'jpeg image convert bulk'],
   ['files', 'png-to-jpg-converter', 'Image', 'PNG to JPG Converter', 'Convert one or many PNG images to JPG without uploading them', 'jpeg image convert bulk photo'],
   ['career', 'cgpa-to-percentage-calculator', 'Exams & marks', 'CGPA to Percentage Calculator', 'Convert CGPA with the CBSE 9.5 rule or your own multiplier', 'cbse marks university'],
@@ -40,5 +44,7 @@ export const TOOL_META: ToolMeta[] = [
   ['language', 'krutidev-to-unicode-converter', 'Fonts', 'Kruti Dev to Unicode Converter', 'Turn Kruti Dev font text into Unicode Hindi', 'hindi mangal typing font'],
   ['everyday', 'spin-wheel', 'Spin wheel & random', 'Spin Wheel', 'Spin a wheel to pick a name or choice at random', 'random picker'],
   ['seo', 'meta-tag-length-checker', 'Meta & snippets', 'Meta Tag Length Checker', 'Check title and description length with a search preview', 'serp snippet seo'],
+  ['design', 'color-picker', 'Colors', 'Color Picker', 'Pick a colour from the screen or an image and get HEX, RGB, HSL, HSV and CMYK, with shades and matching colours', 'colour picker eyedropper hex rgb hsl hsv cmyk code shades palette convert'],
+  ['design', 'gradient-generator', 'Colors', 'Gradient Generator', 'Make linear, radial and conic CSS gradients and copy the CSS or Tailwind classes, or download PNG and SVG', 'css gradient background linear radial conic tailwind colour stops png svg'],
   ['design', 'color-contrast-checker', 'Colors', 'Color Contrast Checker', 'Test text and background colours against WCAG', 'accessibility colour ratio'],
 ];

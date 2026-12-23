@@ -1,4 +1,10 @@
 import { ToolForm } from './ToolForm';
+import { GradientGenerator } from './GradientGenerator';
+import { PdfToImage } from './PdfToImage';
+import { SplitPdf } from './SplitPdf';
+import { MergePdf } from './MergePdf';
+import { ColorPicker } from './ColorPicker';
+import { ImageBase64 } from './ImageBase64';
 import { JaapCounter } from './JaapCounter';
 import { JpgToPng, PngToJpg } from './ImageConvert';
 import { SpinWheel } from './SpinWheel';
@@ -18,6 +24,12 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'jaap-counter': JaapCounter, 'jpg-to-png-converter': JpgToPng, 'png-to-jpg-converter': PngToJpg, 'spin-wheel': SpinWheel,
   'qr-code-generator': QrGenerator, 'qr-code-scanner': QrScanner, 'markdown-previewer': MarkdownTool, 'aes-encryption-decryption': AesTool,
   'regex-tester': RegexTool,
+  'gradient-generator': GradientGenerator,
+  'pdf-to-image': PdfToImage,
+  'split-pdf': SplitPdf,
+  'merge-pdf': MergePdf,
+  'color-picker': ColorPicker,
+  'image-to-base64': ImageBase64,
   'hindu-calendar': HinduCalendar,
   'ekadashi-dates': () => <VratList variant="ekadashi" />, 'purnima-amavasya-dates': () => <VratList variant="purnima" />, 'pradosh-sankashti-dates': () => <VratList variant="pradosh" />,
   'rashi-calculator': RashiTool,
