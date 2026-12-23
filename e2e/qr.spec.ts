@@ -85,3 +85,24 @@ test('batch: a CSV list becomes a ZIP of codes, bad rows are named', async ({ pa
   expect(zip.toString('latin1')).toContain('first.png');
   expect(zip.toString('latin1')).toContain('second.png');
 });
+
+test('colours can be typed as hex codes and stay in step with the picker', async ({ page }) => {
+  await page.goto('/business/qr-code-generator');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const hex = page.locator('#qr-fg-hex');
+  const picker = page.locator('#qr-fg');
+  await hex.fill('#1e3a8a');
+  await expect(picker).toHaveValue('#1e3a8a');
+  await hex.fill('F60');
+  await expect(picker).toHaveValue('#ff6600');
+  await hex.fill('#12');
+  await expect(hex).toHaveAttribute('aria-invalid', 'true');
+  await expect(picker).toHaveValue('#ff6600');
+  await hex.blur();
+  await expect(hex).toHaveValue('#ff6600');
+  await page.getByRole('button', { name: 'Swap colours' }).click();
+  await expect(page.locator('#qr-bg-hex')).toHaveValue('#ff6600');
+  await expect(hex).toHaveValue('#ffffff');
+  await expect(page.locator('#qr-check')).toContainText('Scan test passed');
+});

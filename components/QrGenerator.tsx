@@ -40,6 +40,33 @@ const download = (name: string, blob: Blob) => {
 };
 const canvasBlob = (cv: HTMLCanvasElement) => new Promise<Blob>((ok, bad) => cv.toBlob(b => (b ? ok(b) : bad(new Error('png'))), 'image/png'));
 
+/** #abc, abc, #aabbcc or aabbcc to #aabbcc; anything else is null. */
+export const parseHex = (s: string): string | null => {
+  const m = s.trim().replace(/^#/, '').match(/^([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return null;
+  const h = m[1].length === 3 ? [...m[1]].map(c => c + c).join('') : m[1];
+  return '#' + h.toLowerCase();
+};
+
+// Picker plus a hex box, so a brand colour can be typed or pasted exactly
+function ColorField({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+  const bad = parseHex(draft) === null;
+  return (
+    <div className="qr-color">
+      <label htmlFor={`${id}-hex`}>{label}</label>
+      <div className="qr-color-row">
+        <input id={id} type="color" value={value} aria-label={`${label} colour picker`} onChange={e => onChange(e.target.value)} />
+        <input id={`${id}-hex`} type="text" value={draft} maxLength={7} spellCheck={false} autoComplete="off" autoCapitalize="off" inputMode="text"
+          aria-invalid={bad} placeholder="#000000" className={bad ? 'bad' : undefined}
+          onChange={e => { setDraft(e.target.value); const v = parseHex(e.target.value); if (v) onChange(v); }}
+          onBlur={() => setDraft(value)} />
+      </div>
+    </div>
+  );
+}
+
 export function QrGenerator() {
   const [mode, setMode] = useState<'single' | 'batch'>('single');
   const [kind, setKind] = useState<Q.Kind>('url');
@@ -221,8 +248,8 @@ export function QrGenerator() {
                 </select>
               </label>
               <div className="qr-colors">
-                <label><span>Code</span><input id="qr-fg" type="color" value={style.fg} onChange={e => css('fg', e.target.value)} /></label>
-                <label><span>Background</span><input id="qr-bg" type="color" value={style.bg} onChange={e => css('bg', e.target.value)} /></label>
+                <ColorField id="qr-fg" label="Code" value={style.fg} onChange={v => css('fg', v)} />
+                <ColorField id="qr-bg" label="Background" value={style.bg} onChange={v => css('bg', v)} />
                 <button type="button" className="chip" onClick={() => setStyle(o => ({ ...o, fg: o.bg, bg: o.fg }))} aria-label="Swap colours" title="Swap colours">⇄</button>
               </div>
               <div className="qr-logo wide">

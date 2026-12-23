@@ -393,9 +393,14 @@ a.tool-card.card:hover::after,a.tool-card.card:focus-visible::after{opacity:1;tr
 .qr-style summary{cursor:pointer;font-weight:700;font-size:.92rem}
 .qr-style[open] summary{margin-bottom:10px}
 .qr .tool-box input[type=range],.qr input[type=range]{min-height:auto;padding:0;accent-color:var(--accent)}
-.qr-colors{display:flex;align-items:flex-end;gap:10px}
-.qr-colors label{flex:1}
-.qr input[type=color]{height:44px;cursor:pointer}
+.qr-colors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px}
+.qr-color{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:.9rem}
+.qr-color>label{color:var(--muted)}
+.qr-color-row{display:flex;gap:6px;min-width:0}
+.qr .qr-color-row input[type=color]{flex:none;width:44px;height:44px;padding:3px;cursor:pointer}
+.qr .qr-color-row input[type=text]{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:lowercase}
+.qr .qr-color-row input.bad{border-color:#dc2626}
+@media(max-width:420px){.qr-colors{grid-template-columns:minmax(0,1fr) auto}.qr-colors .qr-color:nth-child(2){grid-row:2}}
 .qr-logo{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
 .qr-logo>span{color:var(--muted)}
 .qr-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
