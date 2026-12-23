@@ -144,6 +144,34 @@ export const ARTICLES: Record<string, Article> = {
       ['Is anything uploaded?', 'No. The gradient and the images are made in your browser.'],
     ],
   },
+  'pdf-to-word': {
+    lead: 'Turn a PDF into a Word file you can edit, or one that looks exactly like the PDF. It runs in your browser, so the document is never uploaded.',
+    how: [
+      'Open a PDF and choose Editable text or Exact look. Editable text reads the words on each page and rebuilds paragraphs, headings, bold and italic, so you can change the wording in Word, Google Docs or LibreOffice. Exact look places each page in the Word file as a picture, so nothing moves, but the text cannot be edited.',
+      'A PDF only records where each piece of text sits, not where paragraphs begin, so Editable text works best on documents that are mostly text, such as letters, reports and contracts. Tables, columns and images come out as plain paragraphs. Each PDF page starts on a new page in Word.',
+      'A scanned PDF has no text inside it, only pictures of pages. The tool tells you when that happens and offers Exact look instead.',
+    ],
+    faq: [
+      ['Is my PDF uploaded?', 'No. The conversion runs in your browser, so private documents stay on your device.'],
+      ['Why does the layout change?', 'Word lays text out again by itself. Fonts missing on your computer are swapped for similar ones.'],
+      ['Can it read scanned pages?', 'Not as text yet. Use Exact look to keep the scan in a Word file.'],
+      ['Does it work with Google Docs?', 'Yes. Upload the .docx to Google Drive and open it with Google Docs.'],
+    ],
+  },
+  'word-to-pdf': {
+    lead: 'Turn a Word document into a PDF, with a preview first. It runs in your browser, so the file is never uploaded.',
+    how: [
+      'Open a .docx file and the tool lays it out page by page, with its fonts, headings, lists, tables, pictures, headers and footers. Check the preview, then choose how to save it.',
+      'Save as PDF opens your browser’s print window with the document ready. Pick Save as PDF as the printer and press Save. This keeps the text sharp, searchable and selectable, and makes a small file. Download PDF directly skips the window and saves each page as a picture, which is quick but larger and the text cannot be selected.',
+      'Fonts that are not on your device are replaced with similar ones, so a long document may break across pages a little differently from Word. Comments, tracked changes and some charts are not shown.',
+    ],
+    faq: [
+      ['Is my document uploaded?', 'No. It is read and laid out in your browser and never leaves your device.'],
+      ['Can I convert an old .doc file?', 'Not directly. Open it in Word or Google Docs, save it as .docx, then convert that.'],
+      ['Why does my PDF look slightly different?', 'A font in the document is missing on this device. Install it, or embed fonts when you save in Word.'],
+      ['Does it work on a phone?', 'Yes. On a phone, Save as PDF is in the print or share menu.'],
+    ],
+  },
   'qr-code-generator': {
     lead: 'Make a QR code for a link, Wi-Fi, contact, email, SMS or phone number. Change colours, add a logo and download PNG, SVG or PDF. Nothing is uploaded.',
     how: [

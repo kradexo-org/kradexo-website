@@ -30,6 +30,8 @@ export const TOOL_ICONS: Record<string, string> = {
   'split-pdf': 'split',
   'pdf-to-image': 'pdfImage',
   'gradient-generator': 'gradient',
+  'pdf-to-word': 'pdfWord',
+  'word-to-pdf': 'wordPdf',
   'qr-code-generator': 'qr',
   'qr-code-scanner': 'scan',
   'profit-margin-calculator': 'tag',

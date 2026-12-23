@@ -16,6 +16,8 @@ export const TOOL_META: ToolMeta[] = [
   ['files', 'merge-pdf', 'PDF', 'Merge PDF', 'Join several PDF files into one, in the order you choose, without uploading them', 'combine join pdf files pages together one document'],
   ['files', 'split-pdf', 'PDF', 'Split PDF', 'Pull pages out of a PDF or split it into several files by range, page or every N pages', 'extract pages separate divide pdf cut remove pages'],
   ['files', 'pdf-to-image', 'PDF', 'PDF to Image', 'Turn PDF pages into PNG or JPG images at 72, 150 or 300 DPI, without uploading the file', 'pdf to jpg pdf to png convert pages pictures export dpi'],
+  ['files', 'pdf-to-word', 'PDF', 'PDF to Word', 'Turn a PDF into an editable Word (.docx) file, or one that looks exactly like the PDF, without uploading it', 'pdf to docx pdf to doc convert word editable microsoft office'],
+  ['files', 'word-to-pdf', 'PDF', 'Word to PDF', 'Turn a Word (.docx) file into a PDF in your browser, with a preview first and nothing uploaded', 'docx to pdf doc to pdf convert word microsoft office save as pdf'],
   ['files', 'jpg-to-png-converter', 'Image', 'JPG to PNG Converter', 'Convert one or many JPG photos to PNG without uploading them', 'jpeg image convert bulk'],
   ['files', 'png-to-jpg-converter', 'Image', 'PNG to JPG Converter', 'Convert one or many PNG images to JPG without uploading them', 'jpeg image convert bulk photo'],
   ['career', 'cgpa-to-percentage-calculator', 'Exams & marks', 'CGPA to Percentage Calculator', 'Convert CGPA with the CBSE 9.5 rule or your own multiplier', 'cbse marks university'],
