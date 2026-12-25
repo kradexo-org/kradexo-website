@@ -6,6 +6,7 @@ import { BackLink, Breadcrumbs } from '@/components/Layout';
 import { Banner } from '@/components/Banner';
 import { Themed } from '@/components/Themed';
 import { Shelves } from '@/components/Shelves';
+import { HUB_DESC, TOPIC_INTRO } from '@/lib/seo';
 
 type Params = { params: Promise<{ topic: string }> };
 export const dynamicParams = false;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = (await params).topic as Topic;
   const meta = t === 'home'
     ? { ...pageMeta(HOME_TITLE, 'Free calculators for concrete, gravel, pavers, mulch, fences, paint, flooring and more, with shopping lists and diagrams.', '/home'), title: { absolute: HOME_TITLE } }
-    : pageMeta(TOPICS[t].name, `Free ${TOPICS[t].name.toLowerCase()} from Kradexo. ${TOPICS[t].blurb} No sign-up.`, TOPICS[t].href);
+    : pageMeta(TOPICS[t].name, HUB_DESC[t] ?? `Free ${TOPICS[t].name.toLowerCase()} from Kradexo. ${TOPICS[t].blurb} No sign-up.`, TOPICS[t].href);
   return { ...meta, manifest: `/manifests/${t}.webmanifest`, ...(indexableTopic(t) ? {} : { robots: { index: false, follow: true } }) };
 }
 
@@ -46,6 +47,7 @@ export default async function Page({ params }: Params) {
           </section>
         ))}
       </div>
+      {TOPIC_INTRO[t] && <div className="container prose faq"><h2>{TOPIC_INTRO[t].h}</h2>{TOPIC_INTRO[t].p.map(x => <p key={x}>{x}</p>)}</div>}
       {t === 'home' && (
         <div className="container prose faq">
           <h2>How these calculators work</h2>

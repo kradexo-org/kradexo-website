@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/meta';
 import { ITEMS } from '@/lib/site';
 import { TOOL_META } from '@/lib/tools/meta';
 import { GUIDES, guidePath } from '@/lib/guides';
+import { GUIDE_DESC, SEO } from '@/lib/seo';
 import { ToolPage } from '@/components/ToolPage';
 import { GuidePage } from '@/components/GuidePage';
 
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { topic, slug } = await params;
   const g = GUIDES.find(x => x.slug === slug);
   const item = ITEMS.find(i => i.slug === slug);
-  const meta = g ? pageMeta(g.title, g.description, guidePath(g)) : pageMeta(item!.name, `${item!.description}. Free, no sign-up, works in your browser.`, item!.href);
+  const seo = SEO[slug];
+  const meta = g ? pageMeta(g.title, GUIDE_DESC[slug] ?? g.description, guidePath(g)) : pageMeta(seo?.[0] ?? item!.name, seo?.[1] ?? `${item!.description}. Free, no sign-up, works in your browser.`, item!.href);
   return { ...meta, manifest: `/manifests/${g ? topic : `tool-${slug}`}.webmanifest` };
 }
 

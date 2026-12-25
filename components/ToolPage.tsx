@@ -12,6 +12,29 @@ import { TopicGuides } from './TopicGuides';
 export const groupId = (group: string) => group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // Side mein doosre topic ke ye tool
 const OTHERS = ['json-formatter', 'percentage-calculator', 'password-generator', 'sip-calculator', 'jpg-to-png-converter', 'spin-wheel'];
+// Milte-julte kaam wale tools: har group ke tools ek doosre ko "Also useful" mein dikhate hain.
+const RELATED = [
+  ['percentage-calculator', 'profit-margin-calculator', 'sip-calculator', 'cgpa-to-percentage-calculator', 'wedding-budget-calculator'],
+  ['number-to-words-indian', 'profit-margin-calculator', 'sip-calculator', 'percentage-calculator'],
+  ['fuel-cost-calculator', 'time-zone-converter', 'water-intake-calculator', 'wedding-budget-calculator'],
+  ['unix-timestamp-converter', 'time-zone-converter', 'regex-tester', 'json-formatter'],
+  ['password-generator', 'aes-encryption-decryption', 'qr-code-generator', 'json-formatter'],
+  ['qr-code-generator', 'qr-code-scanner', 'image-to-base64', 'color-picker'],
+  ['color-picker', 'gradient-generator', 'color-contrast-checker', 'image-to-base64'],
+  ['markdown-previewer', 'regex-tester', 'remove-line-breaks', 'meta-tag-length-checker', 'json-formatter'],
+  ['remove-line-breaks', 'krutidev-to-unicode-converter', 'meta-tag-length-checker', 'youtube-title-length-checker'],
+  ['meta-tag-length-checker', 'youtube-title-length-checker', 'markdown-previewer'],
+  ['jpg-to-png-converter', 'png-to-jpg-converter', 'image-to-base64', 'pdf-to-image'],
+  ['merge-pdf', 'split-pdf', 'pdf-to-word', 'word-to-pdf', 'pdf-to-image'],
+  ['jaap-counter', 'aaj-ka-panchang', 'ekadashi-dates', 'naam-rashi'],
+  ['rashi-calculator', 'naam-rashi', 'hindu-calendar', 'aaj-ka-panchang'],
+  ['aaj-ka-panchang', 'rahu-kaal-today', 'choghadiya-today', 'hindu-calendar'],
+  ['ekadashi-dates', 'purnima-amavasya-dates', 'pradosh-sankashti-dates', 'hindu-calendar'],
+  ['bigha-to-acre-converter', 'npk-fertilizer-calculator', 'water-intake-calculator'],
+  ['recipe-scaler', 'multiplication-table', 'spin-wheel', 'water-intake-calculator'],
+  ['spin-wheel', 'multiplication-table', 'wedding-budget-calculator'],
+];
+const relatedTo = (slug: string) => RELATED.filter(g => g.includes(slug)).flatMap(g => g.filter(s => s !== slug));
 
 function List({ title, items, current }: { title: string; items: Item[]; current: string }) {
   return (
@@ -25,7 +48,8 @@ export function ToolPage({ item }: { item: Item }) {
   const topic = TOPICS[item.topic as Topic];
   const article = ARTICLES[item.slug];
   const same = ITEMS.filter(i => i.topic === item.topic);
-  const others = OTHERS.filter(s => s !== item.slug).map(s => ITEMS.find(i => i.slug === s)!).filter(i => i.topic !== item.topic).slice(0, 5);
+  const picks = Array.from(new Set([...relatedTo(item.slug), ...OTHERS])).filter(s => s !== item.slug);
+  const others = picks.map(s => ITEMS.find(i => i.slug === s)).filter((i): i is Item => !!i && i.topic !== item.topic).slice(0, 5);
   // Google ke liye: tool ka WebApplication aur sawal-jawab ka FAQPage structured data
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: item.name, description: item.description, url: SITE.url + item.href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Kradexo', url: SITE.url } },

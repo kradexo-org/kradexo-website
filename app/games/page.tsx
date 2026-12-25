@@ -7,9 +7,10 @@ import { Banner } from '@/components/Banner';
 import { Shelves, slugId } from '@/components/Shelves';
 import { JumpSelect } from '@/components/JumpSelect';
 import { GAME_SHELVES } from '@/lib/site';
+import { HUB_DESC, TOPIC_INTRO } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  ...pageMeta('Games', 'Free browser puzzle games from Kradexo, including Bagh Chal (Tiger and Goat) and Nonogram. No downloads, no sign-up.', '/games'),
+  ...pageMeta('Games', HUB_DESC.games, '/games'),
   manifest: '/manifests/games.webmanifest',
 };
 
@@ -30,6 +31,7 @@ export default function Page() {
       <div className="container">
         <Shelves section="games" entries={games} />
       </div>
+      <div className="container prose faq"><h2>{TOPIC_INTRO.games.h}</h2>{TOPIC_INTRO.games.p.map(x => <p key={x}>{x}</p>)}</div>
     </>
   );
 }

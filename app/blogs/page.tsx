@@ -8,7 +8,7 @@ import { Themed } from '@/components/Themed';
 import { JumpSelect } from '@/components/JumpSelect';
 import { EntryCard } from '@/components/EntryCard';
 
-export const metadata = pageMeta('Blogs', 'Short, practical blogs from Kradexo that go with our free tools: home projects, kitchen and devotional.', '/blogs');
+export const metadata = pageMeta('Blogs', 'Short, practical blogs from Kradexo that go with our free tools: how much concrete a slab needs, sooji halwa for four, and the meaning of the Om Jai Jagdish aarti.', '/blogs');
 
 export default function Page() {
   const guides = ENTRIES.filter(e => e.type === 'guide');
