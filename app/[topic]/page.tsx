@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Page({ params }: Params) {
   const t = (await params).topic as Topic;
   const topic = TOPICS[t];
-  const mine = ENTRIES.filter(e => e.topic === t);
+  // The Image page also shows the image converters that live under /files (their addresses do not change).
+  const mine = [...ENTRIES.filter(e => e.topic === t), ...(t === 'image' ? ENTRIES.filter(e => e.topic === 'files' && e.group === 'Image').map(e => ({ ...e, group: 'Convert & resize' })) : [])];
   const kinds = KINDS.filter(k => mine.some(e => e.type === k));
   return (
     <>

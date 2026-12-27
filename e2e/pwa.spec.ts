@@ -108,7 +108,7 @@ test('a visited tool still works with the internet off', async ({ page, context 
 });
 
 test('home fits every width without sideways scroll, with no console errors', async ({ page }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(300_000);
   const errors: string[] = [];
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', e => errors.push(e.message));
@@ -185,7 +185,7 @@ test('tool sits right under the header; guides come after it', async ({ page }) 
 });
 
 test('every list page has the same one-row header', async ({ page }) => {
-  test.setTimeout(150000);
+  test.setTimeout(300000);
   await page.setViewportSize({ width: 1366, height: 700 });
   const paths = ['/tools', '/blogs', '/games', ...Object.keys(TOPIC_THEMES).map(t => `/${t}`)];
   for (const path of paths) {
@@ -196,7 +196,7 @@ test('every list page has the same one-row header', async ({ page }) => {
 });
 
 test('tool and game pages have the one-line tool header, so the tool gets the screen', async ({ page }) => {
-  test.setTimeout(150000);
+  test.setTimeout(300000);
   const paths = [...TOOL_META.map(m => `/${m[0]}/${m[1]}`), ...ITEMS.filter(i => i.topic === 'home').map(i => i.href), '/games/bagh-chal', '/games/nonogram'];
   await page.setViewportSize({ width: 1366, height: 700 });
   for (const path of paths) {

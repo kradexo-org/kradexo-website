@@ -1,4 +1,5 @@
 'use client';
+import { BusinessLinks } from './BusinessLinks';
 import { useEffect, useRef, useState } from 'react';
 import * as Q from '@/lib/qr';
 
@@ -126,4 +127,5 @@ export function QrScanner() {
       )}
     </div>
   );
-}
+}      <BusinessLinks current="qr-code-scanner" />
+

@@ -1,4 +1,5 @@
 'use client';
+import { BusinessLinks } from './BusinessLinks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Q from '@/lib/qr';
 import { zip } from '@/lib/zip';
@@ -325,4 +326,5 @@ export function QrGenerator() {
       )}
     </div>
   );
-}
+}      <BusinessLinks current="qr-code-generator" />
+

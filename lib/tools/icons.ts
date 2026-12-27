@@ -1,6 +1,7 @@
 // Har tool ka apna icon, uske kaam ke hisaab se. Jo yahan nahi hai, use apne topic ka icon milta hai.
 // Naam components/Icons.tsx ke PATHS mein hone chahiye.
 export const TOOL_ICONS: Record<string, string> = {
+  'typing-master': 'type', 'plot-area-calculator': 'ruler', 'photo-to-cross-stitch-pattern': 'grid', 'add-name-date-on-photo': 'tag', 'photo-signature-joiner': 'merge', 'passport-photo-a4-sheet': 'image', 'signature-resize': 'ruler', 'hide-aadhaar-number': 'lock', 'screenshot-beautifier': 'palette', 'heic-to-jpg-converter': 'transparent', 'change-image-dpi': 'contrast', 'instagram-grid-maker': 'grid',
   'markdown-previewer': 'markdown',
   'regex-tester': 'regex',
   'aes-encryption-decryption': 'key',
@@ -34,6 +35,7 @@ export const TOOL_ICONS: Record<string, string> = {
   'word-to-pdf': 'wordPdf',
   'qr-code-generator': 'qr',
   'qr-code-scanner': 'scan',
+  'hindi-tracing-worksheet-maker': 'text', 'price-tag-maker': 'rupee', 'omr-sheet-maker': 'grid', 'subtitle-shifter': 'clock', 'chord-transposer': 'words', 'online-tanpura': 'flame', 'question-paper-maker': 'text', 'family-tree-maker': 'sprout', 'barcode-generator': 'code', 'barcode-scanner': 'search',
   'profit-margin-calculator': 'tag',
   'fuel-cost-calculator': 'fuel',
   'time-zone-converter': 'globe',

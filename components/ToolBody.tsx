@@ -19,6 +19,28 @@ import { PanchangTool } from './PanchangTool';
 import { HinduCalendar } from './HinduCalendar';
 import { VratList } from './VratList';
 import { RashiTool } from './RashiTool';
+import { TypingMaster } from './TypingMaster';
+import { FamilyTreeMaker } from './FamilyTreeMaker';
+import { QuestionPaperMaker } from './QuestionPaperMaker';
+import { OnlineTanpura } from './OnlineTanpura';
+import { ChordTransposer } from './ChordTransposer';
+import { SubtitleShifter } from './SubtitleShifter';
+import { OmrMaker } from './OmrMaker';
+import { PriceTagMaker } from './PriceTagMaker';
+import { TracingWorksheet } from './TracingWorksheet';
+import { BarcodeGenerator } from './BarcodeGenerator';
+import { BarcodeScanner } from './BarcodeScanner';
+import { AddNameDate } from './AddNameDate';
+import { PhotoSignatureJoiner } from './PhotoSignatureJoiner';
+import { PassportSheet } from './PassportSheet';
+import { SignatureResize } from './SignatureResize';
+import { HideAadhaar } from './HideAadhaar';
+import { ScreenshotBeautifier } from './ScreenshotBeautifier';
+import { HeicToJpg } from './HeicToJpg';
+import { ChangeDpi } from './ChangeDpi';
+import { InstagramGrid } from './InstagramGrid';
+import { PlotArea } from './PlotArea';
+import { CrossStitch } from './CrossStitch';
 import { NaamRashiTool } from './NaamRashiTool';
 
 // Jin tools ko apna alag UI chahiye; baaki lib/tools/forms se bante hain.
@@ -38,6 +60,9 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'ekadashi-dates': () => <VratList variant="ekadashi" />, 'purnima-amavasya-dates': () => <VratList variant="purnima" />, 'pradosh-sankashti-dates': () => <VratList variant="pradosh" />,
   'rashi-calculator': RashiTool,
   'naam-rashi': NaamRashiTool,
+  'typing-master': TypingMaster, 'family-tree-maker': FamilyTreeMaker, 'question-paper-maker': QuestionPaperMaker, 'online-tanpura': OnlineTanpura, 'chord-transposer': ChordTransposer, 'subtitle-shifter': SubtitleShifter, 'omr-sheet-maker': OmrMaker, 'price-tag-maker': PriceTagMaker, 'hindi-tracing-worksheet-maker': TracingWorksheet, 'barcode-generator': BarcodeGenerator, 'barcode-scanner': BarcodeScanner, 'plot-area-calculator': PlotArea, 'photo-to-cross-stitch-pattern': CrossStitch,
+  'add-name-date-on-photo': AddNameDate, 'photo-signature-joiner': PhotoSignatureJoiner, 'passport-photo-a4-sheet': PassportSheet, 'signature-resize': SignatureResize,
+  'hide-aadhaar-number': HideAadhaar, 'screenshot-beautifier': ScreenshotBeautifier, 'heic-to-jpg-converter': HeicToJpg, 'change-image-dpi': ChangeDpi, 'instagram-grid-maker': InstagramGrid,
   'aaj-ka-panchang': () => <PanchangTool variant="today" />, 'rahu-kaal-today': () => <PanchangTool variant="rahu" />, 'choghadiya-today': () => <PanchangTool variant="chog" />,
 };
 

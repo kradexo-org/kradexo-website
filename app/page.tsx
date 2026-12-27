@@ -12,7 +12,7 @@ const n = (i: number) => ({ '--i': i }) as CSSProperties;
 const tint = (section: string, topic?: string, group?: string) => groupColours(section, topic, group) as CSSProperties;
 const POPULAR = ['concrete', 'paint', 'board-and-batten', 'json-formatter', 'jaap-counter', 'bagh-chal', 'sooji-halwa-recipe', 'sip-calculator'];
 // Naya item jodo to yahan upar likho.
-const NEWEST = ['om-jai-jagdish-hare-aarti', 'nonogram', 'password-generator', 'spin-wheel'];
+const NEWEST = ['typing-master', 'qr-code-generator', 'qr-code-scanner', 'passport-photo-a4-sheet', 'heic-to-jpg-converter', 'tambola-ticket-generator', 'barcode-scanner', 'online-tanpura'];
 const FLOATING = ['slab', 'braces', 'diya', 'rupee', 'leaf', 'game'];
 const bySlug = (slug: string) => ENTRIES.find(e => e.slug === slug)!;
 
@@ -33,7 +33,7 @@ export default function Home() {
   const games = ENTRIES.filter(e => e.type === 'game');
   const TYPES = [
     { href: '/tools', name: 'Tools', count: tools.length, icon: 'sigma', note: 'Calculators, more', colours: tint('tools', 'developer') },
-    { href: '/games', name: 'Games', count: games.length, icon: 'game', note: games.map(e => e.name).join(', '), colours: tint('games') },
+    { href: '/games', name: 'Games', count: games.length, icon: 'game', note: 'Board, puzzle and party', colours: tint('games') },
     { href: '/blogs', name: 'Blogs', count: guides.length, icon: 'text', note: 'How-to, aarti and recipes', colours: tint('tools', 'kitchen') },
   ];
   return (

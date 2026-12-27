@@ -26,7 +26,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     test.use({ viewport });
 
     test('every sitemap page loads with one H1, a canonical, no overflow and no console errors', async ({ page }) => {
-      test.setTimeout(120_000); // sitemap badi hai
+      test.setTimeout(300_000); // sitemap badi hai
       const errors = watchErrors(page);
       const paths = await sitemapPaths(page);
       expect(paths.length).toBeGreaterThanOrEqual(18);
@@ -45,8 +45,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
 
     test('every page except home has a visible back link that works', async ({ page }) => {
-      test.setTimeout(180_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
-      test.setTimeout(120_000);
+      test.setTimeout(300_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
       for (const path of (await sitemapPaths(page)).filter(p => p !== '/')) {
         await page.goto(path);
         const back = page.locator('a.back');
@@ -77,7 +76,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     test('home shows topics right away, and the header menus all work the same way', async ({ page }) => {
       await page.goto('/');
       await expect(page.locator('.topics-grid b')).toHaveText(['Games', ...TOPIC_NAMES]);
-      await expect(page.locator('#newest .tile')).toHaveCount(4);
+      await expect(page.locator('#newest .tile')).toHaveCount(8);
       const menus = page.locator('.site-header .nav-menu');
       await expect(menus.locator('> summary')).toHaveText(['Tools', 'Games', 'Blogs']);
       for (const [name, every, url] of [['Games', 'All games', '/games'], ['Blogs', 'All blogs', '/blogs']]) {
@@ -99,7 +98,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
       await expect(page.locator('[data-search]:visible')).toHaveCount(1);
       await page.locator('.hero-search').click();
       await page.locator('dialog.finder [data-kind=game]').click();
-      await expect(page.locator('dialog.finder li a')).toHaveCount(2);
+      await expect(page.locator('dialog.finder li a')).toHaveCount(4);
       await page.locator('dialog.finder [data-kind=tool]').click();
       await page.locator('dialog.finder input').fill('jaap');
       await expect(page.locator('dialog.finder li a')).toHaveCount(1);
@@ -120,7 +119,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
     });
 
     test('outside links are only our own subdomain tools, and cards say so', async ({ page }) => {
-      test.setTimeout(120_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
+      test.setTimeout(300_000); // har sitemap page kholta hai, pages badhne par 30s kam padta hai
       for (const path of await sitemapPaths(page)) {
         await page.goto(path);
         const outside = await page.locator('a[href^="http"]').evaluateAll(a => a.map(x => x.getAttribute('href')));
@@ -274,6 +273,7 @@ test.describe('SEO, without JavaScript (what a crawler reads)', () => {
   test.use({ javaScriptEnabled: false });
 
   test('every page has its text, one H1, unique title and description, canonical and real links', async ({ page }) => {
+    test.setTimeout(300_000); // loops over every sitemap page
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     const paths = await sitemapPaths(page);

@@ -28,6 +28,7 @@ export const TOPIC_THEMES: Record<string, Partial<Theme>> = {
   developer: { ...t('#1d4ed8', '#8fb4ff', '#22d3ee', ['braces', 'sigma'], 'grid', 'drift'), ...look('#0b1f4d', '#1d4ed8', '{} </> 01 #', 'code') },
   text: { ...t('#4338ca', '#a5b4fc', '#06b6d4', ['text'], 'stripes'), ...look('#312e81', '#4f46e5', 'Aa ¶ abc “”', 'code') },
   files: { ...t('#0f766e', '#5eead4', '#8b5cf6', ['image'], 'grid'), ...look('#134e4a', '#0f766e', 'JPG PNG PDF ▣', 'bubbles') },
+  image: { ...t('#0369a1', '#7dd3fc', '#f472b6', ['image', 'palette'], 'grid', 'drift'), ...look('#0c4a6e', '#0e7490', 'JPG PNG ▣ ✂', 'bubbles') },
   money: { ...t('#047857', '#6ee7b7', '#eab308', ['rupee', 'coin'], 'rings', 'rise'), ...look('#064e3b', '#047857', '₹ % ↗ ₹', 'bars') },
   health: { ...t('#be123c', '#fda4af', '#22c55e', ['heart', 'leaf'], 'rings'), ...look('#881337', '#be123c', '♥ ✚ ○ ♥', 'wave') },
   career: { ...t('#1e40af', '#93c5fd', '#f59e0b', ['cap', 'star'], 'dots', 'rise'), ...look('#172554', '#1e40af', 'A+ % ✎ ★', 'bars') },

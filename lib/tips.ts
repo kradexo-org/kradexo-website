@@ -334,3 +334,5 @@ export const TIPS: Record<string, string[]> = {
     'If you are stuck, look for a row or column with only one clue, or one that is already complete.',
   ],
 };
+import { MORE_TIPS } from './tips2';
+Object.assign(TIPS, MORE_TIPS);

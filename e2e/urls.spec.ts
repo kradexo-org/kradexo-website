@@ -33,7 +33,7 @@ test('list pages show one type from the whole site, and topic pages group by typ
   await page.goto('/tools');
   await expect(page.locator('a.card')).toHaveCount(ITEMS.length);
   await page.goto('/games');
-  await expect(page.locator('.group h2')).toHaveText(['Puzzle', 'Board']);
+  await expect(page.locator('.group h2')).toHaveText(['Puzzle', 'Board', 'Party']);
   await expect(page.locator('a.card')).toHaveCount(GAMES.length);
   await page.goto('/blogs');
   await expect(page.locator('a.card')).toHaveCount(3);

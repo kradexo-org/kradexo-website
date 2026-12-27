@@ -23,7 +23,7 @@ export const CATEGORIES = [
 // Games alag list mein (tools ki ginti aur search groups mein na milein).
 export type Kind = 'tool' | 'guide' | 'game' | 'app' | 'printable' | 'reference' | 'quiz';
 // Game ki qism sirf /games par shelf hai, URL mein nahi.
-export const GAME_SHELVES = ['Arcade', 'Adventure', 'Puzzle', 'Board', 'Card', 'Word', 'Racing', 'Quiz'];
+export const GAME_SHELVES = ['Arcade', 'Adventure', 'Puzzle', 'Board', 'Card', 'Word', 'Racing', 'Quiz', 'Party'];
 // `games` apna alag topic hai. Kisi aur topic ka game us topic mein hi rehta hai (/<topic>/<slug>).
 export const GAMES_TOPIC = { name: 'Games', href: '/games', groups: GAME_SHELVES, icon: 'game', blurb: 'Free games that run in your browser.' };
 const game = (slug: string, group: string, name: string, icon: string, description: string, words: string) =>
@@ -33,6 +33,8 @@ const game = (slug: string, group: string, name: string, icon: string, descripti
 export const GAMES = [
   // Page kradexo-bagh-chal repo se: uska build output public/games/ mein copy hota hai.
   game('bagh-chal', 'Board', 'Bagh Chal', 'board', 'Tiger and Goat board game against the computer', 'tiger goat board strategy nepal'),
+  game('tambola-ticket-generator', 'Board', 'Tambola Ticket Generator', 'dice', 'Make printable tambola (housie) tickets and call numbers 1 to 90 with voice', 'tambola housie ticket generator number caller bingo kitty party तम्बोला हाउज़ी'),
+  game('dumb-charades-generator', 'Party', 'Dumb Charades Generator', 'dice', 'Bollywood film titles for dumb charades with a timer, two-team score and no repeats', 'dumb charades bollywood movie names generator party game timer हिंदी फिल्म'),
   game('nonogram', 'Puzzle', 'Nonogram', 'game', 'Picture logic puzzles: use the numbers to reveal a hidden picture.', 'puzzle picross logic'),
 ];
 
@@ -42,14 +44,15 @@ export const TOPICS = {
   developer: { name: 'Developer tools', href: '/developer', groups: ['Format', 'Convert', 'Encode', 'Generate', 'Web & CSS'], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },
   text: { name: 'Text tools', href: '/text', groups: ['Count', 'Change case', 'Compare', 'Clean up'], icon: 'text', blurb: 'Clean, count and compare text.' },
   files: { name: 'Image & PDF', href: '/files', groups: ['Image', 'PDF'], icon: 'image', blurb: 'Convert files without uploading them.' },
+  image: { name: 'Image tools', href: '/image', groups: ['Edit photos', 'Exam & ID photos', 'Convert & resize', 'Social media'], icon: 'image', blurb: 'Edit, resize and convert photos without uploading them.' },
   money: { name: 'Money & finance', href: '/money', groups: ['Loans & EMI', 'Invest', 'Tax', 'Salary'], icon: 'rupee', blurb: 'Savings, loans and tax in rupees.' },
   health: { name: 'Health & fitness', href: '/health', groups: ['Body', 'Diet & water', 'Sleep', 'Pregnancy'], icon: 'heart', blurb: 'Simple estimates for daily health habits.' },
   career: { name: 'Career & study', href: '/career', groups: ['Typing', 'Exams & marks', 'Resume & jobs', 'Photo & sign resize'], icon: 'cap', blurb: 'Marks, exams and job applications.' },
-  devotional: { name: 'Devotional & festivals', href: '/devotional', groups: ['Aarti & chalisa', 'Mantra & jaap', 'Vrat & festivals', 'Panchang'], icon: 'diya', blurb: 'Jaap, aarti and festival helpers.' },
+  devotional: { name: 'Devotional & festivals', href: '/devotional', groups: ['Aarti & chalisa', 'Mantra & jaap', 'Music & riyaz', 'Vrat & festivals', 'Panchang'], icon: 'diya', blurb: 'Jaap, aarti and festival helpers.' },
   india: { name: 'India utilities', href: '/india', groups: ['PIN & IFSC', 'Vehicle number', 'Holidays', 'Govt forms'], icon: 'pin', blurb: 'Everyday needs in India.' },
   kids: { name: 'Kids learning', href: '/kids', groups: ['Maths', 'Letters', 'Colouring'], icon: 'blocks', blurb: 'Practice sheets and small lessons for children.' },
   business: { name: 'Business', href: '/business', groups: ['Invoice & bills', 'QR & labels', 'Profit & pricing'], icon: 'bag', blurb: 'Pricing, margin and billing help for small shops.' },
-  creator: { name: 'Creator tools', href: '/creator', groups: ['YouTube', 'Instagram', 'Hashtags & captions'], icon: 'video', blurb: 'Helpers for YouTube and social posts.' },
+  creator: { name: 'Creator tools', href: '/creator', groups: ['YouTube', 'Instagram', 'Hashtags & captions', 'Audio & video'], icon: 'video', blurb: 'Helpers for YouTube and social posts.' },
   property: { name: 'Land & property', href: '/property', groups: ['Bigha/acre/gaj', 'Plot area', 'Rent'], icon: 'map', blurb: 'Land units, plot area and rent.' },
   farming: { name: 'Kisan tools', href: '/farming', groups: ['Beej & khaad', 'Crop calendar', 'Mandi'], icon: 'sprout', blurb: 'Seed, fertiliser and crop arithmetic.' },
   vehicle: { name: 'Car & bike', href: '/vehicle', groups: ['Mileage & fuel', 'Trip cost', 'EV'], icon: 'car', blurb: 'Fuel, mileage and running cost.' },
