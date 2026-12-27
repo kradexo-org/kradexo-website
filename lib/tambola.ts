@@ -4,7 +4,9 @@ export type Ticket = (number | null)[][]; // [row][col]
 export type Rng = () => number;
 
 export const seeded = (seed: number): Rng => { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
-export const cryptoRng: Rng = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+// Random numbers come from the browser's secure generator, taken 512 at a time (one call for each number is slow)
+let pool = new Uint32Array(512), at = 512;
+export const cryptoRng: Rng = () => { if (at >= pool.length) { crypto.getRandomValues(pool); at = 0; } return pool[at++] / 4294967296; };
 
 const shuffle = <T,>(a: T[], r: Rng): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const colRange = (c: number): [number, number] => (c === 0 ? [1, 9] : c === 8 ? [80, 90] : [c * 10, c * 10 + 9]);

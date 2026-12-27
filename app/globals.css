@@ -869,3 +869,6 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .qp-sec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}.qp-sec legend{font-weight:700;padding:0 6px}
 .ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:12px 0}
 .ft-grid li{margin:4px 0}.ft-grid .chip,.qp-sec .chip{min-height:30px}
+
+/* room for the tickets that appear after the page loads, so nothing below jumps */
+.tb-sheet{min-height:430px}@media(max-width:700px){.tb-sheet{min-height:820px}}@media print{.tb-sheet{min-height:0}}
