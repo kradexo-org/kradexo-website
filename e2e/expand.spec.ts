@@ -46,3 +46,39 @@ test('Expand keeps what you typed, and is hidden on narrow screens', async ({ pa
   await page.setViewportSize({ width: 390, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+for (const path of ['/home/concrete-calculator', '/home/fence-calculator', '/games/bagh-chal']) {
+  test(`Expand on the static pages: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    await page.goto(path);
+    const btn = page.locator('.tool-header .th-expand');
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    const main = page.locator('main');
+    const before = (await main.boundingBox())!.width;
+    const faq = await page.locator('main').innerText();
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(btn).toContainText('Exit');
+    expect((await main.boundingBox())!.width).toBeGreaterThan(1920 - 100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await page.locator('main').innerText()).replace(/Expand|Exit/g, '').length).toBeGreaterThan(faq.length - 40);
+    await page.reload();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true'); // remembered (same key as the other tool pages)
+    await page.keyboard.press('Escape');
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    expect((await main.boundingBox())!.width).toBeLessThanOrEqual(before + 2);
+    await page.setViewportSize({ width: 800, height: 900 });
+    await expect(btn).toBeHidden();
+  });
+}
+
+test('Expand keeps the calculator numbers', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('/home/concrete-calculator');
+  await page.locator('#f-length').fill('12');
+  const res = page.locator('main .result, main [data-result]').first();
+  const out = (await res.count()) ? await res.innerText() : '';
+  await page.locator('.tool-header .th-expand').click();
+  await expect(page.locator('#f-length')).toHaveValue('12');
+  if (out) expect(await res.innerText()).toBe(out);
+});

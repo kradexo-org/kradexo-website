@@ -92,7 +92,16 @@
     head.className = 'tool-header';
     head.innerHTML = `<a class="th-btn back" href="${game ? '/games' : '/tools'}" aria-label="${game ? 'All games' : 'All tools'}">←<span>${game ? 'All games' : 'All tools'}</span></a>
       <span class="th-icon"></span><div class="th-name"><small>by <a href="/">Kradexo</a></small></div><p class="th-tagline"></p>
+      <button type="button" class="th-btn th-expand" aria-pressed="false" title="Use the full screen width"><span aria-hidden="true">⤢</span><span>Expand</span></button>
       <a class="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a><span class="th-badge" title="What you type stays in your browser">Private · Local</span>`;
+    // Expand / Exit: same behaviour and storage key as the React tool pages (components/ExpandToggle.tsx)
+    try { if (localStorage.getItem('kx-wide') === '1') document.documentElement.dataset.wide = '1'; } catch {}
+    const ex = head.querySelector('.th-expand'), exLabel = ex.lastElementChild, exIcon = ex.firstElementChild;
+    const showWide = () => { const on = document.documentElement.dataset.wide === '1'; ex.setAttribute('aria-pressed', String(on)); exLabel.textContent = on ? 'Exit' : 'Expand'; exIcon.textContent = on ? '⤡' : '⤢'; ex.title = on ? 'Back to the normal width (Esc)' : 'Use the full screen width'; };
+    const setWide = on => { if (on) document.documentElement.dataset.wide = '1'; else delete document.documentElement.dataset.wide; try { localStorage.setItem('kx-wide', on ? '1' : '0'); } catch {} showWide(); requestAnimationFrame(() => dispatchEvent(new Event('resize'))); };
+    ex.addEventListener('click', () => setWide(document.documentElement.dataset.wide !== '1'));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.dataset.wide === '1') setWide(false); });
+    showWide();
     const icon = main.querySelector('.hd-icon svg');
     if (icon) head.querySelector('.th-icon').append(icon); else head.querySelector('.th-icon').textContent = '♟';
     head.querySelector('.th-name').prepend(h1);
