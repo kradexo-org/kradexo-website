@@ -27,6 +27,8 @@
   const ICONS = {
     Reset: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
     Share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
+    Expand: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+    Exit: svg('<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'),
     'Copy result': svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
     Install: svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
   };
@@ -85,6 +87,13 @@
       b.dataset.tip = label; b.setAttribute('aria-label', label);
       b.addEventListener('click', () => run(b)); end.append(b); return b; };
     if (defaults.size) button('Reset', () => { apply((k) => defaults.get(k)); try { localStorage.removeItem(key); } catch {} });
+    // Expand: full screen width (same key and rules as the React tool pages); icon just before Share. Wide screens only (CSS).
+    const setWide = (on) => { const d = document.documentElement; if (on) d.dataset.wide = '1'; else delete d.dataset.wide; try { localStorage.setItem('kx-wide', on ? '1' : '0'); } catch {} dispatchEvent(new Event('kx-wide')); requestAnimationFrame(() => dispatchEvent(new Event('resize'))); };
+    const ex = button('Expand', () => setWide(document.documentElement.dataset.wide !== '1'));
+    ex.classList.add('tb-expand');
+    const syncWide = () => { const on = document.documentElement.dataset.wide === '1', l = on ? 'Exit' : 'Expand'; ex.innerHTML = ICONS[l]; ex.dataset.tip = l; ex.setAttribute('aria-label', on ? 'Exit full width' : 'Expand to full width'); ex.setAttribute('aria-pressed', String(on)); };
+    addEventListener('kx-wide', syncWide); syncWide();
+    if (!window.kxEsc) { window.kxEsc = 1; addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.documentElement.dataset.wide === '1') setWide(false); }); }
     button('Share', async (b) => {
       const url = new URL(location.pathname, location.origin);
       fields().forEach((el) => url.searchParams.set(id(el), read(el)));

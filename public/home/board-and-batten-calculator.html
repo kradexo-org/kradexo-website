@@ -94,16 +94,11 @@
     head.className = 'tool-header';
     head.innerHTML = `<a class="th-btn back" href="${game ? '/games' : '/tools'}" aria-label="${game ? 'All games' : 'All tools'}">←<span>${game ? 'All games' : 'All tools'}</span></a>
       <span class="th-icon"></span><div class="th-name"><small>by <a href="/">Kradexo</a></small></div><p class="th-tagline"></p>
-      <button type="button" class="th-btn th-expand" aria-pressed="false" title="Use the full screen width"><span aria-hidden="true">⤢</span><span>Expand</span></button>
       <a class="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a><span class="th-badge" title="What you type stays in your browser">Private · Local</span>`;
-    // Expand / Exit: same behaviour and storage key as the React tool pages (components/ExpandToggle.tsx)
+    // Expand / Exit: same behaviour and storage key as the React tool pages. Calculators get their icon from panel.js (before Share); Bagh Chal gets it next to its Share button below.
     try { if (localStorage.getItem('kx-wide') === '1') document.documentElement.dataset.wide = '1'; } catch {}
-    const ex = head.querySelector('.th-expand'), exLabel = ex.lastElementChild, exIcon = ex.firstElementChild;
-    const showWide = () => { const on = document.documentElement.dataset.wide === '1'; ex.setAttribute('aria-pressed', String(on)); exLabel.textContent = on ? 'Exit' : 'Expand'; exIcon.textContent = on ? '⤡' : '⤢'; ex.title = on ? 'Back to the normal width (Esc)' : 'Use the full screen width'; };
-    const setWide = on => { if (on) document.documentElement.dataset.wide = '1'; else delete document.documentElement.dataset.wide; try { localStorage.setItem('kx-wide', on ? '1' : '0'); } catch {} showWide(); requestAnimationFrame(() => dispatchEvent(new Event('resize'))); };
-    ex.addEventListener('click', () => setWide(document.documentElement.dataset.wide !== '1'));
-    addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.dataset.wide === '1') setWide(false); });
-    showWide();
+    const setWide = on => { const d = document.documentElement; if (on) d.dataset.wide = '1'; else delete d.dataset.wide; try { localStorage.setItem('kx-wide', on ? '1' : '0'); } catch {} dispatchEvent(new Event('kx-wide')); requestAnimationFrame(() => dispatchEvent(new Event('resize'))); };
+    if (!window.kxEsc) { window.kxEsc = 1; addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.dataset.wide === '1') setWide(false); }); }
     const icon = main.querySelector('.hd-icon svg');
     if (icon) head.querySelector('.th-icon').append(icon); else head.querySelector('.th-icon').textContent = '♟';
     head.querySelector('.th-name').prepend(h1);
@@ -123,7 +118,12 @@
         if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ title: document.title, url }).catch(() => {});
         navigator.clipboard?.writeText(url).then(() => { share.textContent = 'Link copied'; setTimeout(() => (share.textContent = 'Share'), 1800); }, () => {});
       });
-      controls.append(share);
+      const ico = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const grow = Object.assign(document.createElement('button'), { type: 'button', className: 'tb-expand' });
+      const syncWide = () => { const on = document.documentElement.dataset.wide === '1'; grow.innerHTML = ico(on ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' : '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'); grow.setAttribute('aria-pressed', String(on)); grow.setAttribute('aria-label', on ? 'Exit full width' : 'Expand to full width'); grow.title = on ? 'Exit (Esc)' : 'Expand'; };
+      grow.addEventListener('click', () => setWide(document.documentElement.dataset.wide !== '1'));
+      addEventListener('kx-wide', syncWide); syncWide();
+      controls.append(grow, share);
       controls.insertAdjacentHTML('beforeend', '<button type="button" data-install>⤓ Install</button>');
     }
     const tool = main.querySelector('form[data-calc]') && main.querySelector('.tool');

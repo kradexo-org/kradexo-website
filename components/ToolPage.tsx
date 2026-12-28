@@ -35,7 +35,7 @@ export function ToolPage({ item }: { item: Item }) {
     <div className="tool-page container">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Themed topic={item.topic} group={item.group} slug={item.slug} />
-      <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} />
+      <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} expand={false} />
       <Breadcrumbs trail={[{ name: topic.name, href: topic.href }, { name: item.group }, { name: item.name, href: item.href }]} />
       <div className="shell">
         <div className="tool tool-panel">

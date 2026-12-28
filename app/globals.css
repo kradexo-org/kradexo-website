@@ -874,8 +874,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .tb-sheet{min-height:430px}@media(max-width:700px){.tb-sheet{min-height:820px}}@media print{.tb-sheet{min-height:0}}
 
 /* Expand: the tool page uses the full screen width (wide screens only; Esc or the Exit button goes back) */
-.th-expand{min-width:104px;justify-content:center}
-@media(max-width:1099px){.th-expand{display:none!important}}
+@media(max-width:1099px){.th-expand,.tb-expand{display:none!important}}
 @media(min-width:1100px){
   html[data-wide="1"] .tool-page.container{max-width:none;padding:0 28px}
   html[data-wide="1"] .tool-page .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"tool" "more" "text";grid-template-rows:auto}

@@ -341,8 +341,9 @@ button.th-install{font:inherit;cursor:pointer}
 @media(max-width:640px){.tool-header .th-tagline{display:none}.tool-header .th-name{margin-right:auto;min-width:0}.tool-header{gap:6px}}
 @media(max-width:380px){.tool-header .th-name h1{font-size:.8rem;white-space:normal;line-height:1.15}.tool-header .th-name small{display:none}}
 /* Expand: tool pages use the full screen width (wide screens only) */
-.th-expand{min-width:104px;justify-content:center;cursor:pointer;font-family:inherit}
-@media(max-width:1099px){.th-expand{display:none!important}}
+.th-icon-only{width:36px;padding:0!important;justify-content:center;cursor:pointer;font-family:inherit}
+@media(max-width:1099px){.th-expand,.tb-expand{display:none!important}}
+#game .controls .tb-expand{display:inline-flex;align-items:center;justify-content:center}
 @media(min-width:1100px){
   html[data-wide="1"] main{max-width:none;padding-left:28px;padding-right:28px}
   html[data-wide="1"] main .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"tool" "more" "text";grid-template-rows:auto}

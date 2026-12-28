@@ -20,8 +20,8 @@ export function ExpandToggle() {
     return () => window.removeEventListener('keydown', esc);
   }, []);
   return (
-    <button type="button" className="th-btn th-expand" aria-pressed={on} title={on ? 'Back to the normal width (Esc)' : 'Use the full screen width'} onClick={() => { set(!on); setOn(!on); }}>
-      <span aria-hidden="true">{on ? '⤡' : '⤢'}</span><span>{on ? 'Exit' : 'Expand'}</span>
+    <button type="button" className="th-btn th-expand th-icon-only" aria-pressed={on} aria-label={on ? 'Exit full width' : 'Expand to full width'} title={on ? 'Exit (Esc)' : 'Expand'} onClick={() => { set(!on); setOn(!on); }}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{on ? <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /> : <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />}</svg>
     </button>
   );
 }
