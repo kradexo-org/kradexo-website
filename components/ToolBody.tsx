@@ -1,4 +1,5 @@
 import { ToolForm } from './ToolForm';
+import { SvgViewer, SvgToPng, SvgToDataUri, SvgToReact, SvgToReactNative } from './svg';
 import { WordToPdf } from './WordToPdf';
 import { PdfToWord } from './PdfToWord';
 import { GradientGenerator } from './GradientGenerator';
@@ -26,6 +27,11 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'jaap-counter': JaapCounter, 'jpg-to-png-converter': JpgToPng, 'png-to-jpg-converter': PngToJpg, 'spin-wheel': SpinWheel,
   'qr-code-generator': QrGenerator, 'qr-code-scanner': QrScanner, 'markdown-previewer': MarkdownTool, 'aes-encryption-decryption': AesTool,
   'regex-tester': RegexTool,
+  'svg-to-react-native': SvgToReactNative,
+  'svg-to-react': SvgToReact,
+  'svg-to-data-uri': SvgToDataUri,
+  'svg-to-png': SvgToPng,
+  'svg-viewer': SvgViewer,
   'word-to-pdf': WordToPdf,
   'pdf-to-word': PdfToWord,
   'gradient-generator': GradientGenerator,
