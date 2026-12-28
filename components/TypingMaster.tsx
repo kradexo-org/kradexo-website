@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CPCT, DURATIONS, EN_PASSAGES, FINGER, FINGER_NAMES, HI_PASSAGES, HISTORY_KEY, LESSONS, ROWS, charFor, clusters, lessonText, mapFor,
-  nextKey, score, untypeable, wrongWords, buildText, sideOf, type LayoutId, type Result, type Stats,
+  nextKey, score, liveSpeed, untypeable, wrongWords, buildText, sideOf, type LayoutId, type Result, type Stats,
 } from '@/lib/typing';
 
 type Lang = 'en' | 'hi';
@@ -153,7 +153,8 @@ export function TypingMaster() {
     return got === c.text ? 'ok' : 'bad';
   };
 
-  const live = phase === 'running' ? score(target, typed, Math.max(1, (Date.now() - start.current) / 1000), counts.current.keys, counts.current.mistakes) : null;
+  const liveSecs = phase === 'running' ? Math.max(1, (Date.now() - start.current) / 1000) : 1;
+  const live = phase === 'running' ? { ...liveSpeed(target, typed, liveSecs), accuracy: score(target, typed, liveSecs, counts.current.keys, counts.current.mistakes).accuracy } : null;
   const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(Math.floor(left % 60)).padStart(2, '0');
   const cpctTarget = lang === 'hi' ? CPCT.hiWpm : CPCT.enWpm;
   const clearHistory = () => { setHistory([]); try { localStorage.removeItem(HISTORY_KEY); } catch { /* ignore */ } };
@@ -209,7 +210,8 @@ export function TypingMaster() {
 
       <div className="tm-stats" aria-live="off">
         <span><b>{mm}:{ss}</b> time left</span>
-        <span><b>{live ? Math.round(live.gross) : 0}</b> WPM</span>
+        <span><b>{live ? Math.round(live.net) : 0}</b> WPM (correct keys)</span>
+        {live && live.gross !== live.net && <span><b>{Math.round(live.gross)}</b> gross</span>}
         <span><b>{live ? live.accuracy : 100}%</b> accuracy</span>
         <button type="button" className="chip" onClick={() => reset()}>Restart</button>
         {mode !== 'own' && <button type="button" className="chip" onClick={() => reset(true)}>New text</button>}

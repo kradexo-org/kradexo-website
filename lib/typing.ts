@@ -171,6 +171,17 @@ export function score(target: string, typed: string, seconds: number, keystrokes
 }
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
+/** Speed shown while the test runs. Main number = only the correctly typed characters; gross (every key typed) is kept apart.
+ *  Nothing typed means 0, and the figure falls as time passes without typing. */
+export function liveSpeed(target: string, typed: string, seconds: number): { net: number; gross: number } {
+  const t = [...target.normalize('NFC')], y = [...typed.normalize('NFC')];
+  if (!y.length) return { net: 0, gross: 0 };
+  let correct = 0;
+  y.forEach((ch, i) => { if (ch === t[i]) correct++; });
+  const minutes = Math.max(seconds, 1) / 60;
+  return { net: round1(correct / 5 / minutes), gross: round1(y.length / 5 / minutes) };
+}
+
 /** Wrong words: compares typed and target word by word. */
 export function wrongWords(target: string, typed: string): { expected: string; got: string }[] {
   const tw = target.normalize('NFC').split(/\s+/), yw = typed.normalize('NFC').split(/\s+/);

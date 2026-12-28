@@ -5,7 +5,7 @@ import { Header, Footer } from '@/components/Layout';
 import { SITE } from '@/lib/site';
 import { Effects } from '@/components/Effects';
 
-const THEME = "(function(){var d=document.documentElement,p;try{p=localStorage.getItem('kx-theme')}catch(e){}p=p==='light'||p==='dark'?p:'system';d.dataset.themePref=p;d.dataset.theme=p!=='system'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()";
+const THEME = "(function(){var d=document.documentElement,p;try{p=localStorage.getItem('kx-theme')}catch(e){}p=p==='light'||p==='dark'?p:'system';d.dataset.themePref=p;try{if(localStorage.getItem('kx-wide')==='1')d.dataset.wide='1'}catch(e){}d.dataset.theme=p!=='system'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

@@ -1,4 +1,5 @@
 import { Icon } from './Icons';
+import { ExpandToggle } from './ExpandToggle';
 
 // JSON Formatter jaisa header: tool aur game pages par site header ki jagah yahi ek line.
 export function ToolHeader({ icon, name, tagline, back = '/tools', backLabel = 'All tools' }: { icon: string; name: string; tagline: string; back?: string; backLabel?: string }) {
@@ -8,6 +9,7 @@ export function ToolHeader({ icon, name, tagline, back = '/tools', backLabel = '
       <span className="th-icon"><Icon name={icon} /></span>
       <div className="th-name"><h1>{name}</h1><small>by <a href="/">Kradexo</a></small></div>
       <p className="th-tagline">{tagline}</p>
+      <ExpandToggle />
       <a className="th-btn th-feedback" href="/contact" aria-label="Feedback">✎<span>Feedback</span></a>
       <span className="th-badge" title="What you type stays in your browser">Private · Local</span>
       <details className="theme">

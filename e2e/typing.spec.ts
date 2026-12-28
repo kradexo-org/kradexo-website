@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { INSCRIPT, QWERTY, charFor, lessonText, nextKey, score, untypeable, wrongWords, clusters, buildText, EN_PASSAGES, HI_PASSAGES } from '../lib/typing';
+import { INSCRIPT, QWERTY, charFor, lessonText, nextKey, score, liveSpeed, untypeable, wrongWords, clusters, buildText, EN_PASSAGES, HI_PASSAGES } from '../lib/typing';
 
 // xkeyboard-config "deva" section, key names to physical key codes
 const XKB: Record<string, string> = { TLDE: 'Backquote', AE11: 'Minus', AE12: 'Equal', AD11: 'BracketLeft', AD12: 'BracketRight', BKSL: 'Backslash', AC10: 'Semicolon', AC11: 'Quote', AB08: 'Comma', AB09: 'Period', AB10: 'Slash' };
@@ -131,4 +131,36 @@ test('the keyboard shows the next key and finger, and timed tests offer 1, 2, 5,
   await page.getByRole('button', { name: 'CPCT style' }).click();
   await expect(page.locator('.tm .hint').first()).toContainText('not use the official CPCT scoring');
   await expect(page.locator('.tm-stats')).toContainText('15:00');
+});
+
+test('live speed: zero until typing starts, correct keys only, falls on a pause', async ({ page }) => {
+  expect(liveSpeed('hello world', '', 30)).toEqual({ net: 0, gross: 0 });
+  expect(liveSpeed('hello world', 'xxxxx', 60)).toEqual({ net: 0, gross: 1 }); // all wrong: no net speed
+  expect(liveSpeed('hello world', 'hello', 60).net).toBe(1);
+  expect(liveSpeed('hello world', 'hello', 120).net).toBeLessThan(liveSpeed('hello world', 'hello', 60).net);
+
+  await page.goto('/career/typing-master');
+  const stats = page.locator('.tm-stats');
+  await page.locator('.tm-text').click();
+  await page.waitForTimeout(2500); // focused but nothing typed
+  await expect(stats).toContainText('01:00 time left');
+  await expect(stats).toContainText('0 WPM');
+  await page.keyboard.press('Shift'); await page.keyboard.press('Control');
+  await page.waitForTimeout(500);
+  await expect(stats).toContainText('01:00 time left'); // modifier keys do not start the clock
+  const num = async () => Number(((await stats.innerText()).match(/(\d+)\s*WPM/) || [])[1]);
+  await page.keyboard.type('qqqqqqqqqqqq'); // all wrong
+  await expect(stats).toContainText('0 WPM');
+  await expect(stats).toContainText('gross');
+  await page.getByRole('button', { name: 'Restart' }).click();
+  await page.locator('.tm-text').click();
+  const first = (await page.locator('.tm-text').innerText()).replace(/\s+/g, ' ').trim().slice(0, 30);
+  await page.keyboard.type(first.slice(0, 20), { delay: 20 });
+  const fast = await num();
+  await page.waitForTimeout(4000); // pause
+  expect(await num()).toBeLessThan(fast);
+  // changing a setting resets the live numbers
+  await page.locator('label:has(span:text-is("Backspace")) select').selectOption('off');
+  await expect(stats).toContainText('0 WPM');
+  await expect(stats).toContainText('01:00 time left');
 });
