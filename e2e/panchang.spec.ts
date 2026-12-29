@@ -196,3 +196,11 @@ test('naam rashi: Ram is Tula, Hindi and English names work', async ({ page }) =
   await page.locator('#t-name').fill('Arjun');
   await expect(page.locator('.nr .result')).toContainText('कृत्तिका');
 });
+
+test('hindu calendar: notes that the 2027 government Holi holiday (23 Mar) differs from the panchang date (22 Mar)', async ({ page }) => {
+  await page.goto('/devotional/hindu-calendar');
+  const note = page.locator('.hc-gov');
+  await expect(note).toContainText('23 March');
+  await expect(note).toContainText('22 March');
+  await expect(note.locator('a[href^="https://dopt.gov.in/static/uploads/2026/08/"]')).toHaveCount(1);
+});

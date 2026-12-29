@@ -204,6 +204,7 @@ export function HinduCalendar() {
           </div>
         )}
         {list && <p className="hint pn-note">तारीखें दिल्ली के पंचांग के हिसाब से हैं और राज्य या परंपरा के अनुसार एक दिन आगे-पीछे हो सकती हैं। व्रत से पहले अपने पंडित या परिवार की परंपरा से पक्का करें। Dates follow the common North India panchang and may move by a day in some regions. Confirm with your pandit before a vrat.</p>}
+        {list && <p className="hint pn-note hc-gov">सरकारी छुट्टी की तारीख पंचांग की तारीख से अलग हो सकती है। जैसे 2027 में केंद्र सरकार की सूची में होली की छुट्टी 23 मार्च है, जबकि यहाँ पंचांग के अनुसार होली 22 मार्च दिखती है। The government holiday can differ from the panchang date: for 2027 the central government list (DoPT) gives Holi as 23 March, while the panchang date shown here is 22 March. <a href="https://dopt.gov.in/static/uploads/2026/08/2ffd159748162a48c025f7e6ca5807d5.pdf" target="_blank" rel="noopener">DoPT holiday list for 2027 (PDF)</a></p>}
       </div>
     </form>
   );
