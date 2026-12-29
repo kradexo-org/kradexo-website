@@ -404,6 +404,7 @@ export const ARTICLES: Record<string, Article> = {
       ['Why does the Hindu month name differ from another calendar?', 'North India counts a month from Purnima to Purnima, while South and West India count from Amavasya to Amavasya. This page shows the North Indian name.'],
       ['Why is a festival sometimes a day apart in my city?', 'Many festivals depend on the tithi at a certain hour, such as evening or midnight, and cities differ by minutes.'],
     ],
+    sources: [['DoPT: list of central government holidays for 2027', 'https://dopt.gov.in/static/uploads/2026/08/2ffd159748162a48c025f7e6ca5807d5.pdf']],
   },
   'aaj-ka-panchang': {
     lead: 'आज की तिथि, नक्षत्र, सूर्योदय और राहु काल अपने शहर के हिसाब से देखें। See today\'s tithi, nakshatra, sunrise and auspicious times for your city.',
