@@ -1,0 +1,32 @@
+# Roz mandi bhav ka summary laata hai (data.gov.in) aur data/mandi/latest.json commit karta hai.
+# Cloudflare Pages main par push dekh kar site dobara banata hai. Key sirf secret DATA_GOV_API_KEY se aati hai.
+name: Mandi data
+on:
+  schedule:
+    - cron: '30 15 * * *' # 21:00 IST. Portal ka update-time abhi pakka nahi, isliye baad mein badal sakte hain.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mandi-data
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and summarise
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+        run: node scripts/fetch-mandi.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/mandi/latest.json; then echo "no change"; exit 0; fi
+          git config user.name "kradexo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/mandi/latest.json
+          git commit -m "data: mandi bhav $(date -u +%F)"
+          git push origin HEAD:main

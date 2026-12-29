@@ -85,3 +85,17 @@ test('page: phone width has no sideways scroll on the page (the table scrolls in
   await page.locator('#t-crop').selectOption('all');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+// Roz-ke-data wala roop: sirf tab jab data/mandi/latest.json 'full' ho (workflow ke baad).
+test('page: daily summary view (only when latest.json is a full daily file)', async ({ page }) => {
+  const latest = JSON.parse(readFileSync('data/mandi/latest.json', 'utf8'));
+  test.skip(latest.kind !== 'full', 'latest.json is the sample');
+  await page.goto(URL);
+  await expect(page.locator('.mb-date')).toContainText(/Prices of \d+ \w+ 20\d\d/);
+  await expect(page.locator('.mb-date')).toContainText(latest.rows.toLocaleString('en-IN') + ' records');
+  const wheat = latest.crops.Wheat.states;
+  await expect(page.locator('.mb-t tbody tr')).toHaveCount(wheat.length);
+  await expect(page.locator('.mb-t tbody tr').first()).toContainText(wheat[0][0]);
+  await expect(page.locator('.mb-t tbody tr').first()).toContainText(wheat[0][3].toLocaleString('en-IN'));
+  await expect(page.locator('.mb-src')).not.toContainText('not updated daily yet');
+});

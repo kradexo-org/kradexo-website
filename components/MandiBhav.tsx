@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import latestData from '@/data/mandi/latest.json';
 import { AGMARKNET, MANDI, MANDI_DATE, MANDI_LICENSE, MANDI_PAGE } from '@/lib/mandiSample';
 
 // Mandi bhav: AGMARKNET ke asli, taareekh-wale namoone par filter. Poori list nahi; page par yeh saaf likha hai.
@@ -8,7 +9,53 @@ const STATES = [...new Set(MANDI.map(r => r[0]))].sort();
 const DATE_TEXT = new Date(MANDI_DATE + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const money = (n: number, kg: boolean) => '\u20b9' + (kg ? (n / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n.toLocaleString('en-IN'));
 
+type StateRow = [string, number, number, number, number]; // state, records, min, middle modal, max
+type Latest = { kind: string; date: string; rows: number; markets: number; states: number; fetchedAt: string; crops: Record<string, { n: number; markets: number; states: StateRow[] }> };
+const LATEST = latestData as unknown as Latest;
+const DAILY_TEXT = new Date(LATEST.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// Roz ka poora data (kind 'full'): har fasal ka state-wise summary.
+function MandiDaily() {
+  const names = Object.keys(LATEST.crops);
+  const [crop, setCrop] = useState(names.includes('Wheat') ? 'Wheat' : names[0]);
+  const [unit, setUnit] = useState<'quintal' | 'kg'>('quintal');
+  const kg = unit === 'kg';
+  const c = LATEST.crops[crop];
+  return (
+    <form className="tool-box mb" onSubmit={e => e.preventDefault()}>
+      <p className="mb-date" role="note"><b>Prices of {DAILY_TEXT}</b> · {LATEST.rows.toLocaleString('en-IN')} records from {LATEST.markets.toLocaleString('en-IN')} markets in {LATEST.states} states, AGMARKNET</p>
+      <div className="fields sm">
+        <label><span>Crop</span>
+          <select id="t-crop" value={crop} onChange={e => setCrop(e.target.value)}>{names.map(n => <option key={n} value={n}>{n}</option>)}</select>
+        </label>
+        <label><span>Show price per</span>
+          <select id="t-unit" value={unit} onChange={e => setUnit(e.target.value as 'quintal' | 'kg')}>
+            <option value="quintal">Quintal (100 kg), as published</option>
+            <option value="kg">Kg (published price ÷ 100)</option>
+          </select>
+        </label>
+      </div>
+      <div className="result" role="status" aria-live="polite">
+        <div className="mb-wrap">
+          <table className="pn-t mb-t">
+            <caption className="sr-only">{crop} prices by state on {DAILY_TEXT}, in rupees per {kg ? 'kg' : 'quintal'}</caption>
+            <thead><tr><th scope="col">State</th><th scope="col">Records</th><th scope="col">Lowest</th><th scope="col">Middle modal</th><th scope="col">Highest</th></tr></thead>
+            <tbody>{c.states.map(s => (
+              <tr key={s[0]}><th scope="row">{s[0]}</th><td>{s[1]}</td><td>{money(s[2], kg)}</td><td><b>{money(s[3], kg)}</b></td><td>{money(s[4], kg)}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="hint mb-src">Source: AGMARKNET, <a href={MANDI_PAGE} target="_blank" rel="noopener">Current Daily Price of Various Commodities from Various Markets (Mandi)</a> on data.gov.in, Ministry of Agriculture &amp; Farmers Welfare, under the <a href={MANDI_LICENSE} target="_blank" rel="noopener">Government Open Data License - India</a>. Prices are in rupees per quintal as published. Each state row summarises {c.n.toLocaleString('en-IN')} {crop} records of {DAILY_TEXT}: lowest minimum, middle (median) modal price and highest maximum. Shown only for crops with enough records. For every market and variety use <a href={AGMARKNET} target="_blank" rel="noopener">AGMARKNET</a>.</p>
+      </div>
+    </form>
+  );
+}
+
 export function MandiBhav() {
+  return LATEST.kind === 'full' ? <MandiDaily /> : <MandiSample />;
+}
+
+function MandiSample() {
   const [crop, setCrop] = useState('Wheat');
   const [state, setState] = useState('all');
   const [unit, setUnit] = useState<'quintal' | 'kg'>('quintal');
