@@ -172,6 +172,76 @@ export const ARTICLES: Record<string, Article> = {
       ['Does it work on a phone?', 'Yes. On a phone, Save as PDF is in the print or share menu.'],
     ],
   },
+  'svg-viewer': {
+    lead: 'Paste SVG code or open an .svg file to see it straight away. Check its size and parts, zoom in, and catch mistakes. Nothing is uploaded.',
+    how: [
+      'Paste SVG code on the left, drop an .svg file, or press Open SVG. The preview updates as you type, so you can fix a path or a colour and see the change at once. Switch the background between a checkerboard, white, black or any colour to spot white icons and see transparent areas.',
+      'Below the preview you see the drawing size, the viewBox, the file size and how many paths, shapes, text and images it has. If the code is broken, the tool names the line and the problem, and a click on the line number selects it. Clean up removes comments and the extra data design apps add.',
+      'The tabs above the preview turn the same SVG into a PNG, a data URI for CSS, or a React or React Native component. Your SVG stays when you switch tabs.',
+    ],
+    faq: [
+      ['Is my SVG uploaded?', 'No. It is read and drawn in your browser and never leaves your device.'],
+      ['Why is part of my SVG missing?', 'It probably links to an image or font on another website. The tool tries to download it and tells you if that site does not allow it.'],
+      ['Can I edit the SVG here?', 'Yes. Change the code on the left and the preview follows.'],
+      ['Do scripts inside the SVG run?', 'No. Scripts and click actions are never run, which keeps the preview safe.'],
+    ],
+  },
+  'svg-to-png': {
+    lead: 'Turn an SVG into a sharp PNG, JPEG or WebP at any size. Images and fonts the SVG links to are included, and nothing is uploaded.',
+    how: [
+      'Paste SVG code or open an .svg file, then choose PNG, JPEG or WebP. Pick a scale from half size to eight times, or type an exact width or height in pixels: the other side follows so the shape never stretches. PNG and WebP can keep a transparent background, or you can fill it with any colour. JPEG always gets a colour.',
+      'Most converters leave out pictures and web fonts that an SVG links to, because browsers do not load outside files when they turn an SVG into an image. This tool downloads them first and puts them inside the SVG, so they appear in your PNG. If a website does not allow that, you are told which file will be missing.',
+      'The SVG as a browser shows it sits next to the real image you will download, so you can compare them before you press Download. Copy image puts it on your clipboard to paste into a document or chat.',
+    ],
+    faq: [
+      ['Will the PNG be blurry?', 'No. SVG is drawn fresh at the size you choose, so a large PNG stays sharp.'],
+      ['What is the largest size?', 'Up to 8,192 pixels on each side.'],
+      ['Why is a font different in my PNG?', 'The font is not on this device. Convert text to outlines in your design app, or link it from Google Fonts.'],
+      ['Is my file uploaded?', 'No. The conversion happens in your browser.'],
+    ],
+  },
+  'svg-to-data-uri': {
+    lead: 'Turn an SVG into a data URI you can paste into CSS or HTML, so the image needs no separate file. Nothing is uploaded.',
+    how: [
+      'Paste SVG code or open an .svg file and the data URI appears at once, with a CSS background line and an HTML image tag ready to copy. URL-encoded keeps the SVG readable and is usually the smallest, which makes it the best choice for CSS. Base64 works everywhere but is about a third bigger. The sizes of both are shown, so you can pick.',
+      'Clean up first removes comments, editor data and extra spaces before encoding, which makes the result shorter. Browsers do not load outside images or fonts from a data URI, so if your SVG links to any, the tool downloads them and puts them inside first.',
+      'The preview draws the SVG from the data URI itself, so you know the code you copy works.',
+    ],
+    faq: [
+      ['When should I use a data URI?', 'For small icons and backgrounds, to save a network request. Large images are better as separate files.'],
+      ['URL-encoded or Base64?', 'URL-encoded is smaller for most SVGs. Use Base64 if a tool or email client asks for it.'],
+      ['Does it work in all browsers?', 'Yes. Every modern browser supports SVG data URIs.'],
+      ['Is my SVG uploaded?', 'No. Everything runs in your browser.'],
+    ],
+  },
+  'svg-to-react': {
+    lead: 'Turn an SVG into a ready React component in JSX or TypeScript, with props passed through. Nothing is uploaded.',
+    how: [
+      'Paste SVG code or open an .svg file and get a component you can drop into your project. Attributes are converted the React way: class becomes className, stroke-width becomes strokeWidth, and inline styles become style objects. Comments and editor data are removed first.',
+      'The component name comes from the file name, so arrow-left.svg becomes ArrowLeft, and you can change it. Choose TypeScript or JavaScript. Pass props through lets you set size, colour, a click handler or a class from outside. Use currentColor swaps fixed colours for the text colour, so one icon fits any theme. Remove fixed width and height lets CSS size it.',
+      'Copy the code or download it as a .tsx or .jsx file. The preview shows the icon with your choices applied.',
+    ],
+    faq: [
+      ['Does it need a library?', 'No. The component is plain React with no extra packages.'],
+      ['How do I change the icon size?', 'Turn on Pass props through, then use it like <ArrowLeft width={24} height={24} />.'],
+      ['What does currentColor do?', 'The icon takes the colour of the text around it, so CSS color changes it.'],
+      ['Is my SVG uploaded?', 'No. The conversion runs in your browser.'],
+    ],
+  },
+  'svg-to-react-native': {
+    lead: 'Turn an SVG into a react-native-svg component for your iOS and Android app. Nothing is uploaded.',
+    how: [
+      'Paste SVG code or open an .svg file and get a component built on react-native-svg, which works in Expo and plain React Native. Tags become their components, such as Svg, Path, Circle and LinearGradient, and the right imports are written at the top.',
+      'React Native does not understand CSS classes or style blocks, so inline styles are turned into props such as fill and stroke, and anything the library cannot draw is removed with a note telling you what changed. Choose TypeScript or JavaScript, pass props through to set size and colour from outside, use currentColor to follow a colour prop, and remove the fixed size to scale the icon freely.',
+      'Copy the code or download it as a file. You need the react-native-svg package in your app.',
+    ],
+    faq: [
+      ['How do I install react-native-svg?', 'Run npx expo install react-native-svg in an Expo app, or npm install react-native-svg in a plain React Native app.'],
+      ['Why was part of my SVG removed?', 'react-native-svg cannot draw it, for example CSS in a style block. The notes list each change.'],
+      ['How do I set the colour?', 'Turn on currentColor and pass a color prop to the component.'],
+      ['Is my SVG uploaded?', 'No. Everything runs in your browser.'],
+    ],
+  },
   'qr-code-generator': {
     lead: 'Make a QR code for a link, Wi-Fi, contact, email, SMS or phone number. Change colours, add a logo and download PNG, SVG or PDF. Nothing is uploaded.',
     how: [

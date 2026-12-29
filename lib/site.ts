@@ -43,7 +43,7 @@ export const TOPICS = {
   home: { name: 'Home projects', href: '/home', groups: ['Outdoor', 'Indoor', 'Garden', 'Roofing', 'Plumbing & electrical'], icon: 'house', blurb: 'Materials, bags, boards and cost for jobs around the house.' },
   developer: { name: 'Developer tools', href: '/developer', groups: ['Format', 'Convert', 'Encode', 'Generate', 'Web & CSS'], icon: 'braces', blurb: 'Format, check and convert data in your browser.' },
   text: { name: 'Text tools', href: '/text', groups: ['Count', 'Change case', 'Compare', 'Clean up'], icon: 'text', blurb: 'Clean, count and compare text.' },
-  files: { name: 'Image & PDF', href: '/files', groups: ['Image', 'PDF'], icon: 'image', blurb: 'Convert files without uploading them.' },
+  files: { name: 'Image & PDF', href: '/files', groups: ['Image', 'SVG', 'PDF'], icon: 'image', blurb: 'Convert files without uploading them.' },
   image: { name: 'Image tools', href: '/image', groups: ['Edit photos', 'Exam & ID photos', 'Convert & resize', 'Social media'], icon: 'image', blurb: 'Edit, resize and convert photos without uploading them.' },
   money: { name: 'Money & finance', href: '/money', groups: ['Loans & EMI', 'Invest', 'Tax', 'Salary'], icon: 'rupee', blurb: 'Savings, loans and tax in rupees.' },
   health: { name: 'Health & fitness', href: '/health', groups: ['Body', 'Diet & water', 'Sleep', 'Pregnancy'], icon: 'heart', blurb: 'Simple estimates for daily health habits.' },

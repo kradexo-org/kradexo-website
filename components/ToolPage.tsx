@@ -11,6 +11,8 @@ import { TopicGuides } from './TopicGuides';
 
 export const groupId = (group: string) => group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // Side mein doosre topic ke ye tool
+// Workspace tools that need the whole width: the tool list moves below them
+const WIDE = new Set(['svg-viewer', 'svg-to-png', 'svg-to-data-uri', 'svg-to-react', 'svg-to-react-native']);
 const OTHERS = ['json-formatter', 'percentage-calculator', 'password-generator', 'sip-calculator', 'jpg-to-png-converter', 'spin-wheel'];
 
 function List({ title, items, current }: { title: string; items: Item[]; current: string }) {
@@ -32,7 +34,7 @@ export function ToolPage({ item }: { item: Item }) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: article.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   return (
-    <div className="tool-page container">
+    <div className={`tool-page container${WIDE.has(item.slug) ? ' wide' : ''}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Themed topic={item.topic} group={item.group} slug={item.slug} />
       <ToolHeader icon={item.icon} name={item.name} tagline={article.lead} expand={false} />

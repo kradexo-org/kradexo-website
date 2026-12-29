@@ -138,6 +138,36 @@ export const TIPS: Record<string, string[]> = {
     'If fonts look wrong, open the file in Word and embed fonts before saving it.',
     'Old .doc files need saving as .docx first.',
   ],
+  'svg-viewer': [
+    'Pick the black background to check an icon meant for dark mode.',
+    'Hold Ctrl or ⌘ and scroll over the preview to zoom.',
+    'Press Clean up before sharing an SVG to remove editor data and comments.',
+    'Click the line number in an error to jump to the broken line.',
+  ],
+  'svg-to-png': [
+    'Use 2x or 4x for images shown on phones and high-resolution screens.',
+    'Choose PNG to keep a transparent background, JPEG for the smallest photo-like file.',
+    'If the comparison shows a difference, read the warning below it: it names the missing file or font.',
+    'Type a width and the height is worked out for you.',
+  ],
+  'svg-to-data-uri': [
+    'Use the CSS line for icons in buttons and list bullets.',
+    'Keep data URIs for small images; a large one makes your CSS slow to load.',
+    'Turn on Clean up first to shave off bytes.',
+    'If the preview is blank, check the warnings for missing outside files.',
+  ],
+  'svg-to-react': [
+    'Turn on currentColor and Remove fixed size for icon sets.',
+    'Rename the component before copying if your project uses a naming rule.',
+    'Use Clean up on the left first if the SVG came from Illustrator or Figma.',
+    'The React Native tab gives the same icon for mobile apps.',
+  ],
+  'svg-to-react-native': [
+    'Turn on currentColor so you can recolour icons with a color prop.',
+    'Move colours from CSS classes into fill and stroke before converting.',
+    'Remove the fixed size and pass width and height props instead.',
+    'Check the notes under the code: they list anything that was changed.',
+  ],
   'qr-code-generator': [
     'Print it at least 2 cm wide, and bigger if people scan from far away. A good rule: width = scan distance ÷ 10.',
     'Keep the quiet zone of 4 modules around the code, and keep dark code on a light background.',
