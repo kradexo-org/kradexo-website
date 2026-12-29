@@ -950,3 +950,37 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .svg-notes{margin:0;padding-left:30px}
 .svg-inline-colour{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:560px){.ft textarea.svg-code{min-height:220px;height:36vh}.svg-stage{min-height:220px}.svg-frame{height:180px}}
+/* Long weekend & leave planner 2027 */
+.lw .lw-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.lw .lw-tabs button[role=tab]{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.lw .lw-tabs button[role=tab].on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.lw .lw-ics{margin-left:auto}
+.lw h2{font-size:1.05rem;margin:16px 0 6px}
+.lw-sum{margin:6px 0}
+.lw-list,.lw-hlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lw-row{padding:8px 12px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.lw-days{margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:.78rem}
+.lw-take{margin-top:2px}.lw-take small,.lw-hol{color:var(--muted)}
+.lw-hlist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
+.lw-hlist label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;min-height:36px}
+.lw-hd{min-width:86px;font-weight:700}
+.lw-tag{padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-size:.74rem}
+.lw-add{display:grid;grid-template-columns:minmax(140px,1fr) minmax(180px,2fr) auto;gap:10px;align-items:end}
+.lw-src{margin-top:16px}
+.lw-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.lw-month h3{margin:0 0 4px;font-size:.95rem}
+.lw-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.lw-dow{text-align:center;font-size:.7rem;color:var(--muted)}
+.lw-d{display:flex;align-items:center;justify-content:center;height:28px;border-radius:6px;font-size:.78rem;border:1px solid transparent}
+.lw-weekly{background:var(--accent-soft);color:var(--muted)}
+.lw-holiday{background:#d97706;color:#1a1100;font-weight:700}
+.lw-leave{background:#15803d;color:#fff;font-weight:700}
+.lw-d.lw-hw{outline:2px solid #d97706;outline-offset:-2px}
+.lw-d.lw-in:not(.lw-holiday):not(.lw-leave){border-color:var(--accent)}
+.lw-d.lw-today{box-shadow:0 0 0 2px var(--ink)}
+.lw-key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+.lw-key i.lw-in{border:1px solid var(--accent)}
+@media(max-width:700px){.lw-add{grid-template-columns:1fr}.lw .lw-ics{margin-left:0}}
+/* Calendar and Holidays views use the whole width instead of the right half */
+main .tool.tool-panel>.tool-box.lw.lw-wide:has(>.fields):has(>.result){display:block}
+main .tool.tool-panel>.tool-box.lw.lw-wide:has(>.fields):has(>.result)>.result{margin-top:14px;border-left:0;padding-left:0}

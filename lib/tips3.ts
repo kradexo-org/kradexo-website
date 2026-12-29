@@ -36,6 +36,12 @@ export const BATCH2_TIPS: Record<string, string[]> = {
     "Tell students to fill one circle per question and to erase fully if they change an answer.",
     "Keep a copy of your answer key as a list (1-C, 2-A, 3-D) so that marking takes a minute per sheet."
   ],
+  'long-weekend-planner-2027': [
+    "Book trains and flights as soon as you decide: the best long weekends are also the ones everybody else wants.",
+    "A holiday that falls in the middle of the week is the best one to bridge. One leave on the Monday or Friday next to it gives a break of four or five days.",
+    "Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad can move by a day after the moon is sighted. Wait for the official notice before you pay for a non-refundable ticket on those days.",
+    "Your office list may differ from the Central Government list. Untick what you do not get and add your state or company holidays before you plan.",
+  ],
   'subtitle-shifter': [
     "Find a line that is easy to hear near the start and another near the end, and note their exact times before using two-point sync.",
     "A constant late or early delay is a shift. A delay that grows over the film is a speed difference, so use two-point sync.",

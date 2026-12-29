@@ -56,7 +56,7 @@ export const TOPICS = {
   property: { name: 'Land & property', href: '/property', groups: ['Bigha/acre/gaj', 'Plot area', 'Rent'], icon: 'map', blurb: 'Land units, plot area and rent.' },
   farming: { name: 'Kisan tools', href: '/farming', groups: ['Beej & khaad', 'Crop calendar', 'Mandi'], icon: 'sprout', blurb: 'Seed, fertiliser and crop arithmetic.' },
   vehicle: { name: 'Car & bike', href: '/vehicle', groups: ['Mileage & fuel', 'Trip cost', 'EV'], icon: 'car', blurb: 'Fuel, mileage and running cost.' },
-  travel: { name: 'Travel', href: '/travel', groups: ['Trip budget', 'Time zones', 'Packing'], icon: 'plane', blurb: 'Plan times and budgets for a trip.' },
+  travel: { name: 'Travel', href: '/travel', groups: ['Trip budget', 'Time zones', 'Packing', 'Leave & holidays'], icon: 'plane', blurb: 'Plan times and budgets for a trip.' },
   kitchen: { name: 'Kitchen & recipes', href: '/kitchen', groups: ['Recipe scaler', 'Cup to gram'], icon: 'pot', blurb: 'Scale recipes and convert measures.' },
   events: { name: 'Wedding & events', href: '/events', groups: ['Budget', 'Guests', 'Countdown', 'Shagun'], icon: 'ring', blurb: 'Budgets, guests and countdowns.' },
   security: { name: 'Privacy & security', href: '/security', groups: ['Passwords', 'Image metadata', 'QR'], icon: 'lock', blurb: 'Stay safe online, on your own device.' },

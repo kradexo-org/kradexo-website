@@ -128,6 +128,37 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
       ]
     ]
   },
+  'long-weekend-planner-2027': {
+    "lead": "Find the long weekends of 2027 and the days to take leave for the longest breaks. The holiday dates come from the official Central Government list for 2027, and you can change the list to match your own office.",
+    "how": [
+      "Choose your weekly off: Saturday and Sunday, only Sunday, or Sunday with the 2nd and 4th Saturday. Then type how many spare leaves you can take. The page shows every long weekend of three or more days you get with no leave at all.",
+      "Under Best use of your leaves, the planner picks the days to apply for. Best value gives you several breaks, such as one leave next to a Thursday holiday for a four-day break. One longest break puts all your leaves around the best holidays for a single long trip.",
+      "Open Holidays to untick a holiday your office does not give, or to add a state, bank or company holiday. The 14 compulsory holidays and the 3 you choose are marked for offices outside Delhi. Dates that can move with the moon are tagged.",
+      "Use Calendar to see the whole year colour coded, and Download .ics to save the holidays and the days to take leave in Google Calendar, Outlook or Apple Calendar. Your list and choices stay on your device."
+    ],
+    "faq": [
+      [
+        "Where do the holiday dates come from?",
+        "From the Office Memorandum of the Department of Personnel and Training for holidays in Central Government offices in 2027. The link is under the result. No date was copied from a website or guessed."
+      ],
+      [
+        "Are state government and bank holidays included?",
+        "No. They have their own lists, which differ by state and bank. Add them with Add your own holiday so they count in the plan."
+      ],
+      [
+        "Why can Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad change?",
+        "The memorandum says the date can change by a day depending on the sighting of the moon. Check the official notice close to the day."
+      ],
+      [
+        "What if a holiday falls on a Sunday?",
+        "You do not get an extra day. The Government gives no substitute holiday when a holiday falls on a weekly off, so such days add nothing to the plan."
+      ],
+      [
+        "How are the leave days chosen?",
+        "The planner tries every way to place your leaves in the year and keeps the one that gives the best breaks for the style you chose."
+      ]
+    ]
+  },
   'subtitle-shifter': {
     "lead": "Fix subtitles that come too early or too late. Shift an SRT or VTT file by seconds, or sync it with two points, and keep Hindi text correct.",
     "how": [
