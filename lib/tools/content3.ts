@@ -129,12 +129,12 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
     ]
   },
   'mandi-bhav': {
-    "lead": "See wholesale mandi prices of common crops: the minimum, modal and maximum price in rupees per quintal, by market and state. The prices are real AGMARKNET figures, but this page shows one dated sample and is not updated every day yet.",
+    "lead": "See wholesale mandi prices by crop and state: the lowest, middle (modal) and highest price in rupees per quintal. They are official AGMARKNET figures for the date shown on the page, refreshed once a day.",
     "how": [
-      "Choose a crop and, if you want, a state. The table lists the markets in the sample with the minimum, modal and maximum price. The cards above it show the middle, highest and lowest modal price for that crop.",
+      "Choose a crop. The table lists each state with the number of records, the lowest, the middle modal and the highest price for that day. A state with only one or two records is a thin guide, so read the Records column.",
       "Prices are in rupees per quintal (100 kg), as AGMARKNET publishes them. To see a price per kg, change Show price per. The modal price is the one at which most of the crop was traded that day.",
-      "The date of the prices is shown at the top of the page and in the source note. These are 60 records for six crops taken from the official data on that date, so a market or crop you look for may not be there.",
-      "For the full list for today, use AGMARKNET. The link is under the table. Always check the price in the mandi you will sell in before you go."
+      "The date of the prices is shown at the top of the page. The data is refreshed once a day; if a refresh fails the page keeps the last good date, so always read the date. Crops with only a few records are left out.",
+      "For every market and variety, use AGMARKNET. The link is under the table. Always check the price in the mandi you will sell in before you go."
     ],
     "faq": [
       [
@@ -143,7 +143,7 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
       ],
       [
         "Are these today's prices?",
-        "No. The page shows a sample dated on the top of the page. It will say so until a daily update is set up. Do not use it to decide today's sale."
+        "They are the prices of the date shown at the top of the page, refreshed once a day from the official data. If a refresh fails the date stays old, so read it before you use a price. Do not decide today's sale from this page alone."
       ],
       [
         "What do minimum, modal and maximum price mean?",
@@ -151,7 +151,7 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
       ],
       [
         "Why is my mandi or crop missing?",
-        "The sample has only some crops and markets. The full official list covers many more, and you can open it on AGMARKNET."
+        "The page shows crops with enough records for a state-wise summary, not every market and variety. The full official list covers many more, and you can open it on AGMARKNET."
       ]
     ]
   },

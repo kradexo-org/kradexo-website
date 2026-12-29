@@ -33,6 +33,9 @@ test('no API key is stored in the repo or in the built site', () => {
 
 const URL = '/farming/mandi-bhav';
 
+const IS_FULL = JSON.parse(readFileSync('data/mandi/latest.json', 'utf8')).kind === 'full';
+test.describe('sample view', () => {
+test.skip(IS_FULL, 'latest.json is a full daily file');
 test('page: dated and honest about being a sample, with the official source and licence', async ({ page }) => {
   await page.goto(URL);
   await expect(page.locator('h1')).toHaveText('Mandi Bhav: Crop Prices from AGMARKNET');
@@ -61,7 +64,7 @@ test('page: crop and state filters, and the per-kg view, use the real numbers', 
   await expect(page.locator('.mb-t caption')).toContainText('per kg');
   await page.locator('#t-unit').selectOption('quintal');
 
-  await page.locator('#t-crop').selectOption('all');
+  await page.locator('#t-crop').selectOption(IS_FULL ? 'Onion' : 'all');
   await expect(page.locator('.mb-t tbody tr')).toHaveCount(60);
   await expect(page.locator('.result dl')).toHaveCount(0);
 
@@ -77,12 +80,13 @@ test('page: crop and state filters, and the per-kg view, use the real numbers', 
   await page.locator('#t-state').selectOption(none);
   await expect(page.locator('.result')).toContainText('No record for this crop in this state in the sample');
 });
+});
 
 test('page: phone width has no sideways scroll on the page (the table scrolls inside its box)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 780 });
   await page.goto(URL);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await page.locator('#t-crop').selectOption('all');
+  await page.locator('#t-crop').selectOption(IS_FULL ? 'Onion' : 'all');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
