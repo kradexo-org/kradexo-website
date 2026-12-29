@@ -128,6 +128,33 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
       ]
     ]
   },
+  'mandi-bhav': {
+    "lead": "See wholesale mandi prices of common crops: the minimum, modal and maximum price in rupees per quintal, by market and state. The prices are real AGMARKNET figures, but this page shows one dated sample and is not updated every day yet.",
+    "how": [
+      "Choose a crop and, if you want, a state. The table lists the markets in the sample with the minimum, modal and maximum price. The cards above it show the middle, highest and lowest modal price for that crop.",
+      "Prices are in rupees per quintal (100 kg), as AGMARKNET publishes them. To see a price per kg, change Show price per. The modal price is the one at which most of the crop was traded that day.",
+      "The date of the prices is shown at the top of the page and in the source note. These are 60 records for six crops taken from the official data on that date, so a market or crop you look for may not be there.",
+      "For the full list for today, use AGMARKNET. The link is under the table. Always check the price in the mandi you will sell in before you go."
+    ],
+    "faq": [
+      [
+        "Where do these prices come from?",
+        "From AGMARKNET, the Ministry of Agriculture and Farmers Welfare, through the Open Government Data Portal (data.gov.in). The data is released under the Government Open Data License - India."
+      ],
+      [
+        "Are these today's prices?",
+        "No. The page shows a sample dated on the top of the page. It will say so until a daily update is set up. Do not use it to decide today's sale."
+      ],
+      [
+        "What do minimum, modal and maximum price mean?",
+        "The minimum and maximum are the lowest and highest prices at which the crop traded in that market on that day. The modal price is the price at which most of it traded."
+      ],
+      [
+        "Why is my mandi or crop missing?",
+        "The sample has only some crops and markets. The full official list covers many more, and you can open it on AGMARKNET."
+      ]
+    ]
+  },
   'long-weekend-planner-2027': {
     "lead": "Find the long weekends of 2027 and the days to take leave for the longest breaks. The holiday dates come from the official Central Government list for 2027, and you can change the list to match your own office.",
     "how": [

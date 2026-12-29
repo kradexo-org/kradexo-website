@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // Where the button lives: next to Share in the tool bar; games without a bar keep it in the header
 const BTN = (path: string) => (path.startsWith('/games/bagh-chal') ? '#game .controls .tb-expand' : path.startsWith('/games/') ? '.tool-header .th-expand' : '.tool-bar .tb-expand');
-const PAGES = ['/career/typing-master', '/image/passport-photo-a4-sheet', '/games/tambola-ticket-generator', '/business/qr-code-generator', '/travel/long-weekend-planner-2027'];
+const PAGES = ['/career/typing-master', '/image/passport-photo-a4-sheet', '/games/tambola-ticket-generator', '/business/qr-code-generator', '/travel/long-weekend-planner-2027', '/farming/mandi-bhav'];
 
 for (const path of PAGES) {
   test(`Expand: ${path}`, async ({ page }) => {

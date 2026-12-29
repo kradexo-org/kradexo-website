@@ -45,6 +45,7 @@ export const TOOL_ICONS: Record<string, string> = {
   'fuel-cost-calculator': 'fuel',
   'time-zone-converter': 'globe',
   'long-weekend-planner-2027': 'calendar',
+  'mandi-bhav': 'chartUp',
   'krutidev-to-unicode-converter': 'type',
   'spin-wheel': 'wheel',
   'meta-tag-length-checker': 'code',

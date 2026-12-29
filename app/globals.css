@@ -984,3 +984,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 /* Calendar and Holidays views use the whole width instead of the right half */
 main .tool.tool-panel>.tool-box.lw.lw-wide:has(>.fields):has(>.result){display:block}
 main .tool.tool-panel>.tool-box.lw.lw-wide:has(>.fields):has(>.result)>.result{margin-top:14px;border-left:0;padding-left:0}
+/* Mandi bhav */
+.mb-date{margin:0 0 12px;padding:8px 12px;border-radius:10px;border-left:4px solid #d97706;background:var(--accent-soft)}
+.mb-wrap{overflow-x:auto;margin-top:12px}
+.mb-t{min-width:560px}
+.mb-t th[scope=row]{text-align:left;font-weight:600}
+.mb-t th[scope=row] small{display:block;font-weight:400;color:var(--muted)}
+.mb-t td{white-space:nowrap}
+.mb-src{margin-top:12px}
+.result dd small{display:block;font-weight:400;color:var(--muted)}

@@ -36,6 +36,12 @@ export const BATCH2_TIPS: Record<string, string[]> = {
     "Tell students to fill one circle per question and to erase fully if they change an answer.",
     "Keep a copy of your answer key as a list (1-C, 2-A, 3-D) so that marking takes a minute per sheet."
   ],
+  'mandi-bhav': [
+    "The modal price is the price at which most of the crop sold that day, so it is a better guide than the minimum or the maximum.",
+    "Prices are for a whole quintal (100 kg) in the wholesale mandi. Divide by 100 for a price per kg, and expect shop prices to be higher.",
+    "Look at the variety and grade as well as the crop. A different variety in the same market can sell at a clearly different price.",
+    "Before you sell, check the price in the mandi you will actually go to, and on the day, on AGMARKNET or at the mandi office.",
+  ],
   'long-weekend-planner-2027': [
     "Book trains and flights as soon as you decide: the best long weekends are also the ones everybody else wants.",
     "A holiday that falls in the middle of the week is the best one to bridge. One leave on the Monday or Friday next to it gives a break of four or five days.",

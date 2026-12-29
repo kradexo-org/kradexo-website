@@ -19,6 +19,7 @@ import { RegexTool } from './RegexTool';
 import { PanchangTool } from './PanchangTool';
 import { HinduCalendar } from './HinduCalendar';
 import { LongWeekendPlanner } from './LongWeekendPlanner';
+import { MandiBhav } from './MandiBhav';
 import { VratList } from './VratList';
 import { RashiTool } from './RashiTool';
 import { TypingMaster } from './TypingMaster';
@@ -65,6 +66,7 @@ const CUSTOM: Record<string, () => React.ReactNode> = {
   'image-to-base64': ImageBase64,
   'hindu-calendar': HinduCalendar,
   'long-weekend-planner-2027': LongWeekendPlanner,
+  'mandi-bhav': MandiBhav,
   'ekadashi-dates': () => <VratList variant="ekadashi" />, 'purnima-amavasya-dates': () => <VratList variant="purnima" />, 'pradosh-sankashti-dates': () => <VratList variant="pradosh" />,
   'rashi-calculator': RashiTool,
   'naam-rashi': NaamRashiTool,
