@@ -1,0 +1,108 @@
+diff --git a/lib/tips3.ts b/lib/tips3.ts
+index 9100b61..5c68351 100644
+--- a/lib/tips3.ts
++++ b/lib/tips3.ts
+@@ -37,12 +37,14 @@ export const BATCH2_TIPS: Record<string, string[]> = {
+     "Keep a copy of your answer key as a list (1-C, 2-A, 3-D) so that marking takes a minute per sheet."
+   ],
+   'mandi-bhav': [
++    "मोडल भाव वह है जिस पर उस दिन सबसे ज़्यादा माल बिका, इसलिए सबसे कम या सबसे ज़्यादा भाव से यह बेहतर अंदाज़ा देता है। बेचने से पहले अपनी मंडी में भाव पूछ लें।",
+     "The modal price is the price at which most of the crop sold that day, so it is a better guide than the minimum or the maximum.",
+     "Prices are for a whole quintal (100 kg) in the wholesale mandi. Divide by 100 for a price per kg, and expect shop prices to be higher.",
+     "Look at the variety and grade as well as the crop. A different variety in the same market can sell at a clearly different price.",
+     "Before you sell, check the price in the mandi you will actually go to, and on the day, on AGMARKNET or at the mandi office.",
+   ],
+   'long-weekend-planner-2027': [
++    "सबसे अच्छे लंबे वीकेंड पर सबकी नज़र होती है, इसलिए ट्रेन और फ़्लाइट का टिकट जल्दी बुक करें और अपनी छुट्टी की अर्ज़ी पहले दें।",
+     "Book trains and flights as soon as you decide: the best long weekends are also the ones everybody else wants.",
+     "A holiday that falls in the middle of the week is the best one to bridge. One leave on the Monday or Friday next to it gives a break of four or five days.",
+     "Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad can move by a day after the moon is sighted. Wait for the official notice before you pay for a non-refundable ticket on those days.",
+diff --git a/lib/tools/content3.ts b/lib/tools/content3.ts
+index d88492e..51a607c 100644
+--- a/lib/tools/content3.ts
++++ b/lib/tools/content3.ts
+@@ -129,21 +129,34 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
+     ]
+   },
+   'mandi-bhav': {
+-    "lead": "See wholesale mandi prices of common crops: the minimum, modal and maximum price in rupees per quintal, by market and state. The prices are real AGMARKNET figures, but this page shows one dated sample and is not updated every day yet.",
++    "lead": "मंडी भाव: अलग-अलग फसलों के थोक भाव, राज्य के हिसाब से। सबसे कम, बीच का (मोडल) और सबसे ज़्यादा भाव रुपये प्रति क्विंटल में, AGMARKNET के सरकारी आँकड़ों से। See wholesale mandi prices by crop and state: the lowest, middle (modal) and highest price in rupees per quintal. They are official AGMARKNET figures for the date shown on the page, refreshed once a day.",
+     "how": [
+-      "Choose a crop and, if you want, a state. The table lists the markets in the sample with the minimum, modal and maximum price. The cards above it show the middle, highest and lowest modal price for that crop.",
++      "फसल चुनें। तालिका में हर राज्य का सबसे कम, बीच का (मोडल) और सबसे ज़्यादा भाव दिखता है, साथ में उस राज्य के कितने रिकॉर्ड हैं। भाव रुपये प्रति क्विंटल (100 किलो) में हैं; प्रति किलो देखने के लिए “Show price per” बदलें। मोडल भाव वह है जिस पर उस दिन सबसे ज़्यादा माल बिका। पेज के ऊपर भाव की तारीख लिखी रहती है। बेचने जाने से पहले अपनी मंडी का भाव ज़रूर पूछ लें।",
++      "Choose a crop. The table lists each state with the number of records, the lowest, the middle modal and the highest price for that day. A state with only one or two records is a thin guide, so read the Records column.",
+       "Prices are in rupees per quintal (100 kg), as AGMARKNET publishes them. To see a price per kg, change Show price per. The modal price is the one at which most of the crop was traded that day.",
+-      "The date of the prices is shown at the top of the page and in the source note. These are 60 records for six crops taken from the official data on that date, so a market or crop you look for may not be there.",
+-      "For the full list for today, use AGMARKNET. The link is under the table. Always check the price in the mandi you will sell in before you go."
++      "The date of the prices is shown at the top of the page. The data is refreshed once a day; if a refresh fails the page keeps the last good date, so always read the date. Crops with only a few records are left out.",
++      "For every market and variety, use AGMARKNET. The link is under the table. Always check the price in the mandi you will sell in before you go."
+     ],
+     "faq": [
++      [
++        "ये भाव कहाँ से आते हैं?",
++        "कृषि एवं किसान कल्याण मंत्रालय के AGMARKNET से, data.gov.in (ओपन गवर्नमेंट डेटा पोर्टल) के ज़रिए। आँकड़े Government Open Data License - India के तहत हैं।"
++      ],
++      [
++        "क्या ये आज के भाव हैं?",
++        "ये पेज पर ऊपर लिखी तारीख के भाव हैं। डेटा रोज़ एक बार अपडेट होता है और अपडेट न हो पाए तो पिछली तारीख ही दिखती है। आज बेचने का फ़ैसला सिर्फ़ इस पेज से न करें; अपनी मंडी में भाव पूछ लें।"
++      ],
++      [
++        "मोडल भाव का मतलब क्या है?",
++        "मोडल भाव वह है जिस पर उस दिन उस मंडी में सबसे ज़्यादा माल बिका। यह सबसे कम और सबसे ज़्यादा भाव से बेहतर अंदाज़ा देता है।"
++      ],
+       [
+         "Where do these prices come from?",
+         "From AGMARKNET, the Ministry of Agriculture and Farmers Welfare, through the Open Government Data Portal (data.gov.in). The data is released under the Government Open Data License - India."
+       ],
+       [
+         "Are these today's prices?",
+-        "No. The page shows a sample dated on the top of the page. It will say so until a daily update is set up. Do not use it to decide today's sale."
++        "They are the prices of the date shown at the top of the page, refreshed once a day from the official data. If a refresh fails the date stays old, so read it before you use a price. Do not decide today's sale from this page alone."
+       ],
+       [
+         "What do minimum, modal and maximum price mean?",
+@@ -151,13 +164,14 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
+       ],
+       [
+         "Why is my mandi or crop missing?",
+-        "The sample has only some crops and markets. The full official list covers many more, and you can open it on AGMARKNET."
++        "The page shows crops with enough records for a state-wise summary, not every market and variety. The full official list covers many more, and you can open it on AGMARKNET."
+       ]
+     ]
+   },
+   'long-weekend-planner-2027': {
+-    "lead": "Find the long weekends of 2027 and the days to take leave for the longest breaks. The holiday dates come from the official Central Government list for 2027, and you can change the list to match your own office.",
++    "lead": "2027 के लंबे वीकेंड और छुट्टी लेने के दिन, केंद्र सरकार की सरकारी सूची से; अपने दफ़्तर के हिसाब से सूची बदल सकते हैं। Find the long weekends of 2027 and the days to take leave for the longest breaks. The holiday dates come from the official Central Government list for 2027, and you can change the list to match your own office.",
+     "how": [
++      "साप्ताहिक छुट्टी चुनें (शनि-रविवार, सिर्फ़ रविवार, या रविवार और दूसरा-चौथा शनिवार), फिर बताएँ कि आपके पास कितनी छुट्टियाँ बची हैं। पेज बिना छुट्टी लिए बनने वाले 3 या ज़्यादा दिन के लंबे वीकेंड दिखाता है, और बताता है कि किन दिनों छुट्टी लेने पर सबसे लंबा ब्रेक मिलेगा। “Holidays” टैब में अपने दफ़्तर की छुट्टी हटाएँ या अपनी जोड़ें, और “Download .ics” से सब Google Calendar, Outlook या Apple Calendar में डालें।",
+       "Choose your weekly off: Saturday and Sunday, only Sunday, or Sunday with the 2nd and 4th Saturday. Then type how many spare leaves you can take. The page shows every long weekend of three or more days you get with no leave at all.",
+       "Under Best use of your leaves, the planner picks the days to apply for. Best value gives you several breaks, such as one leave next to a Thursday holiday for a four-day break. One longest break puts all your leaves around the best holidays for a single long trip.",
+       "Open Holidays to untick a holiday your office does not give, or to add a state, bank or company holiday. The 14 compulsory holidays and the 3 you choose are marked for offices outside Delhi. Dates that can move with the moon are tagged.",
+@@ -183,6 +197,14 @@ export const BATCH2_ARTICLES: Record<string, Article> = {
+       [
+         "How are the leave days chosen?",
+         "The planner tries every way to place your leaves in the year and keeps the one that gives the best breaks for the style you chose."
++      ],
++      [
++        "छुट्टियों की तारीखें कहाँ से हैं?",
++        "कार्मिक और प्रशिक्षण विभाग (DoPT) के 2027 के कार्यालय ज्ञापन से, जो केंद्र सरकार के दफ़्तरों पर लागू है। राज्य सरकार और बैंक की छुट्टियाँ अलग होती हैं; उन्हें “Add your own holiday” से जोड़ें।"
++      ],
++      [
++        "ईद और मुहर्रम की तारीख बदल सकती है क्या?",
++        "हाँ, चाँद दिखने पर ये एक दिन आगे-पीछे हो सकती हैं। उस दिन के पास सरकारी सूचना ज़रूर देख लें।"
+       ]
+     ]
+   },
+diff --git a/lib/tools/meta.ts b/lib/tools/meta.ts
+index 33bf274..b6d71b5 100644
+--- a/lib/tools/meta.ts
++++ b/lib/tools/meta.ts
+@@ -67,7 +67,7 @@ export const TOOL_META: ToolMeta[] = [
+   ['property', 'bigha-to-acre-converter', 'Bigha/acre/gaj', 'Bigha to Acre Converter', 'Convert bigha to acre, hectare and gaj for your area', 'land zameen guntha'],
+   ['farming', 'npk-fertilizer-calculator', 'Beej & khaad', 'NPK Fertilizer Calculator', 'Urea, DAP and MOP needed for a nutrient dose', 'khaad kisan urea dap'],
+   ['vehicle', 'fuel-cost-calculator', 'Trip cost', 'Fuel Cost Calculator', 'Fuel needed and cost for a journey, split per person', 'petrol diesel mileage'],
+-  ['farming', 'mandi-bhav', 'Mandi', 'Mandi Bhav: Crop Prices from AGMARKNET', 'Official mandi prices from AGMARKNET (data.gov.in): minimum, modal and maximum price by crop, market and state. A dated sample for now, not live', 'mandi bhav mandi rate crop prices agmarknet wheat rice onion tomato potato maize price per quintal kisan'],
++  ['farming', 'mandi-bhav', 'Mandi', 'Mandi Bhav: Crop Prices from AGMARKNET', 'Official mandi prices from AGMARKNET (data.gov.in): minimum, modal and maximum price by crop, market and state. Refreshed once a day; the date is shown on the page', 'mandi bhav mandi rate crop prices agmarknet wheat rice onion tomato potato maize price per quintal kisan'],
+   ['travel', 'long-weekend-planner-2027', 'Leave & holidays', 'Long Weekend & Leave Planner 2027', 'See the long weekends of 2027 from the official holiday list and which days to take leave for the longest breaks, then save them to your calendar', 'long weekend 2027 leave planner holidays 2027 india government holiday list bridge days vacation plan ics calendar chhutti'],
+   ['travel', 'time-zone-converter', 'Time zones', 'Time Zone Converter', 'See what a time in one country is in others', 'ist gmt meeting'],
+   ['kitchen', 'recipe-scaler', 'Recipe scaler', 'Recipe Scaler', 'Change ingredient amounts for more or fewer people', 'servings cooking'],
